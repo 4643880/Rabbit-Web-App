@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { HiOutlineUser } from 'react-icons/hi';
 import { HiOutlineShoppingBag } from 'react-icons/hi';
 import { HiBars3BottomRight } from 'react-icons/hi2';
+import { SearchBar } from '../index';
 
 const Navbar = () => {
   return (
@@ -43,6 +44,8 @@ const Navbar = () => {
             </span>
           </button>
           {/* Search Icon  */}
+          <SearchBar />
+
           <button className='laptop:hidden'>
             <HiBars3BottomRight className='text-gray-700 size-6 hover:text-black ' />
           </button>

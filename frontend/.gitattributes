@@ -1,0 +1,54 @@
+# --- Normalize line endings ---
+
+# Normalize all text files to LF (Unix style)
+* text=auto eol=lf
+
+# --- Source code files (force LF explicitly) ---
+*.js   text eol=lf
+*.jsx  text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.json text eol=lf
+*.css  text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.sh   text eol=lf
+
+# --- Config and template files ---
+*.env       text eol=lf
+*.gitignore text eol=lf
+*.eslintrc  text eol=lf
+*.prettierrc text eol=lf
+*.babelrc   text eol=lf
+Dockerfile  text eol=lf
+
+# --- Binary files (no conversion) ---
+*.eot   binary
+*.ttf   binary
+*.woff  binary
+*.woff2 binary
+*.otf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.svg   binary
+*.pdf   binary
+*.mp3   binary
+*.mp4   binary
+*.mov   binary
+*.webp  binary
+*.zip   binary
+*.gz    binary
+*.tar   binary
+*.7z    binary
+*.exe   binary
+
+# --- Ignore lockfile noise ---
+package-lock.json text eol=lf
+yarn.lock        text eol=lf
+pnpm-lock.yaml   text eol=lf

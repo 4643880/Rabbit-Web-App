@@ -4,11 +4,13 @@ import { Navbar, Topbar } from '../index.js';
 const Header = () => {
   return (
     <>
-      {/* Top Bar */}
-      <Topbar />
-      {/* Navbar */}
-      <Navbar />
-      {/* Cart Drawer */}
+      <header className='border-b border-gray-200'>
+        {/* Top Bar */}
+        <Topbar />
+        {/* Navbar */}
+        <Navbar />
+        {/* Cart Drawer */}
+      </header>
     </>
   );
 };
