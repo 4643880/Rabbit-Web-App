@@ -1,8 +1,16 @@
+import { BrowserRouter, Routes, Route } from 'react-router';
+import { UserLayout } from './components';
+
 function App() {
   return (
-    <>
-      <h1 className='text-2xl text-blue-500'>Aizaz</h1>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<UserLayout />}>
+          {/* User layout */}
+        </Route>
+        <Route>{/* Admin Layout */}</Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
