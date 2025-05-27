@@ -1,5 +1,5 @@
 import React from 'react';
-import { Topbar } from '../index.js';
+import { Navbar, Topbar } from '../index.js';
 
 const Header = () => {
   return (
@@ -7,6 +7,7 @@ const Header = () => {
       {/* Top Bar */}
       <Topbar />
       {/* Navbar */}
+      <Navbar />
       {/* Cart Drawer */}
     </>
   );
