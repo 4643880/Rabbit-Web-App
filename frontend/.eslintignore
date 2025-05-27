@@ -1,0 +1,26 @@
+# Ignore config files
+.editorconfig
+.gitignore
+.prettierignore
+.prettierrc
+README.md
+
+# Ignore package files
+package.json
+package-lock.json
+
+# Ignore public assets
+public/
+src/assets/
+
+# Ignore CSS files (if you don’t want ESLint to check CSS)
+**/*.css
+
+# Ignore HTML files
+**/*.html
+
+# Ignore SVG files
+**/*.svg
+
+# Ignore tailwind config if you want (or configure separately)
+tailwind.config.js

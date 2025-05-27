@@ -1,0 +1,17 @@
+# Ignore artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Ignore config
+package-lock.json
+pnpm-lock.yaml
+*.log
+
+# Ignore compiled or generated stuff
+*.min.js
+*.d.ts
+
+# Optional: ignore all JSON files if you don't want Prettier touching them
+*.json
