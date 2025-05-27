@@ -1,11 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { HiOutlineUser } from 'react-icons/hi';
 import { HiOutlineShoppingBag } from 'react-icons/hi';
 import { HiBars3BottomRight } from 'react-icons/hi2';
-import { SearchBar } from '../index';
+import { CartDrawer, SearchBar } from '../index';
 
 const Navbar = () => {
+  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+
+  const toggleCartDrawer = () => {
+    setIsOpenDrawer(prev => !prev);
+  };
+
   return (
     <>
       <nav className='container mx-auto flex items-center justify-between py-4 px-6'>
@@ -37,7 +43,10 @@ const Navbar = () => {
           <Link to={'/profile'}>
             <HiOutlineUser className='text-gray-700 size-6 hover:text-black' />
           </Link>
-          <button className='relative hover:text-black'>
+          <button
+            className='relative hover:text-black'
+            onClick={toggleCartDrawer}
+          >
             <HiOutlineShoppingBag className='text-gray-700 size-6 hover:text-black' />
             <span className='absolute left-4 -top-1 bg-rabbit-red text-white text-xs rounded-full w-4 h-4 flex items-center justify-center px-2 py-2'>
               41
@@ -51,6 +60,10 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
+      <CartDrawer
+        isOpenDrawer={isOpenDrawer}
+        toggleCartDrawerFunc={toggleCartDrawer}
+      />
     </>
   );
 };
