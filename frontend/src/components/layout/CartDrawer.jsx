@@ -1,10 +1,10 @@
 import { IoMdClose, IoMdRocket } from 'react-icons/io';
-import { MyButton } from '../index';
+import { CartContent, MyButton } from '../index';
 
 const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
   return (
     <div
-      className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-1/4 shadow-lg h-full bg-white transform transition-transform duration-300 flex flex-col z-50 ${isOpenDrawer ? 'translate-x-0' : 'translate-x-full'}`}
+      className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-[23rem] shadow-lg h-full bg-white transform transition-transform duration-300 flex flex-col z-50 ${isOpenDrawer ? 'translate-x-0' : 'translate-x-full'}`}
     >
       {/* Close Button */}
 
@@ -18,9 +18,7 @@ const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
       <div className='flex-grow p-4 overflow-y-auto'>
         <h1 className='text-xl font-semibold mb-4'>Your Cart</h1>
         {/* Cart Content Will Display Here as List View */}
-        <h1 className='h-96 w-4 bg-amber-500 m-6'>testing 1</h1>
-        <h1 className='h-96 w-4 bg-amber-500 m-6'>testing 2</h1>
-        <h1 className='h-96 w-4 bg-amber-500 m-6'>testing</h1>
+        <CartContent />
       </div>
 
       {/* Checkout Button */}

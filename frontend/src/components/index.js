@@ -6,6 +6,7 @@ import SearchBar from './layout/SearchBar';
 import Input from './common/Input';
 import CartDrawer from './layout/CartDrawer';
 import MyButton from './common/Button';
+import CartContent from './cart/CartContent';
 
 export {
   UserLayout,
@@ -15,5 +16,6 @@ export {
   SearchBar,
   Input,
   CartDrawer,
-  MyButton
+  MyButton,
+  CartContent
 };
