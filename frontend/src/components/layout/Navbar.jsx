@@ -1,46 +1,45 @@
-import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { HiOutlineUser } from 'react-icons/hi';
 import { HiOutlineShoppingBag } from 'react-icons/hi';
 import { HiBars3BottomRight } from 'react-icons/hi2';
-import { CartDrawer, SearchBar } from '../index';
+import { CartDrawer, MobileNavDrawer, SearchBar } from '../index';
+import useNavbarController from '../../hooks/use-navbar-hook';
 
 const Navbar = () => {
-  const [isOpenDrawer, setIsOpenDrawer] = useState(false);
-
-  const toggleCartDrawer = () => {
-    setIsOpenDrawer(prev => !prev);
-  };
+  const {
+    navLinks,
+    isOpenDrawer,
+    isNavDrawerOpen,
+    toggleCartDrawer,
+    toggleNavDrawer
+  } = useNavbarController();
 
   return (
     <>
       <nav className='container mx-auto flex items-center justify-between py-4 px-6'>
         {/* Left -> Logo */}
         <div>
-          <Link to={'/'} className='text-2xl font-medium'>
+          <Link to='/' className='text-2xl font-medium'>
             Rabbit
           </Link>
         </div>
 
         {/* Center -> Navigation Links */}
         <div className='hidden md:flex space-x-6'>
-          <Link className='text-gray-700 hover:text-black text-sm font-medium uppercase'>
-            Men
-          </Link>
-          <Link className='text-gray-700 hover:text-black text-sm font-medium uppercase'>
-            Women
-          </Link>
-          <Link className='text-gray-700 hover:text-black text-sm font-medium uppercase'>
-            Top Wear
-          </Link>
-          <Link className='text-gray-700 hover:text-black text-sm font-medium uppercase'>
-            Bottom Wear
-          </Link>
+          {navLinks.map((item, idx) => (
+            <Link
+              key={idx}
+              to={item.slug}
+              className='text-gray-700 hover:text-black text-sm font-medium uppercase'
+            >
+              {item.name}
+            </Link>
+          ))}
         </div>
 
         {/* Right Icons */}
         <div className='flex justify-center items-center space-x-4'>
-          <Link to={'/profile'}>
+          <Link to='/profile'>
             <HiOutlineUser className='text-gray-700 size-6 hover:text-black' />
           </Link>
           <button
@@ -52,17 +51,24 @@ const Navbar = () => {
               41
             </span>
           </button>
-          {/* Search Icon  */}
+
+          {/* Search Icon */}
           <SearchBar />
 
-          <button className='laptop:hidden'>
-            <HiBars3BottomRight className='text-gray-700 size-6 hover:text-black ' />
+          <button onClick={toggleNavDrawer} className='laptop:hidden'>
+            <HiBars3BottomRight className='text-gray-700 size-6 hover:text-black' />
           </button>
         </div>
       </nav>
+
+      {/* Drawers */}
       <CartDrawer
         isOpenDrawer={isOpenDrawer}
         toggleCartDrawerFunc={toggleCartDrawer}
+      />
+      <MobileNavDrawer
+        toggleNavDrawer={toggleNavDrawer}
+        isNavDrawerOpen={isNavDrawerOpen}
       />
     </>
   );
