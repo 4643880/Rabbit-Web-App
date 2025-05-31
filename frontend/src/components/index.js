@@ -8,6 +8,7 @@ import CartDrawer from './layout/CartDrawer';
 import MyButton from './common/Button';
 import CartContent from './cart/CartContent';
 import MobileNavDrawer from './layout/MobileNavDrawer';
+import Footer from './layout/Footer';
 
 export {
   UserLayout,
@@ -19,5 +20,6 @@ export {
   CartDrawer,
   MyButton,
   CartContent,
-  MobileNavDrawer
+  MobileNavDrawer,
+  Footer
 };

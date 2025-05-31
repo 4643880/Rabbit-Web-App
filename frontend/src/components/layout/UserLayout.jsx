@@ -1,10 +1,11 @@
 import React from 'react';
-import { Header } from '../';
+import { Header, Footer } from '../';
 
 const UserLayout = () => {
   return (
     <>
       <Header />
+      <Footer />
       {/* Header */}
       {/*  Main Content */}
       {/* Footer */}
