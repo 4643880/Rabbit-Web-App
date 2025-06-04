@@ -9,7 +9,7 @@ import { FiPhoneCall } from 'react-icons/fi';
 const Footer = () => {
   return (
     <footer className='border-t py-12'>
-      <div className='container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-4 lg:px-2'>
+      <div className='container mx-auto px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8'>
         <div className=''>
           <h3 className='text-lg text-gray-800 mb-4'>Newsletter</h3>
           <p className='text-gray-500 mb-4'>
@@ -19,16 +19,16 @@ const Footer = () => {
           <p className='font-medium text-sm text-gray-600 mb-6'>
             Sign up and get 10% off on your first order.
           </p>
-          <form className='flex'>
+          <form className='flex flex-wrap sm:flex-nowrap'>
             <input
               type='email'
-              className='p-3 w-full text-sm border-t border-l border-b border-gray-300 rounded-l-md focus:outline-none focus:border-gray-500 transition-all'
+              className='sm:w-auto flex-1 p-3 text-sm border border-gray-300 rounded-md sm:rounded-l-md sm:rounded-r-none focus:outline-none focus:border-gray-500 transition-all'
               required
               placeholder='Enter your email.'
             />
             <button
               type='submit'
-              className='bg-black text-white px-6 py-3 text-sm rounded-r-md hover:bg-gray-800 duration-300 transition-all'
+              className='w-full sm:w-auto mt-2 sm:mt-0 bg-black text-white px-6 py-3 text-sm rounded-md sm:rounded-l-none sm:rounded-r-md hover:bg-gray-800 duration-300 transition-all'
             >
               Subscribe
             </button>
