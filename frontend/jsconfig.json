@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "checkJs": true,
+    "jsx": "react-jsx", // 🔄 use react-jsx for modern JSX (React 17+)
+    "moduleResolution": "node", // 🔄 "bundler" is for experimental tooling like Bun
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": "./", // ✅ helps resolve paths correctly
+    "paths": {
+      "@/*": ["src/*"] // optional: for absolute imports like '@/components'
+    }
+  },
+  "include": ["src", "vite.config.js"]
+}

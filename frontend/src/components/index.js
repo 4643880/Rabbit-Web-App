@@ -12,6 +12,7 @@ import Footer from './layout/Footer';
 import Hero from './layout/Hero';
 import GenderCollectionSection from './products/GenderCollectionSection';
 import GenderCollectionCard from './products/GenderCollectionCard';
+import NewArrivals from './products/NewArrivals';
 
 export {
   UserLayout,
@@ -27,5 +28,6 @@ export {
   Footer,
   Hero,
   GenderCollectionSection,
-  GenderCollectionCard
+  GenderCollectionCard,
+  NewArrivals
 };

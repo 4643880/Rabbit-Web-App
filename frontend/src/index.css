@@ -16,3 +16,13 @@
   --breakpoint-desktop: 1025px;
   --breakpoint-large-desktop: 1201px;
 }
+
+/* Hide scrollbar for all browsers */
+.custom-scroll-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.custom-scroll-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
