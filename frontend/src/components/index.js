@@ -10,6 +10,8 @@ import CartContent from './cart/CartContent';
 import MobileNavDrawer from './layout/MobileNavDrawer';
 import Footer from './layout/Footer';
 import Hero from './layout/Hero';
+import GenderCollectionSection from './products/GenderCollectionSection';
+import GenderCollectionCard from './products/GenderCollectionCard';
 
 export {
   UserLayout,
@@ -23,5 +25,7 @@ export {
   CartContent,
   MobileNavDrawer,
   Footer,
-  Hero
+  Hero,
+  GenderCollectionSection,
+  GenderCollectionCard
 };
