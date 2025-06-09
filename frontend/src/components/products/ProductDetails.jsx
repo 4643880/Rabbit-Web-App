@@ -1,8 +1,29 @@
 import { selectedProduct } from '../../data/selected-product';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const ProductDetails = () => {
+  const [selectedImage, setSelectedImage] = useState({
+    url: '',
+    altText: ''
+  });
+
+  const [selectedSize, setSelectedSize] = useState('');
+  const [isFading, setIsFading] = useState(false);
+
+  const updateSize = getSize => {
+    setSelectedSize(getSize);
+  };
+
+  const updateImage = getImage => {
+    setIsFading(true);
+
+    setTimeout(() => {
+      setSelectedImage(getImage);
+      setIsFading(false);
+    }, 150); // fade out quickly
+  };
+
   const {
     scrollRef,
     isDragging,
@@ -11,20 +32,29 @@ const ProductDetails = () => {
     handleOnMouseUpOrLeave
   } = useNewArrivalHook();
 
+  useEffect(() => {
+    if (selectedProduct) {
+      setSelectedImage(selectedProduct.images[0]);
+      setSelectedSize(selectedProduct.sizes[0]);
+    }
+  }, []);
+
   return (
     <div className='p-6'>
       <div className='max-w-6xl mx-auto bg-white  p-8 rounded-lg'>
-        <div className='flex flex-col md:flex-row justify-center'>
+        <div className='flex flex-col md:flex-row'>
           {/* Left Thumbnails */}
           <div className='hidden md:flex flex-col space-y-4 mr-6'>
             {selectedProduct['images']?.map((img, idx) => {
               return (
-                <img
-                  key={idx}
-                  src={img.url}
-                  alt={img.altText}
-                  className='w-20 h-20 object-cover rounded-lg cursor-pointer border'
-                />
+                <button onClick={() => updateImage(img)}>
+                  <img
+                    key={idx}
+                    src={img.url}
+                    alt={img.altText}
+                    className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
+                  />
+                </button>
               );
             })}
           </div>
@@ -33,9 +63,9 @@ const ProductDetails = () => {
           <div className='md:w-1/2'>
             <div className='mb-4'>
               <img
-                src={selectedProduct['images'][0].url}
-                alt={selectedProduct['images'][0].altText}
-                className='w-full object-cover h-auto rounded-lg'
+                src={selectedImage.url}
+                alt={selectedImage.altText}
+                className={`w-full object-cover h-auto rounded-lg  transition-opacity duration-500 ease-in-out ${isFading ? 'opacity-0' : 'opacity-100'} `}
               />
             </div>
           </div>
@@ -51,18 +81,112 @@ const ProductDetails = () => {
           >
             {selectedProduct['images']?.map((img, idx) => {
               return (
-                <img
-                  draggable='false'
-                  key={idx}
-                  src={img.url}
-                  alt={img.altText}
-                  className='w-20 h-20 object-cover rounded-lg border'
-                />
+                <button onClick={() => updateImage(img)}>
+                  <img
+                    draggable='false'
+                    key={idx}
+                    src={img.url}
+                    alt={img.altText}
+                    className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
+                  />
+                </button>
               );
             })}
           </div>
 
           {/* Right Side */}
+          <div className='md:w-1/2 md:ml-10'>
+            <h1 className='text-2xl md:text-3xl font-semibold mb-2'>
+              {selectedProduct['name']}
+            </h1>
+
+            <p className='text-lg text-gray-600 mb-1 line-through'>
+              {`${selectedProduct.origionalPrice && selectedProduct.origionalPrice}`}
+            </p>
+
+            <p className='text-xl text-gray-500 mb-2'>
+              {selectedProduct.price && selectedProduct.price}
+            </p>
+
+            <p className='text-gray-600 mb-4'>
+              {selectedProduct.description && selectedProduct.description}
+            </p>
+
+            {/* Colors */}
+            <div className='mb-4'>
+              <p className='text-gray-700'>Colors: </p>
+              <div className='flex gap-2 mt-2'>
+                {selectedProduct.colors.map((color, idx) => {
+                  return (
+                    <button
+                      key={idx}
+                      className='w-8 h-8 rounded-full border'
+                      style={{
+                        backgroundColor: color.toLocaleLowerCase(),
+                        filter: 'brightness(0.7)'
+                      }}
+                    ></button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sizes */}
+            <div className='mb-4 '>
+              <p className='text-gray-700 '>Size: </p>
+              <div className='flex gap-2 mt-2'>
+                {selectedProduct.sizes.map((size, idx) => {
+                  return (
+                    <button
+                      onClick={() => updateSize(size)}
+                      key={idx}
+                      className={`px-4 py-2 rounded border ${selectedSize == size ? 'border-black' : 'border-gray-300'}`}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quantity */}
+
+            <div className='mb-6 '>
+              <p className='text-gray-700'>Quantity: </p>
+              <div className='flex  items-center space-x-4 mt-2'>
+                <button className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'>
+                  -
+                </button>
+                <span className='text-lg'>1</span>
+                <button className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'>
+                  +
+                </button>
+              </div>
+            </div>
+
+            {/* Add to Cart Button */}
+            <button className='bg-black text-white py-2 px-6 rounded w-full uppercase'>
+              Add to Cart
+            </button>
+
+            {/* Characteristics */}
+            <div className='mt-10 text-gray-700'>
+              <h3 className='text-xl font-bold mb-4'>Characteristics:</h3>
+
+              <table className='w-full text-left text-sm text-gray-600'>
+                <tbody>
+                  <tr>
+                    <td className='py-1'>Brand</td>
+                    <td className='py-1'>{selectedProduct.brand}</td>
+                  </tr>
+                  <tr>
+                    <td className='py-1'>Material</td>
+                    <td className='py-1'>{selectedProduct.material}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </div>

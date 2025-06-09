@@ -3,7 +3,7 @@ export const selectedProduct = {
   price: 120,
   origionalPrice: 150,
   description: 'This is a stylish jacket perfect for any occasion.',
-  brand: 'Fashion Brand',
+  brand: 'FashionBrand',
   material: 'Leather',
   sizes: ['S', 'M', 'L', 'XL'],
   colors: ['Red', 'Black'],
