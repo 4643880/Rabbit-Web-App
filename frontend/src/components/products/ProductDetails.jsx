@@ -1,29 +1,9 @@
 import { selectedProduct } from '../../data/selected-product';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
-import React, { useEffect, useState } from 'react';
+
+import useProductDetailsHook from '../../hooks/use-product-details-hook';
 
 const ProductDetails = () => {
-  const [selectedImage, setSelectedImage] = useState({
-    url: '',
-    altText: ''
-  });
-
-  const [selectedSize, setSelectedSize] = useState('');
-  const [isFading, setIsFading] = useState(false);
-
-  const updateSize = getSize => {
-    setSelectedSize(getSize);
-  };
-
-  const updateImage = getImage => {
-    setIsFading(true);
-
-    setTimeout(() => {
-      setSelectedImage(getImage);
-      setIsFading(false);
-    }, 150); // fade out quickly
-  };
-
   const {
     scrollRef,
     isDragging,
@@ -32,12 +12,19 @@ const ProductDetails = () => {
     handleOnMouseUpOrLeave
   } = useNewArrivalHook();
 
-  useEffect(() => {
-    if (selectedProduct) {
-      setSelectedImage(selectedProduct.images[0]);
-      setSelectedSize(selectedProduct.sizes[0]);
-    }
-  }, []);
+  const {
+    selectedImage,
+    selectedSize,
+    selectedColor,
+    quantity,
+    isFading,
+    isButtonDisabled,
+    updateQuantity,
+    handleAddToCart,
+    updateColor,
+    updateSize,
+    updateImage
+  } = useProductDetailsHook();
 
   return (
     <div className='p-6'>
@@ -119,8 +106,9 @@ const ProductDetails = () => {
                 {selectedProduct.colors.map((color, idx) => {
                   return (
                     <button
+                      onClick={() => updateColor(color)}
                       key={idx}
-                      className='w-8 h-8 rounded-full border'
+                      className={`w-8 h-8 rounded-full border ${selectedColor == color ? 'border-black border-4' : 'border-gray-300'}`}
                       style={{
                         backgroundColor: color.toLocaleLowerCase(),
                         filter: 'brightness(0.7)'
@@ -140,7 +128,7 @@ const ProductDetails = () => {
                     <button
                       onClick={() => updateSize(size)}
                       key={idx}
-                      className={`px-4 py-2 rounded border ${selectedSize == size ? 'border-black' : 'border-gray-300'}`}
+                      className={`px-4 py-2 rounded border ${selectedSize == size ? 'bg-black text-white' : 'border-gray-300'}`}
                     >
                       {size}
                     </button>
@@ -154,19 +142,31 @@ const ProductDetails = () => {
             <div className='mb-6 '>
               <p className='text-gray-700'>Quantity: </p>
               <div className='flex  items-center space-x-4 mt-2'>
-                <button className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'>
+                <button
+                  className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'
+                  onClick={() => updateQuantity('-')}
+                >
                   -
                 </button>
-                <span className='text-lg'>1</span>
-                <button className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'>
+                <span className='text-lg'>{quantity}</span>
+                <button
+                  className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'
+                  onClick={() => {
+                    updateQuantity('+');
+                  }}
+                >
                   +
                 </button>
               </div>
             </div>
 
             {/* Add to Cart Button */}
-            <button className='bg-black text-white py-2 px-6 rounded w-full uppercase'>
-              Add to Cart
+            <button
+              onClick={handleAddToCart}
+              disabled={isButtonDisabled}
+              className={`${isButtonDisabled ? 'cursor-not-allowed opacity-50 capitalize' : 'hover:bg-gray-900 uppercase'} bg-black text-white py-2 px-6 rounded w-full`}
+            >
+              {isButtonDisabled ? 'Adding...' : 'Add to Cart'}
             </button>
 
             {/* Characteristics */}
