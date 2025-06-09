@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { UserLayout } from './components';
-import Home from './pages/Home';
+import Home from './pages/home';
 
 function App() {
   return (

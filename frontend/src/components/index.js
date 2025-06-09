@@ -13,8 +13,10 @@ import Hero from './layout/Hero';
 import GenderCollectionSection from './products/GenderCollectionSection';
 import GenderCollectionCard from './products/GenderCollectionCard';
 import NewArrivals from './products/NewArrivals';
+import ProductDetails from './products/ProductDetails';
 
 export {
+  ProductDetails,
   UserLayout,
   Header,
   Topbar,
