@@ -1,7 +1,8 @@
+import similarProducts from '../../data/similar-products';
 import { selectedProduct } from '../../data/selected-product';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
-
 import useProductDetailsHook from '../../hooks/use-product-details-hook';
+import ProductGrid from './ProductGrid';
 
 const ProductDetails = () => {
   const {
@@ -34,11 +35,10 @@ const ProductDetails = () => {
           <div className='hidden md:flex flex-col space-y-4 mr-6'>
             {selectedProduct['images']?.map((img, idx) => {
               return (
-                <button onClick={() => updateImage(img)}>
+                <button key={idx} onClick={() => updateImage(img)}>
                   <img
-                    key={idx}
                     src={img.url}
-                    alt={img.altText}
+                    alt={img.altText || selectedProduct.name}
                     className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
                   />
                 </button>
@@ -49,11 +49,13 @@ const ProductDetails = () => {
           {/* Main Image */}
           <div className='md:w-1/2'>
             <div className='mb-4'>
-              <img
-                src={selectedImage.url}
-                alt={selectedImage.altText}
-                className={`w-full object-cover h-auto rounded-lg  transition-opacity duration-500 ease-in-out ${isFading ? 'opacity-0' : 'opacity-100'} `}
-              />
+              {selectedImage?.url && (
+                <img
+                  src={selectedImage.url}
+                  alt={selectedImage.altText}
+                  className={`w-full object-cover h-auto rounded-lg  transition-opacity duration-500 ease-in-out ${isFading ? 'opacity-0' : 'opacity-100'} `}
+                />
+              )}
             </div>
           </div>
 
@@ -68,10 +70,9 @@ const ProductDetails = () => {
           >
             {selectedProduct['images']?.map((img, idx) => {
               return (
-                <button onClick={() => updateImage(img)}>
+                <button key={idx} onClick={() => updateImage(img)}>
                   <img
                     draggable='false'
-                    key={idx}
                     src={img.url}
                     alt={img.altText}
                     className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
@@ -187,6 +188,14 @@ const ProductDetails = () => {
               </table>
             </div>
           </div>
+        </div>
+
+        {/* You May Also Like Section */}
+        <div className='mt-20'>
+          <h2 className='text-2xl text-center font-medium mb-4'>
+            You May Also Like
+          </h2>
+          <ProductGrid getSimilarProducts={similarProducts} />
         </div>
       </div>
     </div>
