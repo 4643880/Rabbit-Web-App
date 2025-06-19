@@ -3,6 +3,8 @@ import { forwardRef, useId } from 'react';
 const Input = forwardRef(function Input(
   {
     label,
+    labelColor = 'text-gray-700',
+    labelClassName = '',
     type = 'text',
     id,
     className = '',
@@ -10,7 +12,6 @@ const Input = forwardRef(function Input(
     textColor = 'text-black',
     placeholderColor = 'text-gray-700',
     borderColor = 'border-gray-200',
-    labelClassName = '',
     error,
     ...props
   },
@@ -24,7 +25,7 @@ const Input = forwardRef(function Input(
       {label && (
         <label
           htmlFor={inputId}
-          className={`inline-block mb-1 font-medium text-sm text-gray-700 ${labelClassName}`}
+          className={`inline-block mb-1 font-medium text-sm ${labelColor} ${labelClassName}`}
         >
           {label}
         </label>
