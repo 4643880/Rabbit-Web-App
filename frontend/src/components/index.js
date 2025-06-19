@@ -15,8 +15,10 @@ import GenderCollectionCard from './products/GenderCollectionCard';
 import NewArrivals from './products/NewArrivals';
 import ProductDetails from './products/ProductDetails';
 import ProductGrid from './products/ProductGrid';
+import FeaturedCollection from './products/FeaturedCollection';
 
 export {
+  FeaturedCollection,
   ProductGrid,
   ProductDetails,
   UserLayout,

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  FeaturedCollection,
   GenderCollectionSection,
   Hero,
   NewArrivals,
@@ -14,11 +15,9 @@ const Home = () => {
       <Hero />
       <GenderCollectionSection />
       <NewArrivals />
-
       {/* Best Seller Section*/}
       <h2 className='text-3xl text-center font-bold mb-4 pt-8'>Best Seller</h2>
       <ProductDetails />
-
       {/* Top Wears For Women */}
       <div className='container mx-auto'>
         <h2 className='text-3xl text-center font-bold mb-4'>
@@ -26,6 +25,10 @@ const Home = () => {
         </h2>
         <ProductGrid getSimilarProducts={topWearsForWomenProducts} />
       </div>
+
+      {/* Featured Collection Section */}
+
+      <FeaturedCollection />
     </div>
   );
 };

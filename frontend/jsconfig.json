@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "checkJs": true,
+    "checkJs": false,
     "jsx": "react-jsx", // 🔄 use react-jsx for modern JSX (React 17+)
     "moduleResolution": "bundler", // 🔄 "bundler" is for experimental tooling like Bun
     // "moduleResolution": "node", // 🔄 "bundler" is for experimental tooling like Bun
