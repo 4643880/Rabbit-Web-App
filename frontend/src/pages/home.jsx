@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BrandFeaturesSection,
   FeaturedCollection,
   GenderCollectionSection,
   Hero,
@@ -27,8 +28,10 @@ const Home = () => {
       </div>
 
       {/* Featured Collection Section */}
-
       <FeaturedCollection />
+
+      {/* Brand Features Section */}
+      <BrandFeaturesSection />
     </div>
   );
 };

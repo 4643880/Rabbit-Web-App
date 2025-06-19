@@ -16,8 +16,10 @@ import NewArrivals from './products/NewArrivals';
 import ProductDetails from './products/ProductDetails';
 import ProductGrid from './products/ProductGrid';
 import FeaturedCollection from './products/FeaturedCollection';
+import BrandFeaturesSection from './products/BrandFeaturesSection';
 
 export {
+  BrandFeaturesSection,
   FeaturedCollection,
   ProductGrid,
   ProductDetails,
