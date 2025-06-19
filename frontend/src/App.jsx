@@ -1,9 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
-import Home from './pages/home';
 import { UserLayout } from './components';
-import Login from './pages/login';
-import Register from './pages/register';
+import { Home, Login, Profile, Register } from './pages';
 
 function App() {
   return (
@@ -14,6 +12,7 @@ function App() {
           <Route index element={<Home />}></Route>
           <Route path={'login'} element={<Login />}></Route>
           <Route path={'register'} element={<Register />}></Route>
+          <Route path={'profile'} element={<Profile />}></Route>
         </Route>
         <Route>{/* Admin Layout */}</Route>
       </Routes>
