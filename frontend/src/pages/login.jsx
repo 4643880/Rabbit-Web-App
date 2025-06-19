@@ -3,6 +3,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import loginImg from '../assets/login.webp';
+import config from '../config/env.config.js';
 
 const Login = () => {
   // const [email, setEmail] = useState('');
@@ -12,13 +13,12 @@ const Login = () => {
     handleSubmit,
     formState: { errors }
   } = useForm({
-    defaultValues: {
-      email: import.meta.env.DEV ? import.meta.env.VITE_DEV_EMAIL : '',
-      password: import.meta.env.DEV ? import.meta.env.VITE_DEV_PASSWORD : ''
-    }
+    defaultValues: config.loginDefault
   });
 
-  const loginFunc = () => {};
+  const loginFunc = getData => {
+    console.log(getData);
+  };
 
   return (
     <div className='flex '>
