@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
 import { UserLayout } from './components';
-import { Home, Login, Profile, Register } from './pages';
+import { CollectionPage, Home, Login, Profile, Register } from './pages';
 
 function App() {
   return (
@@ -13,6 +13,10 @@ function App() {
           <Route path={'login'} element={<Login />}></Route>
           <Route path={'register'} element={<Register />}></Route>
           <Route path={'profile'} element={<Profile />}></Route>
+          <Route
+            path={'collections/:collection'}
+            element={<CollectionPage />}
+          ></Route>
         </Route>
         <Route>{/* Admin Layout */}</Route>
       </Routes>

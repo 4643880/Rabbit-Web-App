@@ -17,8 +17,12 @@ import ProductDetails from './products/ProductDetails';
 import ProductGrid from './products/ProductGrid';
 import FeaturedCollection from './products/FeaturedCollection';
 import BrandFeaturesSection from './products/BrandFeaturesSection';
+import FilterSideBar from './products/FilterSideBar';
+import SortOptions from './products/SortOptions';
 
 export {
+  SortOptions,
+  FilterSideBar,
   BrandFeaturesSection,
   FeaturedCollection,
   ProductGrid,

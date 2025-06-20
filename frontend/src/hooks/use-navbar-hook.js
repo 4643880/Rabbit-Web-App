@@ -21,7 +21,7 @@ const useNavbarController = () => {
   };
 
   const navLinks = [
-    { name: 'Men', slug: '#' },
+    { name: 'Men', slug: '/collections/all' },
     { name: 'Women', slug: '#' },
     { name: 'Top Wear', slug: '#' },
     { name: 'Bottom Wear', slug: '#' }
