@@ -1,3 +1,4 @@
+import useFilterSidebarHook from '../../hooks/use-filter-sidebar-hook';
 import {
   BRAND_OPTIONS,
   CATEGORY_OPTIONS,
@@ -6,39 +7,10 @@ import {
   MATERIAL_OPTIONS,
   SIZE_OPTIONS
 } from '../../constants/filters';
-import React, { useState } from 'react';
-// import { useSearchParams } from 'react-router';
 
 const FilterSideBar = () => {
-  // const [searchParams, setSearchParams] = useSearchParams();
-  // const [filters, setFilters] = useState({
-  //   category: '',
-  //   gender: '',
-  //   color: '',
-  //   size: [],
-  //   material: [],
-  //   brand: [],
-  //   minPrice: 0,
-  //   maxPrice: 100
-  // });
-  const [priceRange] = useState([0, 100]);
-
-  // useEffect(() => {
-  //   const getParams = Object.fromEntries([...searchParams]);
-
-  //   setFilters({
-  //     category: getParams.category || '',
-  //     gender: getParams.gender || '',
-  //     color: getParams.color || '',
-  //     size: getParams.size ? getParams.split(',') : [],
-  //     material: getParams.material ? getParams.split(',') : [],
-  //     brand: getParams.brand ? getParams.split(',') : [],
-  //     minPrice: getParams.minPrice || 0,
-  //     maxPrice: getParams.maxPrice || 100
-  //   });
-
-  //   setPriceRange([0, getParams.maxPrice || 100]);
-  // }, [searchParams]);
+  const { filters, priceRange, handleFilterChange, handlePriceChange } =
+    useFilterSidebarHook();
 
   return (
     <div className={`p-4`}>
@@ -51,6 +23,9 @@ const FilterSideBar = () => {
             <input
               type='radio'
               name='category'
+              value={category}
+              checked={filters.category == category}
+              onChange={handleFilterChange}
               className='mr-2 h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300'
               id={category}
             />
@@ -64,16 +39,19 @@ const FilterSideBar = () => {
       {/* Gender Filter */}
       <div className='mb-6'>
         <p className='block text-gray-600 font-medium mb-2'>Gender</p>
-        {GENDER_OPTIONS.map((category, idx) => (
+        {GENDER_OPTIONS.map((gender, idx) => (
           <div key={idx} className='flex items-center mb-'>
             <input
               type='radio'
-              name='category'
+              name='gender'
+              value={gender}
+              checked={filters.gender === gender}
+              onChange={handleFilterChange}
               className='mr-2 h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300'
-              id={category}
+              id={gender}
             />
-            <label htmlFor={category} className='text-gray-700'>
-              {category}
+            <label htmlFor={gender} className='text-gray-700'>
+              {gender}
             </label>
           </div>
         ))}
@@ -87,7 +65,9 @@ const FilterSideBar = () => {
             <button
               key={color}
               name='color'
-              className='w-8 h-8 rounded-full border border-gray-300 cursor-pointer transition hover:scale-105'
+              value={color}
+              onClick={handleFilterChange}
+              className={`w-8 h-8 rounded-full border border-gray-300 cursor-pointer transition hover:scale-105 ${filters.color === color ? 'ring-2 ring-blue-500' : ''}`}
               style={{ backgroundColor: color.toLowerCase() }}
             ></button>
           ))}
@@ -103,6 +83,9 @@ const FilterSideBar = () => {
               type='checkbox'
               name='size'
               id={size}
+              value={size}
+              checked={filters.size.includes(size)}
+              onChange={handleFilterChange}
               className='mr-2 h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300'
             />
             <label htmlFor={size} className='text-gray-700'>
@@ -121,6 +104,9 @@ const FilterSideBar = () => {
               type='checkbox'
               name='material'
               id={material}
+              value={material}
+              checked={filters.material.includes(material)}
+              onChange={handleFilterChange}
               className='mr-2 h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300'
             />
             <label htmlFor={material} className='text-gray-700'>
@@ -139,6 +125,9 @@ const FilterSideBar = () => {
               type='checkbox'
               name='brand'
               id={brand}
+              value={brand}
+              checked={filters.brand.includes(brand)}
+              onChange={handleFilterChange}
               className='mr-2 h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300'
             />
             <label htmlFor={brand} className='text-gray-700'>
@@ -156,6 +145,8 @@ const FilterSideBar = () => {
         <input
           type='range'
           name='priceRange'
+          value={priceRange[1]}
+          onChange={handlePriceChange}
           min={0}
           max={100}
           className='w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer'
