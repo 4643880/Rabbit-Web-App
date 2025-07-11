@@ -6,17 +6,24 @@ import { FilterSideBar, ProductGrid, SortOptions } from '../components';
 const CollectionPage = () => {
   const [products, setProducts] = useState([]);
   const sideBarRef = useRef(null);
+  const mobileButtonRef = useRef(null);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
 
   const toggleSidebar = () => {
-    if (!isSideBarOpen) {
-      setIsSideBarOpen(!isSideBarOpen);
-    }
+    // if(!isSideBarOpen){
+    //   setIsSideBarOpen(true);
+    // }
+    setIsSideBarOpen(prev => !prev);
   };
 
   const handleClickOutside = getEvent => {
     // Close SideBar if Clicked Outside
-    if (sideBarRef.current && !sideBarRef.current.contains(getEvent.target)) {
+    if (
+      sideBarRef.current &&
+      !sideBarRef.current.contains(getEvent.target) &&
+      mobileButtonRef.current &&
+      !mobileButtonRef.current.contains(getEvent.target)
+    ) {
       setIsSideBarOpen(false);
     }
   };
@@ -46,6 +53,7 @@ const CollectionPage = () => {
     <div className='flex flex-col lg:flex-row'>
       {/* Mobile Filter Button */}
       <button
+        ref={mobileButtonRef}
         onClick={toggleSidebar}
         className='lg:hidden border p-2 flex justify-center items-center'
       >
@@ -54,7 +62,7 @@ const CollectionPage = () => {
       {/* Filter Sidebar */}
       <div
         ref={sideBarRef}
-        className={`${isSideBarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 z-50 left-0 w-64 bg-white overflow-y-auto transition-all duration-300 lg:static lg:translate-x-0`}
+        className={`${isSideBarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 z-50 left-0 w-72 bg-white overflow-y-auto transition-all duration-300 lg:static lg:translate-x-0`}
       >
         <FilterSideBar />
       </div>
