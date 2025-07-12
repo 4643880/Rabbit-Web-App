@@ -17,6 +17,14 @@ const useFilterSidebarHook = () => {
     brand: []
   });
 
+  const handleSortChange = e => {
+    console.log(e.target.value);
+
+    const sortBy = e.target.value;
+    searchParams.set('sortBy', sortBy);
+    setSearchParams(searchParams);
+  };
+
   const handleFilterChange = e => {
     const { name, value, checked, type } = e.target;
     // console.log({ name, value, checked, type });
@@ -92,7 +100,9 @@ const useFilterSidebarHook = () => {
     filters,
     priceRange,
     handleFilterChange,
-    handlePriceChange
+    handlePriceChange,
+    handleSortChange,
+    searchParams
   };
 };
 

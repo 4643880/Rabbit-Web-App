@@ -34,7 +34,7 @@ export const MATERIAL_OPTIONS = [
   'Wool',
   'Rayon',
   'Nylon',
-  'Spandex',
+  'Fleece',
   'Silk',
   'Viscose'
 ];
