@@ -1,37 +1,15 @@
 import cart from '../data/cart';
 import { PaypalButton } from '../components';
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import useCheckoutHook from '../hooks/use-checkout-hook';
 
 const Checkout = () => {
-  const navigate = useNavigate();
-  const [checkoutId, setCheckoutId] = useState(null);
-  const [shippingDetails, setShippingDetails] = useState({
-    firstName: '',
-    lastName: '',
-    address: '',
-    city: '',
-    postalCode: '',
-    country: '',
-    phoneNumber: ''
-  });
-
-  const updateShippingDetails = e => {
-    const { name, value } = e.target;
-    // console.log({ name, value, checked, type });
-
-    setShippingDetails(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleCreateCheckout = e => {
-    e.preventDefault();
-    setCheckoutId(1234);
-  };
-
-  const handlePaymentSuccess = getOrderDetails => {
-    console.log('Payment Successful.', getOrderDetails);
-    navigate('/order-confirmation');
-  };
+  const {
+    checkoutId,
+    shippingDetails,
+    updateShippingDetails,
+    handleCreateCheckout,
+    handlePaymentSuccess
+  } = useCheckoutHook();
 
   return (
     <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto py-10 px-6 tracking-tighter'>
