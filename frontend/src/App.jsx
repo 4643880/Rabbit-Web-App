@@ -1,7 +1,14 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
-import { UserLayout } from './components';
-import { CollectionPage, Home, Login, Profile, Register } from './pages';
+import { ProductDetails, UserLayout } from './components';
+import {
+  CollectionPage,
+  Home,
+  Login,
+  Profile,
+  Register,
+  Checkout
+} from './pages';
 
 function App() {
   return (
@@ -17,6 +24,8 @@ function App() {
             path={'collections/:collection'}
             element={<CollectionPage />}
           ></Route>
+          <Route path={'product/:id'} element={<ProductDetails />}></Route>
+          <Route path={'checkout'} element={<Checkout />}></Route>
         </Route>
         <Route>{/* Admin Layout */}</Route>
       </Routes>

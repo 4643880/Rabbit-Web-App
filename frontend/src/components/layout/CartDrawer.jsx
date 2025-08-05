@@ -1,7 +1,14 @@
 import { IoMdClose, IoMdRocket } from 'react-icons/io';
 import { CartContent, MyButton } from '../index';
+import { useNavigate } from 'react-router';
 
 const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
+  const navigate = useNavigate();
+
+  const handleCheckout = () => {
+    navigate('checkout/');
+    toggleCartDrawerFunc();
+  };
   return (
     <div
       className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-[23rem] shadow-lg h-full bg-white transform transition-transform duration-300 flex flex-col z-50 ${isOpenDrawer ? 'translate-x-0' : 'translate-x-full'}`}
@@ -27,7 +34,10 @@ const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
           bgColor={'bg-black'}
           textColor='text-white'
           className='py-3 rounded-lg font-semibold hover:bg-gray-800 transition duration-300 w-full'
-        />
+          onClick={handleCheckout}
+        >
+          Checkout
+        </MyButton>
         <p className='text-sm tracking-tighter text-gray-500 mt-2 text-center'>
           Shipping, Taxes, and discount codes calculated at checkout.
         </p>

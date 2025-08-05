@@ -2,6 +2,7 @@ const config = {
   devModeName: String(import.meta.env.VITE_DEV_MODE_NAME || ''),
   devModeEmail: String(import.meta.env.VITE_DEV_MODE_EMAIL || ''),
   devModePassword: String(import.meta.env.VITE_DEV_MODE_PASSWORD || ''),
+  paypalClientId: String(import.meta.env.VITE_PAYPAL_CLIENT_ID),
 
   loginDefault: {
     email: import.meta.env.DEV

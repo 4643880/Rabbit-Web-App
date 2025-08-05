@@ -19,6 +19,7 @@ import FeaturedCollection from './products/FeaturedCollection';
 import BrandFeaturesSection from './products/BrandFeaturesSection';
 import FilterSideBar from './products/FilterSideBar';
 import SortOptions from './products/SortOptions';
+import PaypalButton from './cart/PaypalButton';
 
 export {
   SortOptions,
@@ -41,5 +42,6 @@ export {
   Hero,
   GenderCollectionSection,
   GenderCollectionCard,
-  NewArrivals
+  NewArrivals,
+  PaypalButton
 };
