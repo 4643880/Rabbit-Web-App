@@ -10,6 +10,7 @@ export const mockOrders = [
     },
     orderItems: [
       {
+        productId: '1',
         name: 'Leather Jacket',
         qty: 1,
         price: 100,
@@ -34,12 +35,14 @@ export const mockOrders = [
     },
     orderItems: [
       {
+        productId: '2',
         name: 'Denim Jeans',
         qty: 2,
         price: 50,
         image: 'https://picsum.photos/500/500?random=2'
       },
       {
+        productId: '5',
         name: 'T-Shirt',
         qty: 1,
         price: 20,
@@ -64,6 +67,7 @@ export const mockOrders = [
     },
     orderItems: [
       {
+        productId: '3',
         name: 'Sneakers',
         qty: 1,
         price: 80,

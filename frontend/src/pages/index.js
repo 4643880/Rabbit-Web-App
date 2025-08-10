@@ -5,6 +5,8 @@ import Register from './register';
 import CollectionPage from './collection-page';
 import Checkout from './checkout';
 import OrderConfirmationPage from './order-confirmation';
+import OrderDetails from './order-details';
+import MyOrders from './my-orders';
 
 export {
   Home,
@@ -13,5 +15,7 @@ export {
   Profile,
   CollectionPage,
   Checkout,
-  OrderConfirmationPage
+  OrderConfirmationPage,
+  OrderDetails,
+  MyOrders
 };

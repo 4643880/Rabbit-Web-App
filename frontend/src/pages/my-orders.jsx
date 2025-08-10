@@ -1,8 +1,14 @@
 import { mockOrders } from '../data/mock-orders';
 import React, { useEffect, useState } from 'react';
 import noOrdersImg from '../assets/no-orders.png';
+import { useNavigate } from 'react-router';
+
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
+  const navigate = useNavigate();
+  const handleRowClick = getOrderId => {
+    navigate(`/order/${getOrderId}`);
+  };
 
   useEffect(() => {
     setTimeout(() => {
@@ -31,6 +37,9 @@ const MyOrders = () => {
               orders?.map(eachOrder => (
                 <tr
                   key={eachOrder._id}
+                  onClick={() => {
+                    handleRowClick(eachOrder._id);
+                  }}
                   className='border-b hover:border-gray-50 cursor-pointer'
                 >
                   <td className='py-2 px-2 sm:py-4 sm:px-4'>

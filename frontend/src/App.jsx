@@ -8,7 +8,9 @@ import {
   Profile,
   Register,
   Checkout,
-  OrderConfirmationPage
+  OrderConfirmationPage,
+  OrderDetails,
+  MyOrders
 } from './pages';
 
 function App() {
@@ -31,6 +33,8 @@ function App() {
             path={'order-confirmation'}
             element={<OrderConfirmationPage />}
           ></Route>
+          <Route path={'order/:orderId'} element={<OrderDetails />}></Route>
+          <Route path={'my-orders'} element={<MyOrders />}></Route>
         </Route>
         <Route>{/* Admin Layout */}</Route>
       </Routes>
