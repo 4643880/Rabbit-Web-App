@@ -20,8 +20,11 @@ import BrandFeaturesSection from './products/BrandFeaturesSection';
 import FilterSideBar from './products/FilterSideBar';
 import SortOptions from './products/SortOptions';
 import PaypalButton from './cart/PaypalButton';
+import LoadingSpinner from './common/LoadingSpinner';
+import AdminLayout from './admin/AdminLayout';
 
 export {
+  AdminLayout,
   SortOptions,
   FilterSideBar,
   BrandFeaturesSection,
@@ -43,5 +46,6 @@ export {
   GenderCollectionSection,
   GenderCollectionCard,
   NewArrivals,
-  PaypalButton
+  PaypalButton,
+  LoadingSpinner
 };

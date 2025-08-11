@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
-import { ProductDetails, UserLayout } from './components';
+import { AdminLayout, ProductDetails, UserLayout } from './components';
 import {
   CollectionPage,
   Home,
@@ -36,7 +36,8 @@ function App() {
           <Route path={'order/:orderId'} element={<OrderDetails />}></Route>
           <Route path={'my-orders'} element={<MyOrders />}></Route>
         </Route>
-        <Route>{/* Admin Layout */}</Route>
+
+        <Route path='/admin' element={AdminLayout}></Route>
       </Routes>
     </BrowserRouter>
   );

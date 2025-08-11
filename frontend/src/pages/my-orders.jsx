@@ -2,10 +2,14 @@ import { mockOrders } from '../data/mock-orders';
 import React, { useEffect, useState } from 'react';
 import noOrdersImg from '../assets/no-orders.png';
 import { useNavigate } from 'react-router';
+import { GridLoader } from 'react-spinners';
+import { LoadingSpinner } from '../components';
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(true);
+
   const handleRowClick = getOrderId => {
     navigate(`/order/${getOrderId}`);
   };
@@ -13,11 +17,14 @@ const MyOrders = () => {
   useEffect(() => {
     setTimeout(() => {
       setOrders(mockOrders);
-    }, 100);
+      setIsLoading(false);
+    }, 1000);
   }, []);
 
-  return (
-    <div className='mx-auto p-4 sm:p-6'>
+  return isLoading ? (
+    <LoadingSpinner className='p-40' loadingText='Please wait...' />
+  ) : (
+    <div className='mx-auto p-4 sm:p-6 '>
       <h2 className='text-xl sm:text-2xl font-bold mb-6'>My Orders</h2>
       <div className='relative shadow-md sm:rounded-lg overflow-x-auto'>
         <table className='min-w-full text-left text-gray-500'>
