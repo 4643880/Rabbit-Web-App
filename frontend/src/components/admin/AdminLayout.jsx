@@ -30,7 +30,7 @@ const AdminLayout = () => {
       {/* Sidebar */}
 
       <div
-        className={`absolute md:translate-x-0 md:static md:block z-20 inset-y-0  min-h-screen w-64 bg-gray-300 transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} `}
+        className={`absolute md:translate-x-0 md:static md:block z-20 inset-y-0  min-h-screen w-64 bg-gray-900 transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} `}
       >
         <AdminSidebar />
       </div>

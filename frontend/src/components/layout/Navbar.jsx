@@ -40,7 +40,9 @@ const Navbar = () => {
         {/* Right Icons */}
         <div className='flex justify-center items-center space-x-4'>
           <Link to='/admin'>
-            <span className='block bg-black px-2 rounded text-sm text-white py-0.5'>Admin</span>
+            <span className='block bg-black px-2 rounded text-sm text-white py-0.5'>
+              Admin
+            </span>
           </Link>
           <Link to='/profile'>
             <HiOutlineUser className='text-gray-700 size-6 hover:text-black' />
