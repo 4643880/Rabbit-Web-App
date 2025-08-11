@@ -18,6 +18,7 @@ function App() {
     <BrowserRouter>
       <Toaster position='top-right' expand={false} />
       <Routes>
+        {/* User Layout */}
         <Route path='/' element={<UserLayout />}>
           <Route index element={<Home />}></Route>
           <Route path={'login'} element={<Login />}></Route>
@@ -37,7 +38,8 @@ function App() {
           <Route path={'my-orders'} element={<MyOrders />}></Route>
         </Route>
 
-        <Route path='/admin' element={AdminLayout}></Route>
+        {/* Admin Layout */}
+        <Route path='/admin' element={<AdminLayout />}></Route>
       </Routes>
     </BrowserRouter>
   );

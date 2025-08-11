@@ -18,11 +18,11 @@ const MyOrders = () => {
     setTimeout(() => {
       setOrders(mockOrders);
       setIsLoading(false);
-    }, 1000);
+    }, 1000000);
   }, []);
 
   return isLoading ? (
-    <LoadingSpinner className='p-40' loadingText='Please wait...' />
+    <LoadingSpinner loadingText='Please wait...' overlay={true} fullScreen={true} loadingTextColor='text-white'/>
   ) : (
     <div className='mx-auto p-4 sm:p-6 '>
       <h2 className='text-xl sm:text-2xl font-bold mb-6'>My Orders</h2>

@@ -21,6 +21,8 @@ const LoadingSpinner = ({
   position = 'center',
   loadingText = '',
   loadingTextColor = 'text-gray-500',
+  overlay = false, // <-- New prop
+  overlayOpacity = 0.5,
   className = ''
 }) => {
   const LoaderComponent = loaderMap[loaderType] || GridLoader;
@@ -38,12 +40,20 @@ const LoadingSpinner = ({
   }
 
   return (
-    <div className={wrapperClasses}>
-      <div className='flex flex-col items-center gap-2'>
-        <LoaderComponent color={color} size={size} />
-        {loadingText && (
-          <span className={`text-sm ${loadingTextColor}`}>{loadingText}</span>
-        )}
+    <div className={fullScreen ? 'relative' : ''}>
+      {overlay && (
+        <div
+          className='absolute inset-0 bg-black'
+          style={{ opacity: overlayOpacity }}
+        />
+      )}
+      <div className={wrapperClasses}>
+        <div className='flex flex-col items-center gap-2 z-10'>
+          <LoaderComponent color={color} size={size} />
+          {loadingText && (
+            <span className={`text-sm ${loadingTextColor}`}>{loadingText}</span>
+          )}
+        </div>
       </div>
     </div>
   );

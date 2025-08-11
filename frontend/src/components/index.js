@@ -22,8 +22,11 @@ import SortOptions from './products/SortOptions';
 import PaypalButton from './cart/PaypalButton';
 import LoadingSpinner from './common/LoadingSpinner';
 import AdminLayout from './admin/AdminLayout';
+import AdminSidebar from './admin/AdminSidebar';
+
 
 export {
+  AdminSidebar,
   AdminLayout,
   SortOptions,
   FilterSideBar,
