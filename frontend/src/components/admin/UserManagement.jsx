@@ -1,33 +1,17 @@
 import Input from '../common/Input';
-import { useForm } from 'react-hook-form';
 import MyButton from '../common/Button';
-import config from '../../config/env.config';
+import useUserManagement from '../../hooks/use-user-management';
 
 const UserManagement = () => {
-  // const users = [
-  //   {
-  //     name: 'John Doe',
-  //     email: 'john@gmail.com',
-  //     role: 'admin'
-  //   }
-  // ];
-
-  // const [formData, setFormData] = useState({
-  //   name: '',
-  //   email: '',
-  //   passowrd: '',
-  //   role: 'customer' // default
-  // });
-
   const {
+    allUsers,
     register,
     handleSubmit,
-    formState: { errors }
-  } = useForm({ defaultValues: config.defaultValuesForUserCreationFromAdmin });
-
-  const createUserFunc = getData => {
-    console.log(getData);
-  };
+    errors,
+    createUserFunc,
+    handleDeleteUser,
+    handleRoleChange
+  } = useUserManagement();
 
   return (
     <div className='max-w-7xl mx-auto p-6'>
@@ -140,6 +124,54 @@ const UserManagement = () => {
       </div>
 
       {/* User List Management */}
+      <div className='overflow-x-auto shadow-md sm:rounded-lg'>
+        <table className='min-w-full text-left text-gray-500 whitespace-nowrap'>
+          <thead className='bg-gray-100 text-xs uppercase text-gray-700'>
+            <tr>
+              <th className='py-3 px-4'>Name</th>
+              <th className='py-3 px-4'>Email</th>
+              <th className='py-3 px-4'>Role</th>
+              <th className='py-3 px-4'>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allUsers.map((eachUser, idx) => (
+              <tr key={idx} className='border-b hover:bg-gray-50'>
+                <td className='p-4 font-md text-gray-900 whitespace-nowrap'>
+                  {eachUser.name}
+                </td>
+                <td className='p-4 whitespace-nowrap'>{eachUser.email}</td>
+                <td className='p-4 whitespace-nowrap'>
+                  <select
+                    name='role'
+                    id='role'
+                    defaultValue={eachUser.role}
+                    onChange={e =>
+                      handleRoleChange(eachUser._id, e.target.value)
+                    }
+                    className='p-2 border rounded focus:outline-none'
+                  >
+                    <option value='customer' className=''>
+                      Customer
+                    </option>
+                    <option value='admin' className=''>
+                      Admin
+                    </option>
+                  </select>
+                </td>
+                <td className='p-4 whitespace-nowrap'>
+                  <button
+                    onClick={() => handleDeleteUser(eachUser._id)}
+                    className='bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600'
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
