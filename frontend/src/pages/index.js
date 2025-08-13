@@ -7,8 +7,10 @@ import Checkout from './checkout';
 import OrderConfirmationPage from './order-confirmation';
 import OrderDetails from './order-details';
 import MyOrders from './my-orders';
+import AdminHome from './admin-home';
 
 export {
+  AdminHome,
   Home,
   Login,
   Register,

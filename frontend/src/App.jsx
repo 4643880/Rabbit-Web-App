@@ -10,7 +10,8 @@ import {
   Checkout,
   OrderConfirmationPage,
   OrderDetails,
-  MyOrders
+  MyOrders,
+  AdminHome
 } from './pages';
 
 function App() {
@@ -39,7 +40,9 @@ function App() {
         </Route>
 
         {/* Admin Layout */}
-        <Route path='/admin' element={<AdminLayout />}></Route>
+        <Route path='/admin' element={<AdminLayout />}>
+          <Route index element={<AdminHome />}></Route>
+        </Route>
       </Routes>
     </BrowserRouter>
   );

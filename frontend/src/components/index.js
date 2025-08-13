@@ -23,8 +23,10 @@ import PaypalButton from './cart/PaypalButton';
 import LoadingSpinner from './common/LoadingSpinner';
 import AdminLayout from './admin/AdminLayout';
 import AdminSidebar from './admin/AdminSidebar';
+import DashboardCard from './common/DashboardCard';
 
 export {
+  DashboardCard,
   AdminSidebar,
   AdminLayout,
   SortOptions,
