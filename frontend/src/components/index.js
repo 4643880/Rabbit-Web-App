@@ -24,8 +24,10 @@ import LoadingSpinner from './common/LoadingSpinner';
 import AdminLayout from './admin/AdminLayout';
 import AdminSidebar from './admin/AdminSidebar';
 import DashboardCard from './common/DashboardCard';
+import UserManagement from './admin/UserManagement';
 
 export {
+  UserManagement,
   DashboardCard,
   AdminSidebar,
   AdminLayout,

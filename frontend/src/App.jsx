@@ -1,6 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
-import { AdminLayout, ProductDetails, UserLayout } from './components';
+import {
+  AdminLayout,
+  ProductDetails,
+  UserLayout,
+  UserManagement
+} from './components';
 import {
   CollectionPage,
   Home,
@@ -42,6 +47,7 @@ function App() {
         {/* Admin Layout */}
         <Route path='/admin' element={<AdminLayout />}>
           <Route index element={<AdminHome />}></Route>
+          <Route path='users' element={<UserManagement />}></Route>
         </Route>
       </Routes>
     </BrowserRouter>
