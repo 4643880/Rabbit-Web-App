@@ -1,21 +1,24 @@
 import { Link } from 'react-router';
 import useProductManagement from '../../hooks/use-product-management';
 import { ROUTES } from '../../routes/routes';
+import { TEXTS } from '../../constants/texts';
 
 const ProductManagement = () => {
   const { allProducts, handleDeleteProduct } = useProductManagement();
 
   return (
     <div className='max-w-7xl mx-auto p-6'>
-      <h2 className='text-2xl font-bold mb-6'>Product Management</h2>
+      <h2 className='text-2xl font-bold mb-6'>
+        {TEXTS.PAGES.PRODUCT_MANAGEMENT}
+      </h2>
       <div className='overflow-x-auto shadow-md sm:rounded-lg'>
         <table className='min-w-full text-left text-gray-500 whitespace-nowrap'>
           <thead className='bg-gray-100 text-xs uppercase text-gray-700'>
             <tr>
-              <th className='py-3 px-4'>Name</th>
-              <th className='py-3 px-4'>Price</th>
-              <th className='py-3 px-4'>SKU</th>
-              <th className='py-3 px-4'>Actions</th>
+              <th className='py-3 px-4'>{TEXTS.TABLE.NAME}</th>
+              <th className='py-3 px-4'>{TEXTS.TABLE.PRICE}</th>
+              <th className='py-3 px-4'>{TEXTS.TABLE.SKU}</th>
+              <th className='py-3 px-4'>{TEXTS.TABLE.ACTIONS}</th>
             </tr>
           </thead>
           <tbody className=''>
@@ -35,13 +38,13 @@ const ProductManagement = () => {
                       to={ROUTES.ADMIN.EDIT_PRODUCT(eachProduct._id)}
                       className='bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 w-20 inline-block text-center'
                     >
-                      Edit
+                      {TEXTS.BUTTONS.EDIT}
                     </Link>
                     <button
                       onClick={() => handleDeleteProduct(eachProduct._id)}
                       className='bg-red-500 text-white px-2 py-1  rounded hover:bg-red-600 w-20 inline-block text-center'
                     >
-                      Delete
+                      {TEXTS.BUTTONS.DELETE}
                     </button>
                   </td>
                 </tr>
@@ -49,7 +52,7 @@ const ProductManagement = () => {
             ) : (
               <tr>
                 <td className='p-4 text-center text-gray-500' colSpan={4}>
-                  No Proucts Found.
+                  {TEXTS.MESSAGES.NO_PRODUCTS}
                 </td>
               </tr>
             )}

@@ -2,6 +2,7 @@ import React from 'react';
 import { IoMdClose } from 'react-icons/io';
 import { Link } from 'react-router';
 import useNavbarController from '../../hooks/use-navbar-hook';
+import { TEXTS } from '../../constants/texts';
 
 const MobileNavDrawer = ({ toggleNavDrawer, isNavDrawerOpen }) => {
   const { navLinks } = useNavbarController();
@@ -19,7 +20,7 @@ const MobileNavDrawer = ({ toggleNavDrawer, isNavDrawerOpen }) => {
       </div>
 
       <div className='p-4'>
-        <h2 className='text-xl font-semibold mb-4'>Menu</h2>
+        <h2 className='text-xl font-semibold mb-4'>{TEXTS.NAV.MENU_TITLE}</h2>
         <nav className='space-y-4'>
           {navLinks.map((item, idx) => (
             <Link

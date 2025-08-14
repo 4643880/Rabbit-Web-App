@@ -1,3 +1,4 @@
+import { TEXTS } from '../../constants/texts';
 import useFilterSidebarHook from '../../hooks/use-filter-sidebar-hook';
 import React from 'react';
 
@@ -13,10 +14,10 @@ const SortOptions = () => {
         className='border p-2 rounded-md focus:outline-none'
         onChange={handleSortChange}
       >
-        <option value='default'>Default</option>
-        <option value='priceAsc'>Price: Low to High</option>
-        <option value='priceDesc'>Price: High to Low</option>
-        <option value='popularity'>Popularity</option>
+        <option value='default'>{TEXTS.SORT_OPTIONS.DEFAULT}</option>
+        <option value='priceAsc'>{TEXTS.SORT_OPTIONS.PRICE_ASC}</option>
+        <option value='priceDesc'>{TEXTS.SORT_OPTIONS.PRICE_DESC}</option>
+        <option value='popularity'>{TEXTS.SORT_OPTIONS.POPULARITY}</option>
       </select>
     </div>
   );

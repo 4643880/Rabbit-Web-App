@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import featuredCollectionImg from '../../assets/featured.webp';
 import { ROUTES } from '../../routes/routes';
+import { TEXTS } from '../..//constants/texts';
 
 const FeaturedCollection = () => {
   return (
@@ -10,21 +11,19 @@ const FeaturedCollection = () => {
         {/* Left Part */}
         <div className='lg:w-1/2 p-8 text-center lg:text-left'>
           <h2 className='text-lg font-semibold text-gray-700 mb-2'>
-            Comfort and Style
+            {TEXTS.FEATURED_COLLECTION.SUBTITLE}
           </h2>
           <h2 className='text-4xl lg:text-5xl font-bold mb-6'>
-            Apparel made for your everyday life
+            {TEXTS.FEATURED_COLLECTION.TITLE}
           </h2>
           <p className='text-lg text-gray-600 mb-6'>
-            Discover high-quality, comfortable clothing that effortlessly blends
-            fashion and function. Designed to make you look and feel great
-            everyday.
+            {TEXTS.FEATURED_COLLECTION.DESCRIPTION}
           </p>
           <Link
             to={ROUTES.USER.COLLECTIONS.ALL}
             className='bg-black text-white px-6 py-3 rounded-lg text-lg hover:bg-gray-800'
           >
-            Ship Now
+            {TEXTS.FEATURED_COLLECTION.BUTTON_TEXT}
           </Link>
         </div>
 

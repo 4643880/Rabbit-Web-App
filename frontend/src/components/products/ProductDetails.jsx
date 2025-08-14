@@ -3,6 +3,7 @@ import { selectedProduct } from '../../data/selected-product';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
 import useProductDetailsHook from '../../hooks/use-product-details-hook';
 import ProductGrid from './ProductGrid';
+import { TEXTS } from '../../constants/texts';
 
 const ProductDetails = () => {
   const {
@@ -102,7 +103,9 @@ const ProductDetails = () => {
 
             {/* Colors */}
             <div className='mb-4'>
-              <p className='text-gray-700'>Colors: </p>
+              <p className='text-gray-700'>
+                {TEXTS.PRODUCT_DETAILS.COLORS_LABEL}{' '}
+              </p>
               <div className='flex gap-2 mt-2'>
                 {selectedProduct.colors.map((color, idx) => {
                   return (
@@ -122,7 +125,9 @@ const ProductDetails = () => {
 
             {/* Sizes */}
             <div className='mb-4 '>
-              <p className='text-gray-700 '>Size: </p>
+              <p className='text-gray-700 '>
+                {TEXTS.PRODUCT_DETAILS.SIZE_LABEL}{' '}
+              </p>
               <div className='flex gap-2 mt-2'>
                 {selectedProduct.sizes.map((size, idx) => {
                   return (
@@ -141,7 +146,9 @@ const ProductDetails = () => {
             {/* Quantity */}
 
             <div className='mb-6 '>
-              <p className='text-gray-700'>Quantity: </p>
+              <p className='text-gray-700'>
+                {TEXTS.PRODUCT_DETAILS.QUANTITY_LABEL}{' '}
+              </p>
               <div className='flex  items-center space-x-4 mt-2'>
                 <button
                   className='w-8 h-8 px-2 py-1 bg-gray-200 rounded text-lg'
@@ -167,21 +174,29 @@ const ProductDetails = () => {
               disabled={isButtonDisabled}
               className={`${isButtonDisabled ? 'cursor-not-allowed opacity-50 capitalize' : 'hover:bg-gray-900 uppercase'} bg-black text-white py-2 px-6 rounded w-full`}
             >
-              {isButtonDisabled ? 'Adding...' : 'Add to Cart'}
+              {isButtonDisabled
+                ? TEXTS.PRODUCT_DETAILS.ADDING_TO_CART
+                : TEXTS.PRODUCT_DETAILS.ADD_TO_CART}
             </button>
 
             {/* Characteristics */}
             <div className='mt-10 text-gray-700'>
-              <h3 className='text-xl font-bold mb-4'>Characteristics:</h3>
+              <h3 className='text-xl font-bold mb-4'>
+                {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS_TITLE}
+              </h3>
 
               <table className='w-full text-left text-sm text-gray-600'>
                 <tbody>
                   <tr>
-                    <td className='py-1'>Brand</td>
+                    <td className='py-1'>
+                      {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.BRAND}
+                    </td>
                     <td className='py-1'>{selectedProduct.brand}</td>
                   </tr>
                   <tr>
-                    <td className='py-1'>Material</td>
+                    <td className='py-1'>
+                      {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.MATERIAL}
+                    </td>
                     <td className='py-1'>{selectedProduct.material}</td>
                   </tr>
                 </tbody>
@@ -193,7 +208,7 @@ const ProductDetails = () => {
         {/* You May Also Like Section */}
         <div className='mt-20'>
           <h2 className='text-2xl text-center font-medium mb-4'>
-            You May Also Like
+            {TEXTS.PRODUCT_DETAILS.YOU_MAY_ALSO_LIKE}
           </h2>
           <ProductGrid getSimilarProducts={similarProducts} />
         </div>

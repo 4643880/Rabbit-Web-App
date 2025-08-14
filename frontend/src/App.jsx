@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
 import {
   AdminLayout,
+  EditProduct,
   ProductDetails,
   ProductManagement,
   UserLayout,
@@ -50,6 +51,10 @@ function App() {
           <Route index element={<AdminHome />}></Route>
           <Route path='users' element={<UserManagement />}></Route>
           <Route path='products' element={<ProductManagement />}></Route>
+          <Route
+            path=':products/:productId/edit'
+            element={<EditProduct />}
+          ></Route>
         </Route>
       </Routes>
     </BrowserRouter>

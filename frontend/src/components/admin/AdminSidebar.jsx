@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { TEXTS } from '../../constants/texts';
 import { ROUTES } from '../../routes/routes';
 import React from 'react';
 import {
@@ -30,11 +31,13 @@ const AdminSidebar = () => {
           to={ROUTES.ADMIN.DASHBOARD}
           className='text-2xl font-medium text-white'
         >
-          Rabbit
+          {TEXTS.BRAND_NAME}
         </Link>
       </div>
 
-      <h2 className='text-xl font-medium mb-6 text-center'>Admin Dashboard</h2>
+      <h2 className='text-xl font-medium mb-6 text-center'>
+        {TEXTS.ADMIN_DASHBOARD_TITLE}
+      </h2>
 
       <nav className='flex flex-col space-y-2'>
         {adminMenuItems.map(({ name, slug, iconName: Icon }, idx) => (
@@ -58,12 +61,12 @@ const AdminSidebar = () => {
           onClick={handleLogout}
         >
           <FaSignOutAlt />
-          <span>Logout</span>
+          <span>{TEXTS.BUTTONS.LOGOUT}</span>
         </button>
       </div>
 
       <div className='fixed bottom-0 right-0 text-center p-2 w-full text-sm bg-gray-900 text-gray-400'>
-        Developed by Aizaz Haider
+        {TEXTS.FOOTER_CREDIT}
       </div>
     </div>
   );

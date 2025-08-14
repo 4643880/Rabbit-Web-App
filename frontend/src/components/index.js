@@ -26,8 +26,10 @@ import AdminSidebar from './admin/AdminSidebar';
 import DashboardCard from './common/DashboardCard';
 import UserManagement from './admin/UserManagement';
 import ProductManagement from './admin/ProductManagement';
+import EditProduct from './admin/EditProduct';
 
 export {
+  EditProduct,
   ProductManagement,
   UserManagement,
   DashboardCard,

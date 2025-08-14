@@ -4,6 +4,7 @@ import { HiOutlineShoppingBag } from 'react-icons/hi';
 import { HiBars3BottomRight } from 'react-icons/hi2';
 import { CartDrawer, MobileNavDrawer, SearchBar } from '../index';
 import useNavbarController from '../../hooks/use-navbar-hook';
+import { TEXTS } from '../../constants/texts';
 
 const Navbar = () => {
   const {
@@ -20,7 +21,7 @@ const Navbar = () => {
         {/* Left -> Logo */}
         <div>
           <Link to='/' className='text-2xl font-medium'>
-            Rabbit
+            {TEXTS.BRAND_NAME}
           </Link>
         </div>
 
@@ -41,7 +42,7 @@ const Navbar = () => {
         <div className='flex justify-center items-center space-x-4'>
           <Link to='/admin'>
             <span className='block bg-black px-2 rounded text-sm text-white py-0.5'>
-              Admin
+              {TEXTS.NAV.ADMIN}
             </span>
           </Link>
           <Link to='/profile'>

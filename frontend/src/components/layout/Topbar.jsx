@@ -2,6 +2,7 @@ import React from 'react';
 import { TbBrandMeta } from 'react-icons/tb';
 import { IoLogoInstagram } from 'react-icons/io';
 import { RiTwitterXLine } from 'react-icons/ri';
+import { TEXTS } from '../../constants/texts';
 
 const Topbar = () => {
   return (
@@ -19,10 +20,10 @@ const Topbar = () => {
           </a>
         </div>
         <div className='text-sm text-center flex-grow'>
-          <span> We ship world wide - Fast and reliable shipping!</span>
+          <span> {TEXTS.TOPBAR.MESSAGE}</span>
         </div>
         <div className='hidden laptop:block text-sm hover:text-gray-300'>
-          <a href='tel:+92123456789'>+92 312 - 345678910</a>
+          <a href='tel:+92123456789'>{TEXTS.TOPBAR.PHONE}</a>
         </div>
       </div>
     </div>

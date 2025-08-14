@@ -2,6 +2,7 @@ import { IoMdClose, IoMdRocket } from 'react-icons/io';
 import { CartContent, MyButton } from '../index';
 import { useNavigate } from 'react-router';
 import { ROUTES } from '../../routes/routes';
+import { TEXTS } from '../../constants/texts';
 
 const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
   const navigate = useNavigate();
@@ -24,7 +25,9 @@ const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
 
       {/* Cart Content with Scrollable Area */}
       <div className='flex-grow p-4 overflow-y-auto'>
-        <h1 className='text-xl font-semibold mb-4'>Your Cart</h1>
+        <h1 className='text-xl font-semibold mb-4'>
+          {TEXTS.CART_DRAWER.TITLE}
+        </h1>
         {/* Cart Content Will Display Here as List View */}
         <CartContent />
       </div>
@@ -37,10 +40,10 @@ const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
           className='py-3 rounded-lg font-semibold hover:bg-gray-800 transition duration-300 w-full'
           onClick={handleCheckout}
         >
-          Checkout
+          {TEXTS.CART_DRAWER.CHECKOUT_BUTTON}
         </MyButton>
         <p className='text-sm tracking-tighter text-gray-500 mt-2 text-center'>
-          Shipping, Taxes, and discount codes calculated at checkout.
+          {TEXTS.CART_DRAWER.CHECKOUT_NOTE}
         </p>
       </div>
     </div>

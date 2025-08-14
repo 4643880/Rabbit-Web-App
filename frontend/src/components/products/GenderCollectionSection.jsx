@@ -6,6 +6,7 @@ import menCollectionImage from '../../assets/mens-collection.webp';
 import womenCollectionImage from '../../assets/womens-collection.webp';
 import GenderCollectionCard from './GenderCollectionCard';
 import { ROUTES } from '../../routes/routes';
+import { TEXTS } from '../../constants/texts';
 
 const GenderCollectionSection = () => {
   return (
@@ -14,10 +15,12 @@ const GenderCollectionSection = () => {
         <GenderCollectionCard
           imgLink={womenCollectionImage}
           ShopNowUrl={ROUTES.USER.COLLECTIONS.FILTER({ gender: 'Women' })}
+          title={TEXTS.GENDER_COLLECTION.WOMEN_TITLE}
         />
         <GenderCollectionCard
           imgLink={menCollectionImage}
           ShopNowUrl={ROUTES.USER.COLLECTIONS.FILTER({ gender: 'Men' })}
+          title={TEXTS.GENDER_COLLECTION.MEN_TITLE}
         />
       </div>
     </section>

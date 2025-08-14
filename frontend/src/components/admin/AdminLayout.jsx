@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FaBars } from 'react-icons/fa';
 import AdminSidebar from './AdminSidebar';
 import { Outlet } from 'react-router';
+import { TEXTS } from '../../constants/texts';
 
 const AdminLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -16,7 +17,9 @@ const AdminLayout = () => {
         <button onClick={toggleSidebar}>
           <FaBars size={24} />
         </button>
-        <h1 className='ml-4 text-xl font-medium'>Admin Dashboard</h1>
+        <h1 className='ml-4 text-xl font-medium'>
+          {TEXTS.ADMIN_DASHBOARD_TITLE}
+        </h1>
       </div>
 
       {/* Overlay For Mobile Sidebar */}
