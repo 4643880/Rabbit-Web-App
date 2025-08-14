@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import loginImg from '../assets/login.webp';
 import config from '../config/env.config.js';
 import { ROUTES } from '../routes/routes.js';
+import { TEXTS } from '../constants/texts.js';
 
 const Login = () => {
   // const [email, setEmail] = useState('');
@@ -30,28 +31,30 @@ const Login = () => {
           className='w-full max-w-md bg-white  p-8 rounded-lg border shadow-sm'
         >
           <div className='flex justify-center mb-6'>
-            <h2 className='text-xl font-medium'>Rabbit</h2>
+            <h2 className='text-xl font-medium'>
+              {TEXTS.AUTH.LOGIN.BRAND_NAME}
+            </h2>
           </div>
-          <h2 className='text-2xl font-bold text-center mb-6'>Hey there! 👋</h2>
-          <p className='text-center mb-6'>
-            Enter Your Username and Password to Log In
-          </p>
+          <h2 className='text-2xl font-bold text-center mb-6'>
+            {TEXTS.AUTH.LOGIN.GREETING}
+          </h2>
+          <p className='text-center mb-6'>{TEXTS.AUTH.LOGIN.SUBTITLE}</p>
           <div className='mb-4'>
             <Input
-              label={'Email'}
+              label={TEXTS.AUTH.LOGIN.EMAIL_LABEL}
               labelColor={'text-black'}
               labelClassName={`block text-sm font-semibold mb-2`}
               type='email'
-              placeholder='Enter your email address'
+              placeholder={TEXTS.AUTH.LOGIN.EMAIL_PLACEHOLDER}
               borderColor='text-black'
               className={`w-full p-2 border bg-white rounded`}
               error={errors.email?.message}
               {...register('email', {
-                required: 'Email is required',
+                required: TEXTS.AUTH.LOGIN.VALIDATION.EMAIL_REQUIRED,
                 validate: {
                   matchPattern: value =>
                     /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                    'Email address must be a valid address'
+                    TEXTS.AUTH.LOGIN.VALIDATION.EMAIL_INVALID
                 }
               })}
             />
@@ -69,32 +72,33 @@ const Login = () => {
           </div>
           <div className='mb-4'>
             <Input
-              label={'Password'}
+              label={TEXTS.AUTH.LOGIN.PASSWORD_LABEL}
               labelColor={'text-black'}
               labelClassName={`block text-sm font-semibold mb-2`}
               type='password'
-              placeholder='Enter your password'
+              placeholder={TEXTS.AUTH.LOGIN.PASSWORD_PLACEHOLDER}
               borderColor='text-black'
               className={`w-full p-2 border bg-white rounded`}
               error={errors.password?.message}
               {...register('password', {
-                required: 'Password is required',
+                required: TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_REQUIRED,
                 minLength: {
                   value: 8,
-                  message: 'Password must be at least 8 characters'
+                  message: TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_MIN
                 },
                 validate: {
                   hasUpperCase: value =>
                     /[A-Z]/.test(value) ||
-                    'Must contain at least one uppercase letter',
+                    TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_UPPER,
                   hasLowerCase: value =>
                     /[a-z]/.test(value) ||
-                    'Must contain at least one lowercase letter',
+                    TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_LOWER,
                   hasNumber: value =>
-                    /[0-9]/.test(value) || 'Must contain at least one number',
+                    /[0-9]/.test(value) ||
+                    TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_NUMBER,
                   hasSpecialChar: value =>
                     /[^A-Za-z0-9]/.test(value) ||
-                    'Must contain at least one special character'
+                    TEXTS.AUTH.LOGIN.VALIDATION.PASSWORD_SPECIAL
                 }
               })}
             />
@@ -114,12 +118,12 @@ const Login = () => {
             type='submit'
             className='w-full bg-black text-white p-2 rounded-lg font-semibold hover:bg-gray-800 transition-all'
           >
-            Sign In
+            {TEXTS.AUTH.LOGIN.SIGN_IN}
           </button>
           <p className='mt-6 text-center text-sm'>
-            Don't have an account?{' '}
+            {TEXTS.AUTH.LOGIN.NO_ACCOUNT}{' '}
             <Link to={ROUTES.AUTH.REGISTER} className='text-blue-500 '>
-              Register
+              {TEXTS.AUTH.LOGIN.REGISTER_LINK}
             </Link>
           </p>
         </form>

@@ -1,3 +1,4 @@
+import { TEXTS } from '../constants/texts';
 import { checkout } from '..//data/checkout';
 import React from 'react';
 
@@ -13,7 +14,7 @@ const OrderConfirmationPage = () => {
   return (
     <div className='max-w-4xl mx-auto p-6 bg-white'>
       <h1 className='text-4xl font-bold text-center text-emerald-700 mb-8 capitalize'>
-        Thank you for your order
+        {TEXTS.ORDER_CONFIRMATION.TITLE}
       </h1>
 
       {checkout && (
@@ -22,17 +23,18 @@ const OrderConfirmationPage = () => {
             {/* Order Id & Date */}
             <div>
               <h2 className='text-xl font-semibold'>
-                Order ID: {checkout._id}
+                {TEXTS.ORDER_CONFIRMATION.ORDER_ID_LABEL} {checkout._id}
               </h2>
               <p className='text-gray-500'>
-                Order Date: {new Date(checkout.createdAt).toLocaleDateString()}
+                {TEXTS.ORDER_CONFIRMATION.ORDER_DATE_LABEL}{' '}
+                {new Date(checkout.createdAt).toLocaleDateString()}
               </p>
             </div>
 
             {/* Estimated Delivery */}
             <div className=''>
               <p className='text-emerald-700 text-sm'>
-                Estimated Delivery:{' '}
+                {TEXTS.ORDER_CONFIRMATION.ESTIMATED_DELIVERY_LABEL}{' '}
                 {calculateEstimatedDelivery(checkout.createdAt)}
               </p>
             </div>
@@ -57,7 +59,8 @@ const OrderConfirmationPage = () => {
                   <div className='ml-auto text-right'>
                     <p className='text-md'>$ {eachItem.price}</p>
                     <p className='text-sm text-gray-500'>
-                      Qty: {eachItem.quantity}
+                      {TEXTS.ORDER_CONFIRMATION.ITEM.QTY_LABEL}{' '}
+                      {eachItem.quantity}
                     </p>
                   </div>
                 </div>
@@ -69,13 +72,19 @@ const OrderConfirmationPage = () => {
           <div className='grid grid-cols-2 gap-8'>
             {/* Payment Info */}
             <div className=''>
-              <h4 className='text-lg font-semibold mb-2'>Payment</h4>
-              <p className='text-gray-600'>Paypal</p>
+              <h4 className='text-lg font-semibold mb-2'>
+                {TEXTS.ORDER_CONFIRMATION.PAYMENT_SECTION.TITLE}
+              </h4>
+              <p className='text-gray-600'>
+                {TEXTS.ORDER_CONFIRMATION.PAYMENT_SECTION.METHOD_PAYPAL}
+              </p>
             </div>
 
             {/* Delivery Info */}
             <div className=''>
-              <h4 className='text-lg font-semibold mb-2'>Delivery</h4>
+              <h4 className='text-lg font-semibold mb-2'>
+                {TEXTS.ORDER_CONFIRMATION.DELIVERY_SECTION.TITLE}
+              </h4>
               <p className='text-gray-600'>
                 {checkout.shippingAddress.address}
               </p>

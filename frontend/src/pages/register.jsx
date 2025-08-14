@@ -5,6 +5,7 @@ import { Input } from '../components';
 import { Link } from 'react-router';
 import config from '../config/env.config';
 import { ROUTES } from '../routes/routes';
+import { TEXTS } from '../constants/texts';
 const Register = () => {
   // const [email, setEmail] = useState('');
   // const [password, setPassword] = useState('');
@@ -29,52 +30,52 @@ const Register = () => {
           className='w-full max-w-md bg-white  p-8 rounded-lg border shadow-sm'
         >
           <div className='flex justify-center mb-6'>
-            <h2 className='text-xl font-medium'>Rabbit</h2>
+            <h2 className='text-xl font-medium'>{TEXTS.BRAND_NAME}</h2>
           </div>
-          <h2 className='text-2xl font-bold text-center mb-6'>Hey there! 👋</h2>
-          <p className='text-center mb-6'>
-            Create your account by entering your name, email, and password
-          </p>
+          <h2 className='text-2xl font-bold text-center mb-6'>
+            {TEXTS.AUTH.REGISTER.TITLE}
+          </h2>
+          <p className='text-center mb-6'>{TEXTS.AUTH.REGISTER.SUBTITLE}</p>
           <div className='mb-4'>
             <Input
-              label={'Name'}
+              label={TEXTS.AUTH.REGISTER.NAME_LABEL}
               labelColor={'text-black'}
               labelClassName='block text-sm font-semibold mb-2'
               type='text'
-              placeholder='Enter your full name'
+              placeholder={TEXTS.AUTH.REGISTER.NAME_PLACEHOLDER}
               borderColor='text-black'
               className='w-full p-2 border bg-white rounded'
               error={errors.name?.message}
               {...register('name', {
-                required: 'Name is required',
+                required: TEXTS.AUTH.REGISTER.VALIDATION.NAME_REQUIRED,
                 minLength: {
                   value: 2,
-                  message: 'Name must be at least 2 characters'
+                  message: TEXTS.AUTH.REGISTER.VALIDATION.NAME_MIND
                 },
                 validate: {
                   noNumbers: value =>
                     /^[A-Za-z\s]+$/.test(value) ||
-                    'Name must not contain numbers or special characters'
+                    TEXTS.AUTH.REGISTER.VALIDATION.NAME_NO_NUMBERS
                 }
               })}
             />
           </div>
           <div className='mb-4'>
             <Input
-              label={'Email'}
+              label={TEXTS.AUTH.REGISTER.EMAIL_LABEL}
               labelColor={'text-black'}
               labelClassName={`block text-sm font-semibold mb-2`}
               type='email'
-              placeholder='Enter your email address'
+              placeholder={TEXTS.AUTH.REGISTER.EMAIL_PLACEHOLDER}
               borderColor='text-black'
               className={`w-full p-2 border bg-white rounded`}
               error={errors.email?.message}
               {...register('email', {
-                required: 'Email is required',
+                required: TEXTS.AUTH.REGISTER.VALIDATION.EMAIL_REQUIRED,
                 validate: {
                   matchPattern: value =>
                     /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                    'Email address must be a valid address'
+                    TEXTS.AUTH.REGISTER.VALIDATION.EMAIL_INVALID
                 }
               })}
             />
@@ -92,32 +93,33 @@ const Register = () => {
           </div>
           <div className='mb-4'>
             <Input
-              label={'Password'}
+              label={TEXTS.AUTH.REGISTER.PASSWORD_LABEL}
               labelColor={'text-black'}
               labelClassName={`block text-sm font-semibold mb-2`}
               type='password'
-              placeholder='Enter your password'
+              placeholder={TEXTS.AUTH.REGISTER.PASSWORD_PLACEHOLDER}
               borderColor='text-black'
               className={`w-full p-2 border bg-white rounded`}
               error={errors.password?.message}
               {...register('password', {
-                required: 'Password is required',
+                required: TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_REQUIRED,
                 minLength: {
                   value: 8,
-                  message: 'Password must be at least 8 characters'
+                  message: TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_MIN
                 },
                 validate: {
                   hasUpperCase: value =>
                     /[A-Z]/.test(value) ||
-                    'Must contain at least one uppercase letter',
+                    TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_UPPERCASE,
                   hasLowerCase: value =>
                     /[a-z]/.test(value) ||
-                    'Must contain at least one lowercase letter',
+                    TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_LOWERCASE,
                   hasNumber: value =>
-                    /[0-9]/.test(value) || 'Must contain at least one number',
+                    /[0-9]/.test(value) ||
+                    TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_NUMBER,
                   hasSpecialChar: value =>
                     /[^A-Za-z0-9]/.test(value) ||
-                    'Must contain at least one special character'
+                    TEXTS.AUTH.REGISTER.VALIDATION.PASSWORD_SPECIAL
                 }
               })}
             />
@@ -137,12 +139,12 @@ const Register = () => {
             type='submit'
             className='w-full bg-black text-white p-2 rounded-lg font-semibold hover:bg-gray-800 transition-all'
           >
-            Sign Up
+            {TEXTS.AUTH.REGISTER.BUTTON}
           </button>
           <p className='mt-6 text-center text-sm'>
-            Already have an account?{' '}
+            {TEXTS.AUTH.REGISTER.ALREADY_ACCOUNT}{' '}
             <Link to={ROUTES.AUTH.LOGIN} className='text-blue-500 '>
-              Sign in
+              {TEXTS.AUTH.REGISTER.LOGIN_LINK}
             </Link>
           </p>
         </form>

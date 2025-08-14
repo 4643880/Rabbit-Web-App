@@ -1,6 +1,7 @@
 import cart from '../data/cart';
 import { PaypalButton } from '../components';
 import useCheckoutHook from '../hooks/use-checkout-hook';
+import { TEXTS } from '..//constants/texts';
 
 const Checkout = () => {
   const {
@@ -15,14 +16,14 @@ const Checkout = () => {
     <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto py-10 px-6 tracking-tighter'>
       {/* Left Part */}
       <div className='bg-white rounded-lg p-6'>
-        <h2 className='text-2xl uppercase mb-6'>Checkout</h2>
+        <h2 className='text-2xl uppercase mb-6'>{TEXTS.CHECKOUT.TITLE}</h2>
         <form onSubmit={handleCreateCheckout}>
-          <h3 className='text-lg mb-4'>Contact Details</h3>
+          <h3 className='text-lg mb-4'>{TEXTS.CHECKOUT.CONTACT_DETAILS}</h3>
 
           {/* Email Address */}
           <div className='mb-4'>
             <label htmlFor='' className='block text-gray-700'>
-              Email
+              {TEXTS.CHECKOUT.EMAIL}
             </label>
             <input
               type='email'
@@ -32,12 +33,12 @@ const Checkout = () => {
             />
           </div>
 
-          <h3 className='text-lg mb-4'>Delivery</h3>
+          <h3 className='text-lg mb-4'>{TEXTS.CHECKOUT.DELIVERY}</h3>
           <div className='mb-4 grid grid-cols-2 gap-4'>
             {/* First Name */}
             <div>
               <label htmlFor='' className='block text-gray-700'>
-                First Name
+                {TEXTS.CHECKOUT.FIRST_NAME}
               </label>
               <input
                 type='text'
@@ -52,7 +53,7 @@ const Checkout = () => {
             {/* Last Name */}
             <div>
               <label htmlFor='' className='block text-gray-700'>
-                Last Name
+                {TEXTS.CHECKOUT.LAST_NAME}
               </label>
               <input
                 type='text'
@@ -68,7 +69,7 @@ const Checkout = () => {
           {/* Address */}
           <div className='mb-4'>
             <label htmlFor='' className='block text-gray-700'>
-              Address
+              {TEXTS.CHECKOUT.ADDRESS}
             </label>
             <input
               type='text'
@@ -84,7 +85,7 @@ const Checkout = () => {
             {/* City */}
             <div>
               <label htmlFor='' className='block text-gray-700'>
-                City
+                {TEXTS.CHECKOUT.CITY}
               </label>
               <input
                 type='text'
@@ -99,7 +100,7 @@ const Checkout = () => {
             {/* Postal Code */}
             <div>
               <label htmlFor='' className='block text-gray-700'>
-                Postal Code
+                {TEXTS.CHECKOUT.POSTAL_CODE}
               </label>
               <input
                 type='text'
@@ -115,7 +116,7 @@ const Checkout = () => {
           {/* Country */}
           <div className='mb-4'>
             <label htmlFor='' className='block text-gray-700'>
-              Country
+              {TEXTS.CHECKOUT.COUNTRY}
             </label>
             <input
               type='text'
@@ -130,7 +131,7 @@ const Checkout = () => {
           {/* Phone Number */}
           <div className='mb-4'>
             <label htmlFor='' className='block text-gray-700'>
-              Phone Number
+              {TEXTS.CHECKOUT.PHONE_NUMBER}
             </label>
             <input
               type='tel'
@@ -148,16 +149,18 @@ const Checkout = () => {
                 type='submit'
                 className='w-full bg-black text-white py-3 rounded'
               >
-                Continue to Payment
+                {TEXTS.CHECKOUT.CONTINUE_TO_PAYMENT}
               </button>
             ) : (
               <div className=''>
-                <h3 className='text-lg mb-4'>Pay with Paypal</h3>
+                <h3 className='text-lg mb-4'>
+                  {TEXTS.CHECKOUT.PAY_WITH_PAYPAL}
+                </h3>
                 <PaypalButton
                   getAmount={100}
                   getOnSuccessFunc={handlePaymentSuccess}
                   getOnErrorFunc={err =>
-                    alert('Payment Failed. Try again.', err)
+                    alert(TEXTS.CHECKOUT.PAYMENT_FAILED, err)
                   }
                 />
               </div>
@@ -169,7 +172,7 @@ const Checkout = () => {
       {/* Right Part */}
 
       <div className='bg-gray-50 p-6 rounded-lg '>
-        <h3 className='text-lg mb-4'>Order Summary</h3>
+        <h3 className='text-lg mb-4'>{TEXTS.CHECKOUT.ORDER_SUMMARY}</h3>
         <div className='border-t py-4 mb-4'>
           {cart.products.map((eachProduct, idx) => (
             <div
@@ -186,8 +189,12 @@ const Checkout = () => {
                   <h3 className='text-md whitespace-nowrap'>
                     {eachProduct.name}
                   </h3>
-                  <p className='text-gray-500'>Size: {eachProduct.size}</p>
-                  <p className='text-gray-500'>Color: {eachProduct.color}</p>
+                  <p className='text-gray-500'>
+                    {TEXTS.CHECKOUT.SIZE}: {eachProduct.size}
+                  </p>
+                  <p className='text-gray-500'>
+                    {TEXTS.CHECKOUT.COLOR}: {eachProduct.color}
+                  </p>
                 </div>
               </div>
               <div className='text-xl'>
@@ -199,19 +206,19 @@ const Checkout = () => {
 
         {/* Subtotal Price  */}
         <div className='flex justify-between items-center text-lg mb-4'>
-          <p className=''>Subtotal</p>
+          <p className=''>{TEXTS.CHECKOUT.SUBTOTAL}</p>
           <p className=''>${cart.totalPrice.toLocaleString()}</p>
         </div>
 
         {/* Shipping */}
         <div className='flex justify-between items-center text-lg'>
-          <p className=''>Shipping</p>
-          <p className=''>Free</p>
+          <p className=''>{TEXTS.CHECKOUT.SHIPPING}</p>
+          <p className=''>{TEXTS.CHECKOUT.SHIPPING_FREE}</p>
         </div>
 
         {/* Total Price */}
         <div className='flex justify-between items-center text-lg mt-4 border-t pt-4'>
-          <p className=''>Total</p>
+          <p className=''>{TEXTS.CHECKOUT.TOTAL}</p>
           <p className=''>${cart.totalPrice.toLocaleString()}</p>
         </div>
       </div>

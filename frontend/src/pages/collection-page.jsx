@@ -1,6 +1,7 @@
 import { FaFilter } from 'react-icons/fa';
 import { FilterSideBar, ProductGrid, SortOptions } from '../components';
 import useCollectionHook from '../hooks/use-collection-hook';
+import { TEXTS } from '../constants/texts';
 
 const CollectionPage = () => {
   const {
@@ -29,7 +30,9 @@ const CollectionPage = () => {
         <FilterSideBar />
       </div>
       <div className='flex-grow p-4'>
-        <h2 className='text-2xl uppercase mb-4'>All Collection</h2>
+        <h2 className='text-2xl uppercase mb-4'>
+          {TEXTS.COLLECTION_PAGE.TITLE}
+        </h2>
         {/* Sort Options */}
         <SortOptions />
         <ProductGrid getSimilarProducts={products} />

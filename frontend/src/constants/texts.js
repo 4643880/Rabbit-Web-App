@@ -220,5 +220,141 @@ export const TEXTS = {
     SHIPPING: 'Shipping',
     SHIPPING_FREE: 'Free',
     TOTAL: 'Total'
+  },
+  COLLECTION_PAGE: {
+    TITLE: 'All Collection',
+    MOBILE_FILTER: 'Filter'
+  },
+  HOME: {
+    BEST_SELLER: 'Best Seller',
+    TOP_WOMEN_WEAR: 'Top Wears for Women'
+  },
+  AUTH: {
+    LOGIN: {
+      BRAND_NAME: 'Rabbit',
+      GREETING: 'Hey there! 👋',
+      SUBTITLE: 'Enter Your Username and Password to Log In',
+      EMAIL_LABEL: 'Email',
+      EMAIL_PLACEHOLDER: 'Enter your email address',
+      PASSWORD_LABEL: 'Password',
+      PASSWORD_PLACEHOLDER: 'Enter your password',
+      SIGN_IN: 'Sign In',
+      NO_ACCOUNT: "Don't have an account?",
+      REGISTER_LINK: 'Register',
+      VALIDATION: {
+        EMAIL_REQUIRED: 'Email is required',
+        EMAIL_INVALID: 'Email address must be a valid address',
+        PASSWORD_REQUIRED: 'Password is required',
+        PASSWORD_MIN: 'Password must be at least 8 characters',
+        PASSWORD_UPPER: 'Must contain at least one uppercase letter',
+        PASSWORD_LOWER: 'Must contain at least one lowercase letter',
+        PASSWORD_NUMBER: 'Must contain at least one number',
+        PASSWORD_SPECIAL: 'Must contain at least one special character'
+      }
+    },
+    REGISTER: {
+      TITLE: 'Hey there! 👋',
+      SUBTITLE:
+        'Create your account by entering your name, email, and password',
+      NAME_LABEL: 'Name',
+      NAME_PLACEHOLDER: 'Enter your full name',
+      EMAIL_LABEL: 'Email',
+      EMAIL_PLACEHOLDER: 'Enter your email address',
+      PASSWORD_LABEL: 'Password',
+      PASSWORD_PLACEHOLDER: 'Enter your password',
+      BUTTON: 'Sign Up',
+      ALREADY_ACCOUNT: 'Already have an account?',
+      LOGIN_LINK: 'Sign in',
+      VALIDATION: {
+        NAME_REQUIRED: 'Name is required',
+        NAME_MIN: 'Name must be at least 2 characters',
+        NAME_NO_NUMBERS: 'Name must not contain numbers or special characters',
+        EMAIL_REQUIRED: 'Email is required',
+        EMAIL_INVALID: 'Email address must be a valid address',
+        PASSWORD_REQUIRED: 'Password is required',
+        PASSWORD_MIN: 'Password must be at least 8 characters',
+        PASSWORD_UPPERCASE: 'Must contain at least one uppercase letter',
+        PASSWORD_LOWERCASE: 'Must contain at least one lowercase letter',
+        PASSWORD_NUMBER: 'Must contain at least one number',
+        PASSWORD_SPECIAL: 'Must contain at least one special character'
+      }
+    }
+  },
+  MY_ORDERS: {
+    LOADING_TEXT: 'Please wait...',
+    TITLE: 'My Orders',
+    TABLE_HEADERS: {
+      IMAGE: 'Image',
+      ORDER_ID: 'Order ID',
+      CREATED: 'Created',
+      SHIPPING_ADDRESS: 'Shipping Address',
+      ITEMS: 'Items',
+      PRICE: 'Price',
+      STATUS: 'Status'
+    },
+    STATUS: {
+      PAID: 'Paid',
+      PENDING: 'Pending'
+    },
+    EMPTY_STATE: {
+      TITLE: 'You have no orders yet',
+      DESCRIPTION: 'Looks like you haven’t placed any orders yet.',
+      BUTTON_TEXT: 'Start Shopping'
+    }
+  },
+  ORDER_CONFIRMATION: {
+    TITLE: 'Thank you for your order',
+    ORDER_ID_LABEL: 'Order ID:',
+    ORDER_DATE_LABEL: 'Order Date:',
+    ESTIMATED_DELIVERY_LABEL: 'Estimated Delivery:',
+    PAYMENT_SECTION: {
+      TITLE: 'Payment',
+      METHOD_PAYPAL: 'Paypal'
+    },
+    DELIVERY_SECTION: {
+      TITLE: 'Delivery'
+    },
+    ITEM: {
+      QTY_LABEL: 'Qty:'
+    }
+  },
+  PROFILE: {
+    NAME_PLACEHOLDER: 'John Doe',
+    EMAIL_PLACEHOLDER: 'John@gmail.com',
+    LOGOUT_BUTTON: 'Logout'
+  },
+  ORDERS: {
+    DETAILS: {
+      TITLE: 'Order Details',
+      ORDER_ID_PREFIX: 'Order ID: #',
+      PAYMENT_INFO_TITLE: 'Payment Info',
+      PAYMENT_METHOD_PREFIX: 'Payment Method: ',
+      PAYMENT_STATUS_PREFIX: 'Status: ',
+      SHIPPING_INFO_TITLE: 'Shipping Info',
+      SHIPPING_METHOD_PREFIX: 'Shipping Method: ',
+      SHIPPING_ADDRESS_PREFIX: 'Address: ',
+      PRODUCTS_TITLE: 'Products',
+      TABLE: {
+        NAME: 'Name',
+        UNIT_PRICE: 'Unit Price',
+        QUANTITY: 'Quantity',
+        TOTAL: 'Total'
+      },
+      STATUS: {
+        PAID: 'Paid',
+        UNPAID: 'Unpaid',
+        APPROVED: 'Approved',
+        PENDING: 'Pending',
+        DELIVERED: 'Delivered',
+        PENDING_DELIVERY: 'Pending Delivery'
+      },
+      BACK_TO_MY_ORDERS: 'Back to My Orders',
+      EMPTY: {
+        TITLE: 'No Order Details Found',
+        MESSAGE:
+          'We couldn’t find any details for this order. It may have been deleted or the ID is incorrect.',
+        GO_BACK: 'Go Back'
+      }
+    }
   }
 };

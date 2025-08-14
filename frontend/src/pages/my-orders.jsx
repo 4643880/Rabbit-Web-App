@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { GridLoader } from 'react-spinners';
 import { LoadingSpinner } from '../components';
 import { ROUTES } from '../routes/routes';
+import { TEXTS } from '../constants/texts';
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -24,25 +25,41 @@ const MyOrders = () => {
 
   return isLoading ? (
     <LoadingSpinner
-      loadingText='Please wait...'
+      loadingText={TEXTS.MY_ORDERS.LOADING_TEXT}
       overlay={true}
       fullScreen={true}
       loadingTextColor='text-white'
     />
   ) : (
     <div className='mx-auto p-4 sm:p-6 '>
-      <h2 className='text-xl sm:text-2xl font-bold mb-6'>My Orders</h2>
+      <h2 className='text-xl sm:text-2xl font-bold mb-6'>
+        {TEXTS.MY_ORDERS.TITLE}
+      </h2>
       <div className='relative shadow-md sm:rounded-lg overflow-x-auto'>
         <table className='min-w-full text-left text-gray-500'>
           <thead className='bg-gray-100 text-xs uppercase text-gray-700 whitespace-nowrap'>
             <tr className=''>
-              <th className='py-2 px-4 sm:py-3'>Image</th>
-              <th className='py-2 px-4 sm:py-3'>Order ID</th>
-              <th className='py-2 px-4 sm:py-3'>Created</th>
-              <th className='py-2 px-4 sm:py-3'>Shipping Address</th>
-              <th className='py-2 px-4 sm:py-3'>Items</th>
-              <th className='py-2 px-4 sm:py-3'>Price</th>
-              <th className='py-2 px-4 sm:py-3'>Status</th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.IMAGE}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.ORDER_ID}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.CREATED}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.SHIPPING_ADDRESS}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.ITEMS}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.PRICE}
+              </th>
+              <th className='py-2 px-4 sm:py-3'>
+                {TEXTS.MY_ORDERS.TABLE_HEADERS.STATUS}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -94,11 +111,11 @@ const MyOrders = () => {
                     >
                       {eachOrder.isPaid ? (
                         <>
-                          ✅ <span>Paid</span>
+                          ✅ <span>{TEXTS.MY_ORDERS.STATUS.PAID}</span>
                         </>
                       ) : (
                         <>
-                          ⚠️ <span>Pending</span>
+                          ⚠️ <span>{TEXTS.MY_ORDERS.STATUS.PENDING}</span>
                         </>
                       )}
                     </span>
@@ -115,13 +132,13 @@ const MyOrders = () => {
                       className='w-24 h-24 mb-4 opacity-80'
                     />
                     <h3 className='text-lg font-semibold mb-1'>
-                      You have no orders yet
+                      {TEXTS.MY_ORDERS.EMPTY_STATE.TITLE}
                     </h3>
                     <p className='text-sm text-gray-400 mb-4'>
-                      Looks like you haven’t placed any orders yet.
+                      {TEXTS.MY_ORDERS.EMPTY_STATE.DESCRIPTION}
                     </p>
                     <button className='px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition'>
-                      Start Shopping
+                      {TEXTS.MY_ORDERS.EMPTY_STATE.BUTTON_TEXT}
                     </button>
                   </div>
                 </td>

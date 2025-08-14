@@ -9,6 +9,7 @@ import {
   ProductGrid
 } from '../components';
 import topWearsForWomenProducts from '../data/top-wears-for-women';
+import { TEXTS } from '../constants/texts';
 
 const Home = () => {
   return (
@@ -17,12 +18,14 @@ const Home = () => {
       <GenderCollectionSection />
       <NewArrivals />
       {/* Best Seller Section*/}
-      <h2 className='text-3xl text-center font-bold mb-4 pt-8'>Best Seller</h2>
+      <h2 className='text-3xl text-center font-bold mb-4 pt-8'>
+        {TEXTS.HOME.BEST_SELLER}
+      </h2>
       <ProductDetails />
       {/* Top Wears For Women */}
       <div className='container mx-auto'>
         <h2 className='text-3xl text-center font-bold mb-4'>
-          Top Wears for Women
+          {TEXTS.HOME.TOP_WOMEN_WEAR}
         </h2>
         <ProductGrid getSimilarProducts={topWearsForWomenProducts} />
       </div>
