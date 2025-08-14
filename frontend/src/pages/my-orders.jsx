@@ -4,6 +4,7 @@ import noOrdersImg from '../assets/no-orders.png';
 import { useNavigate } from 'react-router';
 import { GridLoader } from 'react-spinners';
 import { LoadingSpinner } from '../components';
+import { ROUTES } from '../routes/routes';
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -11,14 +12,14 @@ const MyOrders = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const handleRowClick = getOrderId => {
-    navigate(`/order/${getOrderId}`);
+    navigate(ROUTES.USER.ORDER_DETAILS(getOrderId));
   };
 
   useEffect(() => {
     setTimeout(() => {
       setOrders(mockOrders);
       setIsLoading(false);
-    }, 1000000);
+    }, 1000);
   }, []);
 
   return isLoading ? (

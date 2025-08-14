@@ -1,3 +1,4 @@
+import { ROUTES } from '../routes/routes';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -28,7 +29,7 @@ const useCheckoutHook = () => {
 
   const handlePaymentSuccess = getOrderDetails => {
     console.log('Payment Successful.', getOrderDetails);
-    navigate('/order-confirmation');
+    navigate(ROUTES.USER.ORDER_CONFIRMATION);
   };
 
   return {

@@ -2,6 +2,7 @@ import { BiShoppingBag } from 'react-icons/bi';
 import { DashboardCard } from '../components';
 import React, { useEffect, useState } from 'react';
 import { allOrders as ordersList } from '../data/all-orders';
+import { ROUTES } from '../routes/routes';
 
 const AdminHome = () => {
   const [allOrders, setAllOrders] = useState([]);
@@ -21,13 +22,13 @@ const AdminHome = () => {
           title={'Total Orders'}
           subtitle={'200'}
           getLinkName={'Manage Orders'}
-          getSlug={'/admin/orders'}
+          getSlug={ROUTES.ADMIN.ORDERS}
         />
         <DashboardCard
           title={'Total Products'}
           subtitle={'40'}
           getLinkName={'Manage Products'}
-          getSlug={'/admin/products'}
+          getSlug={ROUTES.ADMIN.PRODUCTS}
         />
       </div>
 

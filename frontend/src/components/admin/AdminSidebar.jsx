@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { ROUTES } from '../../routes/routes';
 import React from 'react';
 import {
   FaBoxOpen,
@@ -19,13 +20,16 @@ const AdminSidebar = () => {
   ];
 
   const handleLogout = () => {
-    navigate('/');
+    navigate(ROUTES.HOME);
   };
 
   return (
     <div className='p-6 text-white'>
       <div className='mb-6'>
-        <Link to={'/admin'} className='text-2xl font-medium text-white'>
+        <Link
+          to={ROUTES.ADMIN.DASHBOARD}
+          className='text-2xl font-medium text-white'
+        >
           Rabbit
         </Link>
       </div>

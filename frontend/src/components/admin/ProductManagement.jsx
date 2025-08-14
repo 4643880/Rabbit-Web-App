@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import useProductManagement from '../../hooks/use-product-management';
+import { ROUTES } from '../../routes/routes';
 
 const ProductManagement = () => {
   const { allProducts, handleDeleteProduct } = useProductManagement();
@@ -31,7 +32,7 @@ const ProductManagement = () => {
                   <td className='w-1/4 p-4'>{eachProduct.sku}</td>
                   <td className='w-1/4 p-4'>
                     <Link
-                      to={`/admin/products/${eachProduct._id}/edit`}
+                      to={ROUTES.ADMIN.EDIT_PRODUCT(eachProduct._id)}
                       className='bg-yellow-500 text-white px-2 py-1 rounded mr-2 hover:bg-yellow-600 w-20 inline-block text-center'
                     >
                       Edit

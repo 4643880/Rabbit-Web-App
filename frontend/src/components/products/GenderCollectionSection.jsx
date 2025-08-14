@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import menCollectionImage from '../../assets/mens-collection.webp';
 import womenCollectionImage from '../../assets/womens-collection.webp';
 import GenderCollectionCard from './GenderCollectionCard';
+import { ROUTES } from '../../routes/routes';
 
 const GenderCollectionSection = () => {
   return (
@@ -12,11 +13,11 @@ const GenderCollectionSection = () => {
       <div className='container mx-auto flex flex-col md:flex-row gap-8'>
         <GenderCollectionCard
           imgLink={womenCollectionImage}
-          ShopNowUrl={'/collections/all?gender=Women'}
+          ShopNowUrl={ROUTES.USER.COLLECTIONS.FILTER({ gender: 'Women' })}
         />
         <GenderCollectionCard
           imgLink={menCollectionImage}
-          ShopNowUrl={'/collections/all?gender=Men'}
+          ShopNowUrl={ROUTES.USER.COLLECTIONS.FILTER({ gender: 'Men' })}
         />
       </div>
     </section>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import featuredCollectionImg from '../../assets/featured.webp';
+import { ROUTES } from '../../routes/routes';
 
 const FeaturedCollection = () => {
   return (
@@ -20,7 +21,7 @@ const FeaturedCollection = () => {
             everyday.
           </p>
           <Link
-            to={`/collections/all`}
+            to={ROUTES.USER.COLLECTIONS.ALL}
             className='bg-black text-white px-6 py-3 rounded-lg text-lg hover:bg-gray-800'
           >
             Ship Now

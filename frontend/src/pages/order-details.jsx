@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import noOrderDetails from '../assets/no-details.png';
+import { ROUTES } from '../routes/routes';
 
 const OrderDetails = () => {
   const { orderId } = useParams();
@@ -119,7 +120,7 @@ const OrderDetails = () => {
                         />
 
                         <Link
-                          to={`/product/${eachItem.productId}`}
+                          to={ROUTES.USER.PRODUCT(eachItem.productId)}
                           className='text-blue-500 hover:underline'
                         >
                           {eachItem.name}
@@ -139,7 +140,10 @@ const OrderDetails = () => {
           </div>
 
           {/* Back to Order Link */}
-          <Link to={'/my-orders'} className='text-blue-500 hover:underline'>
+          <Link
+            to={ROUTES.USER.MY_ORDERS}
+            className='text-blue-500 hover:underline'
+          >
             Back to My Orders
           </Link>
         </div>

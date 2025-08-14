@@ -4,6 +4,7 @@ import registerImg from '../assets/register.webp';
 import { Input } from '../components';
 import { Link } from 'react-router';
 import config from '../config/env.config';
+import { ROUTES } from '../routes/routes';
 const Register = () => {
   // const [email, setEmail] = useState('');
   // const [password, setPassword] = useState('');
@@ -140,7 +141,7 @@ const Register = () => {
           </button>
           <p className='mt-6 text-center text-sm'>
             Already have an account?{' '}
-            <Link to={'/login'} className='text-blue-500 '>
+            <Link to={ROUTES.AUTH.LOGIN} className='text-blue-500 '>
               Sign in
             </Link>
           </p>

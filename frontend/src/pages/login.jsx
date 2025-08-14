@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import loginImg from '../assets/login.webp';
 import config from '../config/env.config.js';
+import { ROUTES } from '../routes/routes.js';
 
 const Login = () => {
   // const [email, setEmail] = useState('');
@@ -117,7 +118,7 @@ const Login = () => {
           </button>
           <p className='mt-6 text-center text-sm'>
             Don't have an account?{' '}
-            <Link to={'/register'} className='text-blue-500 '>
+            <Link to={ROUTES.AUTH.REGISTER} className='text-blue-500 '>
               Register
             </Link>
           </p>

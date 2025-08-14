@@ -1,12 +1,13 @@
 import { IoMdClose, IoMdRocket } from 'react-icons/io';
 import { CartContent, MyButton } from '../index';
 import { useNavigate } from 'react-router';
+import { ROUTES } from '../../routes/routes';
 
 const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
   const navigate = useNavigate();
 
   const handleCheckout = () => {
-    navigate('checkout/');
+    navigate(ROUTES.USER.CHECKOUT);
     toggleCartDrawerFunc();
   };
   return (
