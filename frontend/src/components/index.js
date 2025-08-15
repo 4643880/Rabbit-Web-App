@@ -27,8 +27,10 @@ import DashboardCard from './common/DashboardCard';
 import UserManagement from './admin/UserManagement';
 import ProductManagement from './admin/ProductManagement';
 import EditProduct from './admin/EditProduct';
+import TextArea from './common/TextArea';
 
 export {
+  TextArea,
   EditProduct,
   ProductManagement,
   UserManagement,

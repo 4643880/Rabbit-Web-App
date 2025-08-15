@@ -1,5 +1,64 @@
 export const TEXTS = {
   ADMIN_DASHBOARD_TITLE: 'Admin Dashboard',
+  EDIT_PRODUCT: {
+    FORM: {
+      PRODUCT_NAME: 'Product Name',
+      PRODUCT_NAME_PLACEHOLDER: 'Enter product name',
+
+      PRODUCT_DESCRIPTION: 'Product Description',
+      PRODUCT_DESCRIPTION_PLACEHOLDER: 'Enter a brief product description',
+
+      PRODUCT_PRICE: 'Product Price',
+      PRODUCT_PRICE_PLACEHOLDER: 'Enter product price',
+
+      COUNT_IN_STOCK: 'Count In Stock',
+      COUNT_IN_STOCK_PLACEHOLDER: 'Enter available stock quantity',
+
+      PRODUCT_SKU: 'Product SKU',
+      PRODUCT_SKU_PLACEHOLDER: 'Enter product SKU (e.g., ABC-1234)',
+
+      PRODUCT_SIZES: 'Available Sizes',
+      PRODUCT_SIZES_PLACEHOLDER:
+        'Enter sizes separated by commas (e.g., S, M, L, XL)',
+
+      PRODUCT_COLORS: 'Available Colors',
+      PRODUCT_COLORS_PLACEHOLDER:
+        'Enter colors separated by commas (e.g., Red, Blue, Green)',
+
+      PRODUCT_IMAGES: 'Product Images',
+
+      VALIDATION: {
+        PRODUCT_NAME_REQUIERD: 'Product name is required',
+        NAME_MIN: 'Name must be at least 2 characters',
+        NAME_NO_NUMBERS: 'Name must not contain numbers or special characters',
+
+        PRODUCT_DESCRIPTION_REQUIRED: 'Product description is required',
+        DESCRIPTION_MIN: 'Description must be at least 10 characters',
+
+        PRODUCT_PRICE_REQUIRED: 'Product price is required',
+        PRICE_MIN: 'Price must be greater than 0',
+
+        COUNT_IN_STOCK_REQUIRED: 'Stock count is required',
+        COUNT_MIN: 'Stock count cannot be negative',
+
+        PRODUCT_SKU_REQUIRED: 'Product SKU is required',
+        SKU_INVALID:
+          'SKU can only contain letters, numbers, hyphens, and underscores',
+
+        PRODUCT_SIZES_REQUIRED: 'Sizes are required',
+        SIZES_INVALID:
+          'Please enter at least one valid size, separated by commas',
+
+        PRODUCT_COLORS_REQUIRED: 'Colors are required',
+        COLORS_INVALID:
+          'Please enter at least one valid color, separated by commas',
+
+        PRODUCT_IMAGES_REQUIRED: 'At least one image is required',
+        IMAGES_INVALID: 'Please select at least one valid image file'
+      }
+    }
+  },
+
   BRAND_NAME: 'Rabbit',
   FEATURED_COLLECTION: {
     SUBTITLE: 'Comfort and Style',
