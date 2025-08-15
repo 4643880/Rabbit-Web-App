@@ -1,5 +1,23 @@
 export const TEXTS = {
   ADMIN_DASHBOARD_TITLE: 'Admin Dashboard',
+  ORDER_MANAGEMENT: {
+    TITLE: 'Order Management',
+    TABLE: {
+      ORDER_ID: 'Order ID',
+      CUSTOMER: 'Customer',
+      TOTAL_PRICE: 'Total Price',
+      STATUS: 'Status',
+      ACTIONS: 'Actions',
+      DELIVERY_STATUS: {
+        PROCESSING: 'Processing',
+        DELIVERED: 'Delivered',
+        SHIPPED: 'Shipped',
+        CANCELLED: 'Cancelled'
+      },
+      MARK_BUTTON: 'Mark as Delivered',
+      NO_ORDERS_FOUND: 'No Orders Found.'
+    }
+  },
   EDIT_PRODUCT: {
     FORM: {
       PRODUCT_NAME: 'Product Name',

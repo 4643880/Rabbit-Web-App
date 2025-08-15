@@ -3,6 +3,7 @@ import { Toaster } from 'sonner';
 import {
   AdminLayout,
   EditProduct,
+  OrderManagement,
   ProductDetails,
   ProductManagement,
   UserLayout,
@@ -52,9 +53,10 @@ function App() {
           <Route path='users' element={<UserManagement />}></Route>
           <Route path='products' element={<ProductManagement />}></Route>
           <Route
-            path=':products/:productId/edit'
+            path='products/:productId/edit'
             element={<EditProduct />}
           ></Route>
+          <Route path='orders' element={<OrderManagement />}></Route>
         </Route>
       </Routes>
     </BrowserRouter>

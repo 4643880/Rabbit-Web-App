@@ -28,8 +28,10 @@ import UserManagement from './admin/UserManagement';
 import ProductManagement from './admin/ProductManagement';
 import EditProduct from './admin/EditProduct';
 import TextArea from './common/TextArea';
+import OrderManagement from './admin/OrderManagement';
 
 export {
+  OrderManagement,
   TextArea,
   EditProduct,
   ProductManagement,
