@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# Compiled/minified/generated
+*.min.js
+*.d.ts
+
+# Lockfiles (already machine-generated)
+package-lock.json
+pnpm-lock.yaml

@@ -1,0 +1,15 @@
+# Config files
+.editorconfig
+.gitignore
+.prettierignore
+.prettierrc
+README.md
+
+# Ignore static/public assets
+public/
+uploads/
+logs/
+
+# Ignore build output (if using TypeScript or bundler)
+dist/
+build/
