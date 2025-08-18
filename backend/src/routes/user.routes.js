@@ -1,10 +1,9 @@
 import express from 'express';
-// import User from '../models/user.models';
-// import jwt from 'jsonwebtoken';
-import { registerUser } from '../controllers/user.controller.js';
+import { loginUser, registerUser } from '../controllers/user.controller.js';
 
 const router = express.Router();
 
 router.route('/register').post(registerUser);
+router.route('/login').post(loginUser);
 
 export default router;

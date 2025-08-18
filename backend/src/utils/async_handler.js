@@ -7,7 +7,7 @@ const asyncHandler = fn => {
       // console.log('debug2: ', error.name);
       // console.log('debug3: ', error.message);
 
-      let statusCode = 500;
+      let statusCode = error.statusCode || 500;
       let message = error.message;
 
       // Mongoose validation error

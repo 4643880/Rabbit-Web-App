@@ -53,6 +53,42 @@ const registerUser = asyncHandler(async (req, res) => {
     );
 });
 
+const loginUser = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+
+  // Validation
+  if (!email || !password) {
+    throw new ApiError(400, 'Email & Password is required.');
+  }
+
+  const user = await User.findOne({ email });
+  if (!user) {
+    throw new ApiError(404, 'User does not exist');
+  }
+
+  const isPasswordValid = await user.isMyPasswordCorrect(password);
+  if (!isPasswordValid) {
+    throw new ApiError(401, 'Invalid user credentials');
+  }
+
+  const { accessToken } = await generateAccessAndRefreshTokens(user._id);
+
+  const loggedInUser = await User.findById(user._id).select(
+    '-password -refreshToken'
+  );
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        { user: loggedInUser, accessToken },
+        'success',
+        'User loggedin successfully.'
+      )
+    );
+});
+
 const generateAccessAndRefreshTokens = async getUserId => {
   try {
     const user = await User.findById(getUserId);
@@ -71,4 +107,4 @@ const generateAccessAndRefreshTokens = async getUserId => {
   }
 };
 
-export { registerUser };
+export { registerUser, loginUser };
