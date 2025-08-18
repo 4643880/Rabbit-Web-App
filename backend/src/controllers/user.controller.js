@@ -5,12 +5,12 @@ import asyncHandler from '../utils/async_handler.js';
 
 const registerUser = asyncHandler(async (req, res) => {
   // Get user details from frontend
-  const { name, email, password, role } = req.body;
-  console.log(`${name} || ${email} || ${password} || ${role}`);
+  const { name, email, password } = req.body;
+  console.log(`${name} || ${email} || ${password}`);
 
   // Validation Check
   if (
-    [name, email, password, role].some(
+    [name, email, password].some(
       eachField => eachField == null || eachField.toString().trim() === ''
     )
   ) {
@@ -26,12 +26,15 @@ const registerUser = asyncHandler(async (req, res) => {
   const myUser = await User.create({
     name,
     email,
-    password,
-    role
+    password
   });
 
+  const { accessToken } = await generateAccessAndRefreshTokens(myUser._id);
+
   // Remove Password
-  const createdUser = await User.findById(myUser._id).select('-password -__v');
+  const createdUser = await User.findById(myUser._id).select(
+    '-password -__v -refreshToken'
+  );
 
   if (!createdUser) {
     throw new ApiError(500, 'Something went wrong while registering the user');
@@ -43,11 +46,29 @@ const registerUser = asyncHandler(async (req, res) => {
     .json(
       new ApiResponse(
         201,
-        createdUser,
+        { user: createdUser, accessToken },
         'success',
         'User registered Successfully...'
       )
     );
 });
+
+const generateAccessAndRefreshTokens = async getUserId => {
+  try {
+    const user = await User.findById(getUserId);
+    const accessToken = user.generateAccessToken();
+    const refreshToken = user.generateRefreshToken();
+
+    user.refreshToken = refreshToken;
+    await user.save({ validateBeforeSave: false });
+
+    return { accessToken, refreshToken };
+  } catch (err) {
+    throw new ApiError(
+      500,
+      'Some went wrong while generating refresh & access tokens'
+    );
+  }
+};
 
 export { registerUser };

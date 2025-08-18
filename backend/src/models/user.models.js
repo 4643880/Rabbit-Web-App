@@ -1,5 +1,12 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import {
+  ACCESS_TOKEN_EXPIRY,
+  ACCESS_TOKEN_SECRET,
+  REFRESH_TOKEN_EXPIRY,
+  REFRESH_TOKEN_SECRET
+} from '../constants.js';
 
 const userSchema = new mongoose.Schema(
   {
@@ -30,6 +37,9 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: ['customer', 'admin'],
       default: 'customer'
+    },
+    refreshToken: {
+      type: String
     }
   },
   { timestamps: true }
@@ -50,6 +60,38 @@ userSchema.pre('save', async function (next) {
 userSchema.methods.isMyPasswordCorrect = async function (getPassword) {
   let result = await bcrypt.compare(getPassword, this.password);
   return result;
+};
+
+// Implementing Custom Method to generate Access Token
+userSchema.methods.generateAccessToken = function () {
+  const payload = {
+    id: this._id,
+    name: this.name,
+    email: this.email
+  };
+
+  // @ts-ignore
+  const accessToken = jwt.sign(payload, ACCESS_TOKEN_SECRET, {
+    expiresIn: ACCESS_TOKEN_EXPIRY
+  });
+
+  return accessToken;
+};
+
+// Implementing Custom Method to generate Access Token
+userSchema.methods.generateRefreshToken = function () {
+  const payload = {
+    id: this._id,
+    name: this.name,
+    email: this.email
+  };
+
+  // @ts-ignore
+  const refreshToken = jwt.sign(payload, REFRESH_TOKEN_SECRET, {
+    expiresIn: REFRESH_TOKEN_EXPIRY
+  });
+
+  return refreshToken;
 };
 
 const User = mongoose.model('User', userSchema);
