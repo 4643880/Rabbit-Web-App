@@ -1,13 +1,32 @@
-
-
 const asyncHandler = fn => {
   return async (req, res, next) => {
     try {
       await fn(req, res, next);
     } catch (error) {
-      return res.status(error.code || 500).json({
+      // console.log('debug1: ', error);
+      // console.log('debug2: ', error.name);
+      // console.log('debug3: ', error.message);
+
+      let statusCode = 500;
+      let message = error.message;
+
+      // Mongoose validation error
+      if (error.name === 'ValidationError') {
+        statusCode = 400;
+        message = Object.values(error.errors)
+          .map(err => err.message)
+          .join(', ');
+      }
+
+      // Duplicate key error (unique constraint)
+      if (error.code && error.code === 11000) {
+        statusCode = 409;
+        message = `Duplicate field value entered: ${Object.keys(error.keyValue).join(', ')}`;
+      }
+
+      return res.status(statusCode).json({
         success: false,
-        message: error.message
+        message
       });
     }
   };
