@@ -6,7 +6,7 @@ import {
   ACCESS_TOKEN_SECRET,
   REFRESH_TOKEN_EXPIRY,
   REFRESH_TOKEN_SECRET
-} from '../constants.js';
+} from '../config/env.js';
 
 const userSchema = new mongoose.Schema(
   {

@@ -1,5 +1,5 @@
 import { app } from './app.js';
-import { PORT } from './constants.js';
+import { PORT } from './config/env.js';
 
 import connectToDB from './db/mongodb_client.js';
 

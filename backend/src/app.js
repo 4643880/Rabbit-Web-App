@@ -1,5 +1,9 @@
 import express from 'express';
 import cors from 'cors';
+import errorHandler from './middlewares/error_handler.js';
+import userRoutes from './routes/user.routes.js';
+import appLogger from './middlewares/app_logger.js';
+import StatusCodes from './constants/status_codes.js';
 
 const app = express();
 
@@ -10,12 +14,11 @@ app.use(express.static('public'));
 app.use(appLogger);
 
 // Routing
-import userRoutes from './routes/user.routes.js';
-import appLogger from './middlewares/app_logger.js';
 app.use('/api/v1/users', userRoutes);
+app.use(errorHandler); // Global error handler must be after the userRoutes
 
 app.get('/', (req, res) => {
-  res.status(200).json({ welcomeMessage: 'Welcome to Rabbit API.' });
+  res.status(StatusCodes.OK).json({ welcomeMessage: 'Welcome to Rabbit API.' });
 });
 
 export { app };

@@ -4,7 +4,7 @@ import {
   MONGO_DB_CLUSTER,
   MONGO_DB_PASS,
   MONGO_DB_USER
-} from '../constants.js';
+} from '../config/env.js';
 
 async function connectToDB() {
   try {
