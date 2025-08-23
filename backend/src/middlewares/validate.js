@@ -7,8 +7,6 @@ const validate = getSchema => {
       getSchema.parse(req.body); // Zod throws error if invalid
       next();
     } catch (err) {
-      console.log('reched here', err);
-
       const formatted = err.issues.map(issue => ({
         field: issue.path.join('.'),
         message: issue.message

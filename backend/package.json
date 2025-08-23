@@ -4,9 +4,9 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node --experimental-specifier-resolution=node src/server.js",
-    "dev": "node --experimental-specifier-resolution=node src/server.js",
+    "dev": "nodemon --watch src --ext js,json --experimental-specifier-resolution=node src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
     "format": "run-s format:eslint format:prettier",
     "format:eslint": "eslint . --fix",
     "format:prettier": "prettier --write ."
@@ -17,6 +17,7 @@
   "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",

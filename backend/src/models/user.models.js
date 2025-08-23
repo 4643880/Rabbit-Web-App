@@ -65,7 +65,7 @@ userSchema.methods.isMyPasswordCorrect = async function (getPassword) {
 // Implementing Custom Method to generate Access Token
 userSchema.methods.generateAccessToken = function () {
   const payload = {
-    id: this._id,
+    _id: this._id,
     name: this.name,
     email: this.email
   };
@@ -81,7 +81,7 @@ userSchema.methods.generateAccessToken = function () {
 // Implementing Custom Method to generate Access Token
 userSchema.methods.generateRefreshToken = function () {
   const payload = {
-    id: this._id,
+    _id: this._id,
     name: this.name,
     email: this.email
   };
