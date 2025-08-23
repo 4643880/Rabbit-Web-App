@@ -1,9 +1,9 @@
 import { app } from './app.js';
 import { PORT } from './config/env.js';
 
-import connectToDB from './db/mongodb_client.js';
+import connectToDBWithRetry from './db/mongodb_client.js';
 
-connectToDB()
+connectToDBWithRetry()
   .then(() => {
     app.listen(PORT || 8080, () => {
       console.log(`Connected to PORT: http://localhost:${PORT}`);

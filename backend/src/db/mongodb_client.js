@@ -1,23 +1,34 @@
 import mongoose from 'mongoose';
 import {
-  DB_NAME,
-  MONGO_DB_CLUSTER,
-  MONGO_DB_PASS,
-  MONGO_DB_USER
-} from '../config/env.js';
+  MAX_RETRIES,
+  MONGO_DB_URI,
+  RETRY_DELAY
+} from '../constants/constants.js';
 
-async function connectToDB() {
+async function connectToDBWithRetry(retries = MAX_RETRIES) {
   try {
-    const uri = `mongodb+srv://${MONGO_DB_USER}:${MONGO_DB_PASS}@${MONGO_DB_CLUSTER}/${DB_NAME}?retryWrites=true&w=majority&appName=Cluster0`;
-
-    const connectionInstance = await mongoose.connect(uri);
+    const connectionInstance = await mongoose.connect(MONGO_DB_URI, {});
     console.log(
       `\nMongoDB connected || DB Host: ${connectionInstance.connection.host}`
     );
   } catch (error) {
     console.error('MongoDB connection error: ', error);
-    process.exit(1);
+
+    if (retries > 0) {
+      console.log(
+        ` Retrying in ${RETRY_DELAY / 1000} seconds... (${retries} retries left)`
+      );
+
+      setTimeout(() => {
+        connectToDBWithRetry(retries - 1);
+      }, RETRY_DELAY);
+    } else {
+      console.error(
+        'Could not connect to DB after multiple attempts. Exiting.'
+      );
+      process.exit(1); // Exit process for Kubernetes/PM2 to restart
+    }
   }
 }
 
-export default connectToDB;
+export default connectToDBWithRetry;
