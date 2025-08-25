@@ -23,7 +23,7 @@ const verifyJwtMiddleware = async (req, res, next) => {
       throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid Access Token...');
     }
 
-    req.newVerifiedUser = newVerifiedUser; // Accessing this in the logout function
+    req.newVerifiedUser = newVerifiedUser; // Accessing this in the getUserProfile & logout function etc
     next();
   } catch (error) {
     if (error.name === 'TokenExpiredError') {

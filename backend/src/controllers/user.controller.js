@@ -3,9 +3,9 @@ import asyncHandler from '../utils/async_handler.js';
 import userService from '../services/user.service.js';
 import StatusCodes from '../constants/status_codes.js';
 
-// const getUserProfile = asyncHandler( async (req, res) => {
-
-// });
+const getUserProfile = asyncHandler(async (req, res, _next) => {
+  return res.json(req.newVerifiedUser);
+});
 
 const validateAccessToken = asyncHandler(async (req, res, _next) => {
   const incomingRefreshToken =
@@ -89,4 +89,4 @@ const registerUser = asyncHandler(async (req, res) => {
     );
 });
 
-export { registerUser, loginUser, validateAccessToken };
+export { registerUser, loginUser, validateAccessToken, getUserProfile };

@@ -1,8 +1,9 @@
 import express from 'express';
 import cors from 'cors';
-import errorHandler from './middlewares/error_handler.js';
+import errorHandler from './middlewares/error_handler.middleware.js';
 import userRoutes from './routes/user.routes.js';
-import appLogger from './middlewares/app_logger.js';
+import productRoutes from './routes/product.routes.js';
+import appLogger from './middlewares/app_logger.middleware.js';
 import StatusCodes from './constants/status_codes.js';
 import cookieParser from 'cookie-parser';
 
@@ -17,6 +18,7 @@ app.use(cookieParser());
 
 // Routing
 app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/products', productRoutes);
 app.use(errorHandler); // Global error handler must be after the userRoutes
 
 app.get('/', (req, res) => {
