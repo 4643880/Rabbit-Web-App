@@ -4,6 +4,26 @@ import ApiError from '../utils/api_error_handler.js';
 import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
+const deleteProduct = asyncHandler(async (req, res, _next) => {
+  const id = req.params.id;
+
+  if (!id) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, 'Product ID is required.');
+  }
+
+  const deletedProduct = await productService.deleteProduct(id);
+
+  res
+    .status(StatusCodes.OK)
+    .json(
+      new ApiResponse(
+        StatusCodes.OK,
+        deletedProduct,
+        'success',
+        'Product deleted successfully'
+      )
+    );
+});
 const updateProduct = asyncHandler(async (req, res, _next) => {
   const id = req.params.id;
   const data = req.body;
@@ -44,4 +64,4 @@ const createProduct = asyncHandler(async (req, res, _next) => {
     );
 });
 
-export { createProduct, updateProduct };
+export { createProduct, updateProduct, deleteProduct };

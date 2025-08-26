@@ -2,7 +2,8 @@ import express from 'express';
 import validate from '../middlewares/validate_zod.middleware.js';
 import {
   createProduct,
-  updateProduct
+  updateProduct,
+  deleteProduct
 } from '../controllers/product.controller.js';
 import {
   productZodSchema,
@@ -13,7 +14,7 @@ import isAdmin from '../middlewares/is_admin.middleware.js';
 
 const router = express.Router();
 
-// Get Products
+// Create Products
 router
   .route('/')
   .post(
@@ -32,4 +33,7 @@ router
     isAdmin,
     updateProduct
   );
+
+router.route('/:id').delete(verifyJwtMiddleware, isAdmin, deleteProduct);
+
 export default router;

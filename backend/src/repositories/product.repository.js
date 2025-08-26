@@ -1,6 +1,10 @@
 import Product from '../models/product.model.js';
 
 class ProductRepository {
+  async deleteProduct(getId) {
+    return await Product.findByIdAndDelete(getId).select('-__v');
+  }
+
   async createProduct(data) {
     return await Product.create(data);
   }
