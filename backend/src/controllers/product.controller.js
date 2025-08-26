@@ -1,55 +1,36 @@
 import StatusCodes from '../constants/status_codes.js';
 import productService from '../services/product.service.js';
+import ApiError from '../utils/api_error_handler.js';
 import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
-const createProduct = asyncHandler(async (req, res, _next) => {
-  const {
-    name,
-    description,
-    price,
-    discountPrice,
-    countInStock,
-    sku,
-    category,
-    brand,
-    sizes,
-    colors,
-    collections,
-    material,
-    gender,
-    images,
-    isFeatured,
-    isPublished,
-    tags,
-    dimensions,
-    weight
-  } = req.body;
+const updateProduct = asyncHandler(async (req, res, _next) => {
+  const id = req.params.id;
+  const data = req.body;
 
+  if (!id) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, 'Product ID is required.');
+  }
+
+  const fetchedProduct = await productService.updateProduct(id, data);
+
+  res
+    .status(StatusCodes.OK)
+    .json(
+      new ApiResponse(
+        StatusCodes.OK,
+        fetchedProduct,
+        'success',
+        'Product updated successfully!'
+      )
+    );
+});
+
+const createProduct = asyncHandler(async (req, res, _next) => {
+  const productData = req.body;
   const userRef = req.newVerifiedUser._id;
 
-  const product = await productService.createProduct({
-    name,
-    description,
-    price,
-    discountPrice,
-    countInStock,
-    sku,
-    category,
-    brand,
-    sizes,
-    colors,
-    collections,
-    material,
-    gender,
-    images,
-    isFeatured,
-    isPublished,
-    tags,
-    userRef,
-    dimensions,
-    weight
-  });
+  const product = await productService.createProduct(userRef, productData);
 
   res
     .status(StatusCodes.CREATED)
@@ -63,4 +44,4 @@ const createProduct = asyncHandler(async (req, res, _next) => {
     );
 });
 
-export { createProduct };
+export { createProduct, updateProduct };

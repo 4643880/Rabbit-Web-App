@@ -23,6 +23,7 @@ const validateAccessTokenServiceFunc = async incomingRefreshToken => {
     throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid refresh token');
   }
 
+  // @ts-ignore
   const user = await userRepository.findUserById(decodedRefreshToken._id);
 
   if (!user) {
@@ -76,6 +77,7 @@ const login = async (email, password) => {
     throw new ApiError(StatusCodes.NOT_FOUND, 'User does not exist');
   }
 
+  // @ts-ignore
   const isPasswordValid = await user.isMyPasswordCorrect(password);
   if (!isPasswordValid) {
     throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid user credentials');
@@ -93,7 +95,9 @@ const login = async (email, password) => {
 const generateAccessAndRefreshTokens = async getUserId => {
   try {
     const user = await userRepository.findUserById(getUserId);
+    // @ts-ignore
     const accessToken = user.generateAccessToken();
+    // @ts-ignore
     const refreshToken = user.generateRefreshToken();
 
     user.refreshToken = refreshToken;

@@ -1,13 +1,19 @@
 import express from 'express';
 import validate from '../middlewares/validate_zod.middleware.js';
-import { createProduct } from '../controllers/product.controller.js';
-import { productZodSchema } from '../validations/product.validation.js';
+import {
+  createProduct,
+  updateProduct
+} from '../controllers/product.controller.js';
+import {
+  productZodSchema,
+  productUpdateZodSchema
+} from '../validations/product.validation.js';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import isAdmin from '../middlewares/is_admin.middleware.js';
 
 const router = express.Router();
 
-// All Products
+// Get Products
 router
   .route('/')
   .post(
@@ -17,4 +23,13 @@ router
     createProduct
   );
 
+// Update Product
+router
+  .route('/:id')
+  .put(
+    validate(productUpdateZodSchema),
+    verifyJwtMiddleware,
+    isAdmin,
+    updateProduct
+  );
 export default router;

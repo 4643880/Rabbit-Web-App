@@ -6,6 +6,7 @@ import productRoutes from './routes/product.routes.js';
 import appLogger from './middlewares/app_logger.middleware.js';
 import StatusCodes from './constants/status_codes.js';
 import cookieParser from 'cookie-parser';
+import methodNotAllowed from './middlewares/method_not_allowed.middleware.js';
 
 const app = express();
 
@@ -19,7 +20,10 @@ app.use(cookieParser());
 // Routing
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/products', productRoutes);
-app.use(errorHandler); // Global error handler must be after the userRoutes
+
+app.use(errorHandler); // Global error handler must be after the routes
+// Add at the end of all routes to catch-all  unsupported routes or methods e.g user hit post method but api expects put method
+app.use(methodNotAllowed);
 
 app.get('/', (req, res) => {
   res.status(StatusCodes.OK).json({ welcomeMessage: 'Welcome to Rabbit API.' });
