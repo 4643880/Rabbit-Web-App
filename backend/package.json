@@ -9,7 +9,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "run-s format:eslint format:prettier",
     "format:eslint": "eslint . --fix",
-    "format:prettier": "prettier --write ."
+    "format:prettier": "prettier --write .",
+    "seed": "node src/seeder/seeder.js",
+    "seed:destroy": "node src/seeder/seeder.js -d"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +19,7 @@
   "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.2",
+    "colors": "^1.4.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
