@@ -1,16 +1,18 @@
 import { z } from 'zod';
 
-export const getAllProductsQuerySchema = z.object({
-  collection: z.string().optional(),
-  category: z.string().optional(),
-  gender: z.string().optional(),
-  sizes: z.string().optional(), // "M,L,XL"
-  colors: z.string().optional(), // "red,blue"
-  minPrice: z.string().regex(/^\d+$/, 'Must be a number').optional(),
-  maxPrice: z.string().regex(/^\d+$/, 'Must be a number').optional(),
-  material: z.string().optional(),
-  brands: z.string().optional(),
-  sortBy: z.enum(['priceAsc', 'priceDesc', 'popularity']).optional(),
-  search: z.string().optional(),
-  limit: z.string().regex(/^\d+$/, 'Must be a number').optional()
-});
+export const getAllProductsQuerySchema = z
+  .object({
+    collection: z.string().trim().optional(),
+    category: z.string().trim().optional(),
+    gender: z.string().trim().optional(),
+    sizes: z.string().trim().optional(),
+    colors: z.string().trim().optional(),
+    minPrice: z.string().trim().regex(/^\d+$/, 'Must be a number').optional(),
+    maxPrice: z.string().trim().regex(/^\d+$/, 'Must be a number').optional(),
+    material: z.string().trim().optional(),
+    brands: z.string().trim().optional(),
+    sortBy: z.enum(['priceAsc', 'priceDesc', 'popularity']).optional(),
+    search: z.string().trim().optional(),
+    limit: z.string().trim().regex(/^\d+$/, 'Must be a number').optional()
+  })
+  .optional();

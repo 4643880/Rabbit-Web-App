@@ -72,6 +72,7 @@ class ProductService {
       priceDesc: { price: -1 },
       popularity: { rating: -1 }
     };
+
     const mySort = sortOptions[sortBy] || {};
     const myLimit = Number(limit) || 0;
 

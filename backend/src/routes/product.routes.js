@@ -27,7 +27,13 @@ router
   );
 
 // Read Product
-router.route('/').get(validate(getAllProductsQuerySchema), getAllProducts);
+router
+  .route('/')
+  .get(
+    validate(getAllProductsQuerySchema),
+    verifyJwtMiddleware,
+    getAllProducts
+  );
 
 // Update Product
 router
