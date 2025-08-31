@@ -1,6 +1,10 @@
 import Product from '../models/product.model.js';
 
 class ProductRepository {
+  async getFilteredProducts(getQuery, getSort, getLimit) {
+    return await Product.find(getQuery).sort(getSort).limit(getLimit);
+  }
+
   async deleteProduct(getId) {
     return await Product.findByIdAndDelete(getId).select('-__v');
   }
