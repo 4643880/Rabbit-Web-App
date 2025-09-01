@@ -3,6 +3,19 @@ import productRepository from '../repositories/product.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class ProductService {
+  async getProduct(getId) {
+    const product = await productRepository.findProductById(getId);
+
+    if (!product) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Product not found with given ID!'
+      );
+    }
+
+    return product;
+  }
+
   async getAllProducts(queryParams) {
     // Get All Products with Optional query Filters
     const {

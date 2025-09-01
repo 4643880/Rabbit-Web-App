@@ -1,10 +1,12 @@
 import StatusCodes from '../constants/status_codes.js';
 import ApiError from '../utils/api_error_handler.js';
 
-const validate = getSchema => {
+const validate = (getSchema, type = 'body') => {
   return (req, res, next) => {
     try {
-      getSchema.parse(req.body); // Zod throws error if invalid
+      const data = req[type];
+
+      getSchema.parse(data); // Zod throws error if invalid
       next();
     } catch (err) {
       const formatted = err.issues.map(issue => ({

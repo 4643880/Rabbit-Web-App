@@ -4,7 +4,8 @@ import {
   createProduct,
   updateProduct,
   deleteProduct,
-  getAllProducts
+  getAllProducts,
+  getProduct
 } from '../controllers/product.controller.js';
 import {
   productZodSchema,
@@ -13,6 +14,7 @@ import {
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import isAdmin from '../middlewares/is_admin.middleware.js';
 import { getAllProductsQuerySchema } from '../validations/product.query.validation.js';
+import { productParamSchema } from '../validations/product.params.validations.js';
 
 const router = express.Router();
 
@@ -28,6 +30,11 @@ router
 
 // Read Product
 router
+  .route('/:id')
+  .get(validate(productParamSchema, 'params'), verifyJwtMiddleware, getProduct);
+
+// Get All Products with Optional Filters
+router
   .route('/')
   .get(
     validate(getAllProductsQuerySchema),
@@ -39,7 +46,8 @@ router
 router
   .route('/:id')
   .put(
-    validate(productUpdateZodSchema),
+    validate(productParamSchema, 'params'),
+    validate(productUpdateZodSchema, 'body'),
     verifyJwtMiddleware,
     isAdmin,
     updateProduct

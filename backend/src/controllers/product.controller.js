@@ -4,6 +4,22 @@ import ApiError from '../utils/api_error_handler.js';
 import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
+const getProduct = asyncHandler(async (req, res, _next) => {
+  const id = req.params.id;
+  const product = await productService.getProduct(id);
+
+  res
+    .status(StatusCodes.OK)
+    .json(
+      new ApiResponse(
+        StatusCodes.OK,
+        product,
+        'success',
+        'Product fetched successfully!'
+      )
+    );
+});
+
 const getAllProducts = asyncHandler(async (req, res, _next) => {
   const products = await productService.getAllProducts(req.query);
 
@@ -39,6 +55,7 @@ const deleteProduct = asyncHandler(async (req, res, _next) => {
       )
     );
 });
+
 const updateProduct = asyncHandler(async (req, res, _next) => {
   const id = req.params.id;
   const data = req.body;
@@ -79,4 +96,10 @@ const createProduct = asyncHandler(async (req, res, _next) => {
     );
 });
 
-export { createProduct, updateProduct, deleteProduct, getAllProducts };
+export {
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  getAllProducts,
+  getProduct
+};
