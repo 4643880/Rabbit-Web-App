@@ -25,6 +25,11 @@ class ProductService {
     // Apply filters
     if (collection && collection.toLowerCase() !== 'all') {
       myQuery.collection = collection;
+
+      // Visualization:
+      // myQuery = {
+      //   collection: "Top Wear"
+      // };
     }
 
     if (category && category.toLowerCase() !== 'all') {
@@ -37,8 +42,13 @@ class ProductService {
 
     const setInFilterFunc = (field, value) => {
       if (value) {
-        myQuery[field] = { $in: value.split(',') };
+        myQuery[field] = { $in: value.split(',') }; // db.collection.find({ sizes: { $in: ["s", "m", "l"] } })
       }
+
+      // Visualization:
+      // myQuery = {
+      //   sizes: { $in: ['s', 'm', 'l'] }
+      // };
     };
 
     setInFilterFunc('material', material);
@@ -53,18 +63,32 @@ class ProductService {
     if (minPrice || maxPrice) {
       // Create Empty Object
       myQuery.price = {};
+
       if (minPrice) {
-        myQuery.price.$gte = Number(minPrice); // greater than or equal to
+        myQuery.price.$gte = Number(minPrice); // greater than or equal to {price}
       }
 
       if (maxPrice) {
         myQuery.price.$lte = Number(maxPrice); // less than or equal to
       }
+
+      // Visualization:
+      // myQuery = {
+      //   price: { $gte: 500, $lte: 1000 }
+      // };
     }
 
     if (search) {
       const regex = { $regex: search, $options: 'i' }; // case insensitive searching
       myQuery.$or = [{ name: regex }, { description: regex }];
+
+      // Visualization:
+      // myQuery = {
+      //   $or: [
+      //     { name: { $regex: 'shirt', $options: 'i' } },
+      //     { description: { $regex: 'shirt', $options: 'i' } }
+      //   ]
+      // };
     }
 
     let sortOptions = {
@@ -81,6 +105,27 @@ class ProductService {
       mySort,
       myLimit
     );
+
+    /*
+    // Complete Filter Visualization with sorting and limiting
+    myQuery = {
+      collection: 'Top Wear',
+      category: 'Shirts',
+      gender: 'Male',
+      sizes: { $in: ['s', 'm', 'l'] },
+      material: { $in: ['cotton', 'polyester'] },
+      brands: { $in: ['Nike', 'Adidas'] },
+      colors: { $in: ['red'] },
+      price: { $gte: 500, $lte: 1000 },
+      $or: [
+        { name: { $regex: 'shirt', $options: 'i' } },
+        { description: { $regex: 'shirt', $options: 'i' } }
+      ]
+    };
+
+    mySort = { price: 1 };
+    myLimit = 20;
+    */
 
     return products;
   }
