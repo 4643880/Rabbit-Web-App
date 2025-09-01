@@ -7,7 +7,8 @@ import {
   getAllProducts,
   getProduct,
   getSimilarProducts,
-  getBestSeller
+  getBestSeller,
+  getNewArrivals
 } from '../controllers/product.controller.js';
 import {
   productZodSchema,
@@ -17,6 +18,7 @@ import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import isAdmin from '../middlewares/is_admin.middleware.js';
 import { getAllProductsQuerySchema } from '../validations/product.query.validation.js';
 import { productParamSchema } from '../validations/product.params.validations.js';
+import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
 
 const router = express.Router();
 
@@ -42,10 +44,14 @@ router
 // Best Seller - Product with highest rating
 router.route('/best-seller').get(verifyJwtMiddleware, getBestSeller);
 
+// New Arrivals
+router.route('/new-arrivals').get(verifyJwtMiddleware, getNewArrivals); // jab wrong endpoint hit hota ha e.g new-arrivalwrong to below jata ha
+
 // Get Similar Products
 router
   .route('/similar/:id')
   .get(
+    onlyValidId,
     validate(productParamSchema, 'params'),
     verifyJwtMiddleware,
     getSimilarProducts
@@ -53,13 +59,19 @@ router
 
 // Read Product (Get single Product)
 router
-  .route('/:id')
-  .get(validate(productParamSchema, 'params'), verifyJwtMiddleware, getProduct);
+  .route('/:id') // mujhay ye wala route trigger nhi karna because it trigger zod validation for id
+  .get(
+    onlyValidId,
+    validate(productParamSchema, 'params'),
+    verifyJwtMiddleware,
+    getProduct
+  );
 
 // Update Product
 router
   .route('/:id')
   .put(
+    onlyValidId,
     validate(productParamSchema, 'params'),
     validate(productUpdateZodSchema, 'body'),
     verifyJwtMiddleware,

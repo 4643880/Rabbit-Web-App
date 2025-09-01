@@ -3,6 +3,16 @@ import productRepository from '../repositories/product.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class ProductService {
+  async getNewArrivals() {
+    const newArrivals = await productRepository.getNewArrivals();
+
+    if (!newArrivals) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'No new arrivals found!');
+    }
+
+    return newArrivals;
+  }
+
   async getBestSeller() {
     const bestSeller = await productRepository.getBestSeller();
 
@@ -12,6 +22,7 @@ class ProductService {
 
     return bestSeller;
   }
+
   async getSimilarProducts(getId) {
     const currentProduct = await productRepository.findProductById(getId);
 

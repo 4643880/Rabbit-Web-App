@@ -17,6 +17,7 @@ const verifyJwtMiddleware = async (req, res, next) => {
 
     const decodedInfo = jwt.verify(token, ACCESS_TOKEN_SECRET);
 
+    // @ts-ignore
     const newVerifiedUser = await userRepository.findUserById(decodedInfo._id);
 
     if (!newVerifiedUser) {

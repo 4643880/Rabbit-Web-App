@@ -8,6 +8,10 @@ class ProductRepository {
     }).limit(4);
   }
 
+  async getNewArrivals() {
+    return await Product.find().sort({ createdAt: -1 }).limit(8);
+  }
+
   async getBestSeller() {
     return await Product.findOne().sort({ rating: -1 });
   }
