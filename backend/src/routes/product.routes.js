@@ -6,7 +6,8 @@ import {
   deleteProduct,
   getAllProducts,
   getProduct,
-  getSimilarProducts
+  getSimilarProducts,
+  getBestSeller
 } from '../controllers/product.controller.js';
 import {
   productZodSchema,
@@ -29,11 +30,6 @@ router
     createProduct
   );
 
-// Read Product (Get single Product)
-router
-  .route('/:id')
-  .get(validate(productParamSchema, 'params'), verifyJwtMiddleware, getProduct);
-
 // Get All Products with Optional Filters
 router
   .route('/')
@@ -42,6 +38,23 @@ router
     verifyJwtMiddleware,
     getAllProducts
   );
+
+// Best Seller - Product with highest rating
+router.route('/best-seller').get(verifyJwtMiddleware, getBestSeller);
+
+// Get Similar Products
+router
+  .route('/similar/:id')
+  .get(
+    validate(productParamSchema, 'params'),
+    verifyJwtMiddleware,
+    getSimilarProducts
+  );
+
+// Read Product (Get single Product)
+router
+  .route('/:id')
+  .get(validate(productParamSchema, 'params'), verifyJwtMiddleware, getProduct);
 
 // Update Product
 router
@@ -56,14 +69,5 @@ router
 
 // Delete Product
 router.route('/:id').delete(verifyJwtMiddleware, isAdmin, deleteProduct);
-
-// Get Similar Products
-router
-  .route('/similar/:id')
-  .get(
-    validate(productParamSchema, 'params'),
-    verifyJwtMiddleware,
-    getSimilarProducts
-  );
 
 export default router;

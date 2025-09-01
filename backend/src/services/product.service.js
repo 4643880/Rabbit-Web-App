@@ -3,6 +3,15 @@ import productRepository from '../repositories/product.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class ProductService {
+  async getBestSeller() {
+    const bestSeller = await productRepository.getBestSeller();
+
+    if (!bestSeller) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Best seller not found!');
+    }
+
+    return bestSeller;
+  }
   async getSimilarProducts(getId) {
     const currentProduct = await productRepository.findProductById(getId);
 

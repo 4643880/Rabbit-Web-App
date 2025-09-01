@@ -21,6 +21,21 @@ const getSimilarProducts = asyncHandler(async (req, res, _next) => {
     );
 });
 
+const getBestSeller = asyncHandler(async (_req, res, _next) => {
+  const bestSeller = await productService.getBestSeller();
+
+  res
+    .status(StatusCodes.OK)
+    .json(
+      new ApiResponse(
+        StatusCodes.OK,
+        bestSeller,
+        'success',
+        'Best seller fetched successfully!'
+      )
+    );
+});
+
 const getProduct = asyncHandler(async (req, res, _next) => {
   const id = req.params.id;
   const product = await productService.getProduct(id);
@@ -119,5 +134,6 @@ export {
   deleteProduct,
   getAllProducts,
   getProduct,
-  getSimilarProducts
+  getSimilarProducts,
+  getBestSeller
 };

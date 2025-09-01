@@ -4,9 +4,12 @@ class ProductRepository {
   async getSimilarProducts(getId, getGender, getCategory) {
     return await Product.find({
       _id: { $ne: getId },
-      gender: getGender,
-      category: getCategory
+      $and: [{ gender: getGender }, { category: getCategory }]
     }).limit(4);
+  }
+
+  async getBestSeller() {
+    return await Product.findOne().sort({ rating: -1 });
   }
 
   async getFilteredProducts(getQuery, getSort, getLimit) {

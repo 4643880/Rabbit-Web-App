@@ -9,6 +9,7 @@ const logger = createLogger({
     new transports.Console(),
     new transports.File({
       filename: path.join(
+        // @ts-ignore
         dirname(fileURLToPath(import.meta.url)),
         '../logs/error.log'
       ),
@@ -16,6 +17,7 @@ const logger = createLogger({
     }),
     new transports.File({
       filename: path.join(
+        // @ts-ignore
         dirname(fileURLToPath(import.meta.url)),
         '../logs/app.log'
       )
