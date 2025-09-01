@@ -5,7 +5,8 @@ import {
   updateProduct,
   deleteProduct,
   getAllProducts,
-  getProduct
+  getProduct,
+  getSimilarProducts
 } from '../controllers/product.controller.js';
 import {
   productZodSchema,
@@ -28,7 +29,7 @@ router
     createProduct
   );
 
-// Read Product
+// Read Product (Get single Product)
 router
   .route('/:id')
   .get(validate(productParamSchema, 'params'), verifyJwtMiddleware, getProduct);
@@ -55,5 +56,14 @@ router
 
 // Delete Product
 router.route('/:id').delete(verifyJwtMiddleware, isAdmin, deleteProduct);
+
+// Get Similar Products
+router
+  .route('/similar/:id')
+  .get(
+    validate(productParamSchema, 'params'),
+    verifyJwtMiddleware,
+    getSimilarProducts
+  );
 
 export default router;

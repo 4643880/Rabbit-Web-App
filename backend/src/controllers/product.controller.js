@@ -4,6 +4,23 @@ import ApiError from '../utils/api_error_handler.js';
 import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
+const getSimilarProducts = asyncHandler(async (req, res, _next) => {
+  const id = req.params.id;
+
+  const similarProducts = await productService.getSimilarProducts(id);
+
+  res
+    .status(StatusCodes.OK)
+    .json(
+      new ApiResponse(
+        StatusCodes.OK,
+        similarProducts,
+        'success',
+        'Similar Products fetched successfully!'
+      )
+    );
+});
+
 const getProduct = asyncHandler(async (req, res, _next) => {
   const id = req.params.id;
   const product = await productService.getProduct(id);
@@ -101,5 +118,6 @@ export {
   updateProduct,
   deleteProduct,
   getAllProducts,
-  getProduct
+  getProduct,
+  getSimilarProducts
 };

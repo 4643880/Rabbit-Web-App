@@ -1,6 +1,14 @@
 import Product from '../models/product.model.js';
 
 class ProductRepository {
+  async getSimilarProducts(getId, getGender, getCategory) {
+    return await Product.find({
+      _id: { $ne: getId },
+      gender: getGender,
+      category: getCategory
+    }).limit(4);
+  }
+
   async getFilteredProducts(getQuery, getSort, getLimit) {
     return await Product.find(getQuery).sort(getSort).limit(getLimit);
   }

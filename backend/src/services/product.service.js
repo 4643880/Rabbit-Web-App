@@ -3,6 +3,25 @@ import productRepository from '../repositories/product.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class ProductService {
+  async getSimilarProducts(getId) {
+    const currentProduct = await productRepository.findProductById(getId);
+
+    if (!currentProduct) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Product not found with given ID!'
+      );
+    }
+
+    const similarProducts = await productRepository.getSimilarProducts(
+      getId,
+      currentProduct.gender,
+      currentProduct.category
+    );
+
+    return similarProducts;
+  }
+
   async getProduct(getId) {
     const product = await productRepository.findProductById(getId);
 
