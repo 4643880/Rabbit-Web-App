@@ -4,6 +4,7 @@ import { users } from './data/users.js';
 import 'colors';
 import products from './data/products.js';
 import connectToDBWithRetry from '../db/mongodb_client.js';
+import Cart from '../models/cart.model.js';
 
 const importData = async () => {
   try {
@@ -13,6 +14,7 @@ const importData = async () => {
     // Delete Old Data
     await User.deleteMany();
     await Product.deleteMany();
+    await Cart.deleteMany();
 
     // Insert new users
     const createdUsers = await User.insertMany(users);

@@ -7,6 +7,7 @@ import appLogger from './middlewares/app_logger.middleware.js';
 import StatusCodes from './constants/status_codes.js';
 import cookieParser from 'cookie-parser';
 import methodNotAllowed from './middlewares/method_not_allowed.middleware.js';
+import cartRoutes from './routes/cart.routes.js';
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(cookieParser());
 // Routing
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/cart', cartRoutes);
 
 app.use(errorHandler); // Global error handler must be after the routes
 // Add at the end of all routes to catch-all  unsupported routes or methods e.g user hit post method but api expects put method
