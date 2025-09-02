@@ -1,5 +1,5 @@
-import Cart from '../models/cart.model';
-import Product from '../models/product.model';
+import Cart from '../models/cart.model.js';
+import Product from '../models/product.model.js';
 
 class CartRepository {
   async addItemToCart(cart, product, { quantity, size, color }) {

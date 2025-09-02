@@ -1,10 +1,14 @@
-import StatusCodes from '../constants/status_codes';
-import cartRepository from '../repositories/cart.repository';
-import ApiError from '../utils/api_error_handler';
+import StatusCodes from '../constants/status_codes.js';
+import cartRepository from '../repositories/cart.repository.js';
+import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
   async addToCart(getCartData) {
     const { productId, size, color, quantity, guestId, userId } = getCartData;
+
+    if (!productId) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Product ID is required!');
+    }
 
     const fetchedProduct = await cartRepository.getProductById(productId);
 
