@@ -8,8 +8,10 @@ export const cartItemSchema = z.object({
   name: z.string().optional(),
   price: z.number().nonnegative().optional(),
   image: z.url().optional(),
-  size: z.string().optional(),
-  color: z.string().optional(),
+  size: z.string({
+    error: 'Size is required'
+  }),
+  color: z.string({ error: 'Color is required' }),
   quantity: z.number().int().min(1, 'Quantity must be at least 1').default(1)
 });
 
@@ -30,3 +32,16 @@ export const cartSchema = z
     message: 'Either userId or guestId is required',
     path: ['userRef']
   });
+
+export const cartQtyUpdateSchema = z.object({
+  productId: z
+    .string()
+    .regex(/^[0-9a-fA-F]{24}$/, 'Invalid productId')
+    .min(1, 'productId is required'),
+  quantity: z
+    .number({
+      error: 'Quantity is required'
+    })
+    .int('Quantity must be an integer')
+    .min(1, 'Quantity must be at least 1')
+});

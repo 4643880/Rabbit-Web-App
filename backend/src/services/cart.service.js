@@ -3,6 +3,30 @@ import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
+  async updateCart(getData) {
+    const { productId, quantity, guestId, userId } = getData;
+
+    const existingCart = await cartRepository.findCart({ userId, guestId });
+
+    if (!existingCart) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Could Not Find Cart!');
+    }
+
+    const product = existingCart.items.find(
+      eachItem => eachItem.productId.toString() === productId
+    );
+
+    if (!product) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Product not found in cart!');
+    }
+
+    return await cartRepository.updateQtyAndPrice(
+      existingCart,
+      quantity,
+      product
+    );
+  }
+
   async addToCart(getCartData) {
     const { productId, size, color, quantity, guestId, userId } = getCartData;
 

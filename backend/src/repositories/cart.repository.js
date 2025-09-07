@@ -44,7 +44,9 @@ class CartRepository {
   async createNewCart(getUserId, getGuestId) {
     return await Cart.create({
       userRef: getUserId || null,
-      guestId: getGuestId || null
+      guestId: getGuestId
+        ? getGuestId
+        : 'guest_' + new Date().getTime().toString()
     });
   }
 
@@ -58,6 +60,17 @@ class CartRepository {
 
   async getProductById(getId) {
     return await Product.findById(getId);
+  }
+
+  async updateQtyAndPrice(getExistingCart, getQuantity, getProduct) {
+    getProduct.quantity += getQuantity;
+
+    getExistingCart.totalPrice = getExistingCart.items.reduce(
+      (total, eachItem) => (total += eachItem.price * eachItem.quantity),
+      0
+    );
+
+    return getExistingCart.save();
   }
 }
 
