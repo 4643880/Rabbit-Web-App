@@ -3,6 +3,31 @@ import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
+  async deleteCart(getData) {
+    const { productId, color, size, guestId, userId } = getData;
+
+    const existingCart = await cartRepository.findCart({ userId, guestId });
+
+    if (!existingCart) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Could Not Find Cart with given ID!'
+      );
+    }
+
+    const itemIdx = existingCart.items.findIndex(
+      eachItem =>
+        eachItem.productId.toString() === productId &&
+        eachItem.color == color &&
+        eachItem.size == size
+    );
+
+    if (itemIdx === -1) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Product not found in cart!');
+    }
+
+    return await cartRepository.removeItemFromCart(existingCart, itemIdx);
+  }
   async updateCart(getData) {
     const { productId, quantity, guestId, userId } = getData;
 
@@ -20,11 +45,18 @@ class CartService {
       throw new ApiError(StatusCodes.NOT_FOUND, 'Product not found in cart!');
     }
 
-    return await cartRepository.updateQtyAndPrice(
-      existingCart,
-      quantity,
-      product
-    );
+    const newQuantity = product.quantity + quantity; // prev was 4 new is -5
+
+    if (newQuantity < 1) {
+      throw new ApiError(
+        StatusCodes.BAD_REQUEST,
+        'Quantity cannot be less than 1'
+      );
+    } else {
+      product.quantity = newQuantity;
+    }
+
+    return await cartRepository.updateQtyAndPrice(existingCart);
   }
 
   async addToCart(getCartData) {

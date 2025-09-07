@@ -29,4 +29,7 @@ router
     cartController.updateCart
   );
 
+// Delete cart as Guest or LoggedIn User
+router.route('/').delete(verifyJwtMiddleware, cartController.deleteCart);
+
 export default router;
