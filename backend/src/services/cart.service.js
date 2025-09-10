@@ -3,6 +3,20 @@ import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
+  async getCartItems(getData) {
+    const { guestId, userId } = getData;
+
+    const cart = await cartRepository.findCart({ guestId, userId });
+
+    if (!cart) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Could Not Find Cart with given ID!'
+      );
+    }
+
+    return cart;
+  }
   async deleteCart(getData) {
     const { productId, color, size, guestId, userId } = getData;
 

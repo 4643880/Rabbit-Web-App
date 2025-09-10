@@ -36,8 +36,8 @@ class CartRepository {
   }
 
   async findCart({ userId, guestId }) {
-    if (userId) return await Cart.findOne({ userRef: userId });
-    if (guestId) return await Cart.findOne({ guestId });
+    if (userId) return await Cart.findOne({ userRef: userId }).select('-__v');
+    if (guestId) return await Cart.findOne({ guestId }).select('-__v');
     return null;
   }
 

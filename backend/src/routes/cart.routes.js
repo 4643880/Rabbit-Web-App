@@ -5,10 +5,19 @@ import cartController from '../controllers/cart.controller.js';
 import {
   cartItemSchema,
   cartSchema,
-  cartQtyUpdateSchema
+  cartQtyUpdateSchema,
+  getCartItemsSchema
 } from '../validations/cart.validation.js';
 
 const router = express.Router();
+
+router
+  .route('/')
+  .get(
+    validate(getCartItemsSchema, 'query'),
+    verifyJwtMiddleware,
+    cartController.getCartItems
+  );
 
 // Add product to cart as Guest or LoggedIn User
 router.route('/').post(

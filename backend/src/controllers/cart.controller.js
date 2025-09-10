@@ -4,6 +4,21 @@ import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
 class CartController {
+  getCartItems = asyncHandler(async (req, res, _next) => {
+    const cart = await cartService.getCartItems(req.query);
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          cart,
+          'success',
+          'Cart Items fetched successfully!'
+        )
+      );
+  });
+
   deleteCart = asyncHandler(async (req, res, _next) => {
     const cart = await cartService.deleteCart(req.body);
 

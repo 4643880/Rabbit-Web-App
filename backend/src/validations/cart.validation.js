@@ -44,3 +44,15 @@ export const cartQtyUpdateSchema = z.object({
     })
     .int('Quantity must be an integer')
 });
+
+// MongoDB ObjectId regex (24 hex characters)
+const objectIdRegex = /^[0-9a-fA-F]{24}$/;
+
+export const getCartItemsSchema = z
+  .object({
+    userId: z.string().regex(objectIdRegex, 'Invalid userId').optional(),
+    guestId: z.string().min(1, 'guestId is required').optional()
+  })
+  .refine(data => data.userId || data.guestId, {
+    message: 'Either userId or guestId is required'
+  });
