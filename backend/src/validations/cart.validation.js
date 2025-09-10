@@ -56,3 +56,10 @@ export const getCartItemsSchema = z
   .refine(data => data.userId || data.guestId, {
     message: 'Either userId or guestId is required'
   });
+
+export const mergeCartSchema = z.object({
+  guestId: z
+    .string({ error: 'GuestId is required' }) // custom message when missing/undefined
+    .min(1, { message: 'GuestId cannot be empty' })
+    .optional()
+});

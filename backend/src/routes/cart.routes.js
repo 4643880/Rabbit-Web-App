@@ -6,7 +6,8 @@ import {
   cartItemSchema,
   cartSchema,
   cartQtyUpdateSchema,
-  getCartItemsSchema
+  getCartItemsSchema,
+  mergeCartSchema
 } from '../validations/cart.validation.js';
 
 const router = express.Router();
@@ -40,5 +41,14 @@ router
 
 // Delete cart as Guest or LoggedIn User
 router.route('/').delete(verifyJwtMiddleware, cartController.deleteCart);
+
+// Merge Guest Cart into UserCart on Login
+router
+  .route('/merge')
+  .post(
+    validate(mergeCartSchema, 'body'),
+    verifyJwtMiddleware,
+    cartController.mergeCart
+  );
 
 export default router;

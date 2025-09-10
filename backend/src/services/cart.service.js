@@ -1,8 +1,63 @@
+// @ts-nocheck
 import StatusCodes from '../constants/status_codes.js';
 import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
+  async mergeCart(getData, newVerifiedUserId) {
+    const { guestId } = getData;
+
+    const guestCart = await cartRepository.findCart({ guestId });
+    const userCart = await cartRepository.findCart({
+      userId: newVerifiedUserId
+    });
+
+    if (!guestCart || guestCart.items.length === 0) {
+      throw new ApiError(StatusCodes.BAD_REQUEST, 'Guest Cart is empty!');
+    }
+
+    if (userCart) {
+      // Merge with Guest Cart
+      guestCart.items.forEach(guestProduct => {
+        const matchedItemIdx = userCart.items.findIndex(
+          eachItem =>
+            eachItem.productId.toString() ==
+              guestProduct.productId.toString() &&
+            eachItem.size == guestProduct.size &&
+            eachItem.color == guestProduct.color
+        );
+
+        if (matchedItemIdx != -1) {
+          // Item exists in the userCart so update just quantity
+          userCart.items[matchedItemIdx].quantity += guestProduct.quantity;
+        } else {
+          // Add the item of guestCart in the userCart
+          userCart.items.push(guestProduct);
+        }
+      });
+
+      userCart.totalPrice = userCart.items.reduce(
+        (total, eachItem) => total + eachItem.price * eachItem.quantity,
+        0
+      );
+
+      await cartRepository.saveCart(userCart);
+
+      // After merging both carts, delete guest Cart
+      await cartRepository.deleteCart(guestCart);
+
+      return userCart;
+    } else {
+      // User has not existing cart
+      guestCart.userRef = newVerifiedUserId;
+      guestCart.guestId = null;
+
+      await cartRepository.saveCart(guestCart);
+
+      return guestCart;
+    }
+  }
+
   async getCartItems(getData) {
     const { guestId, userId } = getData;
 

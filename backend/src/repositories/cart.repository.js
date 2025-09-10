@@ -44,6 +44,9 @@ class CartRepository {
   async deleteCart(getExistingCart) {
     return await getExistingCart.deleteOne();
   }
+  async saveCart(cart) {
+    await cart.save();
+  }
 
   async createNewCart(getUserId, getGuestId) {
     return await Cart.create({

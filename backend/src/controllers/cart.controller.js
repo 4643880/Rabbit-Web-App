@@ -4,6 +4,23 @@ import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';
 
 class CartController {
+  mergeCart = asyncHandler(async (req, res, _next) => {
+    const newVerifiedUserId = req.newVerifiedUser._id;
+
+    const cart = await cartService.mergeCart(req.body, newVerifiedUserId);
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          cart,
+          'success',
+          'Cart Merged Successfully!'
+        )
+      );
+  });
+
   getCartItems = asyncHandler(async (req, res, _next) => {
     const cart = await cartService.getCartItems(req.query);
 
