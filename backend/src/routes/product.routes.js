@@ -22,7 +22,11 @@ import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
 
 const router = express.Router();
 
-// Create Product
+/**
+ * @desc    Create a new product
+ * @route   POST /api/v1/products
+ * @access  Private/Admin
+ */
 router
   .route('/')
   .post(
@@ -32,7 +36,11 @@ router
     createProduct
   );
 
-// Get All Products with Optional Filters
+/**
+ * @desc    Get all products (with optional filters like category, price, etc.)
+ * @route   GET /api/v1/products
+ * @access  Private (requires authentication)
+ */
 router
   .route('/')
   .get(
@@ -41,13 +49,25 @@ router
     getAllProducts
   );
 
-// Best Seller - Product with highest rating
+/**
+ * @desc    Get best-selling product (highest rating or sales)
+ * @route   GET /api/v1/products/best-seller
+ * @access  Private (requires authentication)
+ */
 router.route('/best-seller').get(verifyJwtMiddleware, getBestSeller);
 
-// New Arrivals
-router.route('/new-arrivals').get(verifyJwtMiddleware, getNewArrivals); // jab wrong endpoint hit hota ha e.g new-arrivalwrong to below jata ha
+/**
+ * @desc    Get newly arrived products
+ * @route   GET /api/v1/products/new-arrivals
+ * @access  Private (requires authentication)
+ */
+router.route('/new-arrivals').get(verifyJwtMiddleware, getNewArrivals);
 
-// Get Similar Products
+/**
+ * @desc    Get similar products based on product ID
+ * @route   GET /api/v1/products/similar/:id
+ * @access  Private (requires authentication)
+ */
 router
   .route('/similar/:id')
   .get(
@@ -57,7 +77,11 @@ router
     getSimilarProducts
   );
 
-// Read Product (Get single Product)
+/**
+ * @desc    Get single product by ID
+ * @route   GET /api/v1/products/:id
+ * @access  Private (requires authentication)
+ */
 router
   .route('/:id') // mujhay ye wala route trigger nhi karna because it trigger zod validation for id
   .get(
@@ -67,7 +91,11 @@ router
     getProduct
   );
 
-// Update Product
+/**
+ * @desc    Update product by ID
+ * @route   PUT /api/v1/products/:id
+ * @access  Private/Admin
+ */
 router
   .route('/:id')
   .put(
@@ -79,7 +107,11 @@ router
     updateProduct
   );
 
-// Delete Product
+/**
+ * @desc    Delete product by ID
+ * @route   DELETE /api/v1/products/:id
+ * @access  Private/Admin
+ */
 router.route('/:id').delete(verifyJwtMiddleware, isAdmin, deleteProduct);
 
 export default router;

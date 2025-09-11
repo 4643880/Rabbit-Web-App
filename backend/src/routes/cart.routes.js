@@ -12,6 +12,11 @@ import {
 
 const router = express.Router();
 
+/**
+ * @desc    Get all items in the user's cart
+ * @route   GET /api/v1/cart
+ * @access  Private (requires authentication)
+ */
 router
   .route('/')
   .get(
@@ -20,7 +25,11 @@ router
     cartController.getCartItems
   );
 
-// Add product to cart as Guest or LoggedIn User
+/**
+ * @desc    Add a product to the cart
+ * @route   POST /api/v1/cart
+ * @access  Private (requires authentication)
+ */
 router.route('/').post(
   // onlyValidId,
   validate(cartSchema, 'body'),
@@ -29,7 +38,11 @@ router.route('/').post(
   cartController.addToCart
 );
 
-// Update Quantity in the cart as Guest or LoggedIn User
+/**
+ * @desc    Update product quantity in the cart
+ * @route   PUT /api/v1/cart
+ * @access  Private (requires authentication)
+ */
 router
   .route('/')
   .put(
@@ -39,10 +52,18 @@ router
     cartController.updateCart
   );
 
-// Delete cart as Guest or LoggedIn User
+/**
+ * @desc    Delete all items from the cart
+ * @route   DELETE /api/v1/cart
+ * @access  Private (requires authentication)
+ */
 router.route('/').delete(verifyJwtMiddleware, cartController.deleteCart);
 
-// Merge Guest Cart into UserCart on Login
+/**
+ * @desc    Merge guest cart into user cart on login
+ * @route   POST /api/v1/cart/merge
+ * @access  Private (requires authentication)
+ */
 router
   .route('/merge')
   .post(
