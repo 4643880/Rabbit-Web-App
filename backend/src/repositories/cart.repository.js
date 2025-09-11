@@ -78,6 +78,10 @@ class CartRepository {
     return getExistingCart.save();
   }
 
+  async deleteCartById(getId) {
+    return await Cart.findByIdAndDelete(getId);
+  }
+
   async removeItemFromCart(getExistingCart, itemIdx) {
     getExistingCart.items.splice(itemIdx, 1);
 
