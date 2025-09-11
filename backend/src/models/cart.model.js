@@ -37,5 +37,5 @@ const cartSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const cart = mongoose.model('Cart', cartSchema);
-export default cart;
+const Cart = mongoose.model('Cart', cartSchema);
+export default Cart;
