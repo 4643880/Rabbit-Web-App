@@ -1,4 +1,4 @@
-import Checkout from '../models/checkout.model';
+import Checkout from '../models/checkout.model.js';
 
 class CheckoutRepository {
   async updateFinalize(getCheckout) {
@@ -16,10 +16,10 @@ class CheckoutRepository {
   }
 
   async updatePaymentStatus(getCheckout, getPaymentStatus, getPaymentDetails) {
-    if (getPaymentStatus === 'completed') {
+    if (getPaymentStatus === 'paid') {
       getCheckout.isPaid = true;
       getCheckout.paidAt = new Date();
-      getCheckout.paymentStatus = 'completed';
+      getCheckout.paymentStatus = 'paid';
       getCheckout.paymentDetails = getPaymentDetails;
     } else {
       getCheckout.isPaid = false;

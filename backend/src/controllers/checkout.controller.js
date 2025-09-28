@@ -1,7 +1,7 @@
-const { default: StatusCodes } = require('../constants/status_codes');
-const { default: checkoutService } = require('../services/checkout.service');
-const { default: ApiResponse } = require('../utils/api_response_handler');
-const { default: asyncHandler } = require('../utils/async_handler');
+import StatusCodes from '../constants/status_codes.js';
+import checkoutService from '../services/checkout.service.js';
+import ApiResponse from '../utils/api_response_handler.js';
+import asyncHandler from '../utils/async_handler.js';
 
 class CheckoutController {
   finalizeCheckout = asyncHandler(async (req, res, _next) => {
@@ -44,7 +44,7 @@ class CheckoutController {
   });
 
   createCheckout = asyncHandler(async (req, res, _next) => {
-    const newVerifiedUserId = req.newVerifiedUserId._id;
+    const newVerifiedUserId = req.newVerifiedUser._id;
 
     const checkout = await checkoutService.createCheckout(
       req.body,

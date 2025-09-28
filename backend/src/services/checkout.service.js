@@ -1,8 +1,8 @@
-import StatusCodes from '../constants/status_codes';
-import cartRepository from '../repositories/cart.repository';
-import checkoutRepository from '../repositories/checkout.repository';
-import orderRepository from '../repositories/order.repository';
-import ApiError from '../utils/api_error_handler';
+import StatusCodes from '../constants/status_codes.js';
+import cartRepository from '../repositories/cart.repository.js';
+import checkoutRepository from '../repositories/checkout.repository.js';
+import orderRepository from '../repositories/order.repository.js';
+import ApiError from '../utils/api_error_handler.js';
 
 class CheckoutService {
   async finalizeCheckout(getCheckoutId) {
@@ -12,7 +12,7 @@ class CheckoutService {
       throw new ApiError(StatusCodes.NOT_FOUND, 'Checkout not found!');
     }
 
-    if (!checkout.isPaid || checkout.paymentStatus !== 'completed') {
+    if (!checkout.isPaid || checkout.paymentStatus !== 'paid') {
       throw new ApiError(
         StatusCodes.BAD_REQUEST,
         'Checkout cannot be finalized until payment is completed'
@@ -53,7 +53,7 @@ class CheckoutService {
       throw new ApiError(StatusCodes.NOT_FOUND, 'Checkout not found!');
     }
 
-    if (getPaymentStatus !== 'completed') {
+    if (getPaymentStatus !== 'paid') {
       throw new ApiError(
         StatusCodes.BAD_REQUEST,
         `Payment status "${getPaymentStatus}" is not valid for marking checkout as paid`
