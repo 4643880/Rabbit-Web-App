@@ -8,7 +8,7 @@ import {
   cartQtyUpdateSchema,
   getCartItemsSchema,
   mergeCartSchema
-} from '../validations/cart.validation.js';
+} from '../validators/cart.validator.js';
 
 const router = express.Router();
 

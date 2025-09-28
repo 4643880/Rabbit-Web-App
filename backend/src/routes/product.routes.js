@@ -13,11 +13,11 @@ import {
 import {
   productZodSchema,
   productUpdateZodSchema
-} from '../validations/product.validation.js';
+} from '../validators/product.validator.js';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import isAdmin from '../middlewares/is_admin.middleware.js';
-import { getAllProductsQuerySchema } from '../validations/product.query.validation.js';
-import { productParamSchema } from '../validations/product.params.validations.js';
+import { getAllProductsQuerySchema } from '../validators/product.query.validator.js';
+import { productParamSchema } from '../validators/product.params.validator.js';
 import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
 
 const router = express.Router();

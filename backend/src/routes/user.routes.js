@@ -9,7 +9,7 @@ import {
   loginSchema,
   registerSchema,
   validateAccessTokenSchema
-} from '../validations/user.validation.js';
+} from '../validators/user.validator.js';
 import validate from '../middlewares/validate_zod.middleware.js';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 

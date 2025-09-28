@@ -1,6 +1,6 @@
 import express from 'express';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
-import { checkoutZodSchema } from '../validations/checkout.validation.js';
+import { checkoutZodSchema } from '../validators/checkout.validator.js';
 import validate from '../middlewares/validate_zod.middleware.js';
 import checkoutController from '../controllers/checkout.controller.js';
 import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
