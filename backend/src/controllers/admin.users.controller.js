@@ -1,5 +1,5 @@
 import StatusCodes from '../constants/status_codes.js';
-import adminService from '../services/admin.service.js';
+import adminService from '../services/admin.users.service.js';
 import ApiError from '../utils/api_error_handler.js';
 import ApiResponse from '../utils/api_response_handler.js';
 import asyncHandler from '../utils/async_handler.js';

@@ -1,7 +1,7 @@
 import express from 'express';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import isAdmin from '../middlewares/is_admin.middleware.js';
-import adminController from '../controllers/admin.controller.js';
+import adminController from '../controllers/admin.users.controller.js';
 import validate from '../middlewares/validate_zod.middleware.js';
 import {
   createUserSchema,

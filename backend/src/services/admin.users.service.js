@@ -1,5 +1,5 @@
 import StatusCodes from '../constants/status_codes.js';
-import adminRepository from '../repositories/admin.repository.js';
+import adminRepository from '../repositories/admin.users.repository.js';
 import userRepository from '../repositories/user.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
