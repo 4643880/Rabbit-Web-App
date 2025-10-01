@@ -112,4 +112,9 @@ const generateAccessAndRefreshTokens = async getUserId => {
   }
 };
 
-export default { register, login, validateAccessTokenServiceFunc };
+export default {
+  register,
+  login,
+  validateAccessTokenServiceFunc,
+  generateAccessAndRefreshTokens
+};
