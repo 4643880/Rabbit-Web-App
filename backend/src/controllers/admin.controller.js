@@ -38,6 +38,41 @@ class AdminController {
         )
       );
   });
+
+  updateUser = asyncHandler(async (req, res, _next) => {
+    const userId = req.params.id;
+
+    const updatedUser = await adminService.updateUser(req.body, userId);
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          updatedUser,
+          'success',
+          'Users Updated Successfully!'
+        )
+      );
+  });
+
+  deleteUser = asyncHandler(async (req, res, _next) => {
+    const userId = req.params.id;
+
+    const result = await adminService.deleteUser(userId);
+    const newResult = { ...result, message: 'User deleted Successfully!' };
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          newResult,
+          'success',
+          'User deleted Successfully!'
+        )
+      );
+  });
 }
 
 const adminController = new AdminController();

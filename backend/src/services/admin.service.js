@@ -31,6 +31,34 @@ class AdminService {
 
     return user;
   }
+
+  async updateUser(userData, userId) {
+    const { name, email, role } = userData;
+
+    const existingUser = await userRepository.findUserById(userId);
+
+    if (!existingUser) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'User does not exists.');
+    }
+
+    return await adminRepository.updateUser({ name, email, role }, userId);
+  }
+
+  async deleteUser(userId) {
+    const existingUser = await userRepository.findUserById(userId);
+
+    if (!existingUser) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'User does not exists.');
+    }
+
+    const result = await adminRepository.deleteUser(userId);
+
+    if (result.deletedCount === 0) {
+      throw new ApiError(StatusCodes.NOT_FOUND, 'Could not delete user!');
+    }
+
+    return result;
+  }
 }
 
 const adminService = new AdminService();

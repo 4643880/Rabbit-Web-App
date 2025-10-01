@@ -1,4 +1,5 @@
 import User from '../models/user.model.js';
+import userRepository from './user.repository.js';
 
 class AdminRepository {
   async getAllUsers() {
@@ -15,6 +16,31 @@ class AdminRepository {
     delete userWithoutPassword.password;
 
     return userWithoutPassword;
+  }
+
+  async updateUser(getUserData, userId) {
+    const { name, email, role } = getUserData;
+    const user = await userRepository.findUserById(userId);
+
+    if (!user) {
+      return null;
+    }
+
+    user.name = name ?? user.name;
+    user.email = email ?? user.email;
+    user.role = role ?? user.role;
+
+    return await user.save();
+  }
+
+  async deleteUser(userId) {
+    const user = await userRepository.findUserById(userId);
+
+    if (!user) {
+      return null;
+    }
+
+    return await user.deleteOne();
   }
 }
 
