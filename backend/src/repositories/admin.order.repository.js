@@ -1,4 +1,5 @@
 import Order from '../models/order.model.js';
+import orderRepository from './order.repository.js';
 
 class AdminOrderRepository {
   async getAlLOrders() {
@@ -42,6 +43,19 @@ class AdminOrderRepository {
         }
       }
     ]);
+  }
+
+  async updateOrderStatus(orderId, orderStatus) {
+    const order = await orderRepository.findOrderById(orderId);
+
+    order.orderStatus = orderStatus;
+    order.isDelivered = orderStatus === 'delivered' ? true : order.isDelivered;
+    order.deliveredAt =
+      orderStatus === 'delivered' ? new Date() : order.deliveredAt;
+
+    await order.save();
+
+    return order;
   }
 }
 

@@ -18,6 +18,26 @@ class AdminOrderController {
         )
       );
   });
+
+  updateOrderStatus = asyncHandler(async (req, res, _next) => {
+    const orderId = req.params.id;
+
+    const updatedOrder = await adminOrderService.updateOrderStatus(
+      orderId,
+      req.body
+    );
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          updatedOrder,
+          'success',
+          'Orders Updated Successfully!'
+        )
+      );
+  });
 }
 
 const adminOrderController = new AdminOrderController();

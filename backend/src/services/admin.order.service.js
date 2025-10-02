@@ -1,5 +1,6 @@
 import StatusCodes from '../constants/status_codes.js';
 import adminOrderRepository from '../repositories/admin.order.repository.js';
+import orderRepository from '../repositories/order.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class AdminOrderService {
@@ -11,6 +12,25 @@ class AdminOrderService {
     }
 
     return allOrders;
+  }
+
+  async updateOrderStatus(orderId, getData) {
+    const fetchedOrder = await orderRepository.findOrderById(orderId);
+    const { orderStatus } = getData;
+
+    if (!fetchedOrder) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Orders Not Found with given ID!'
+      );
+    }
+
+    const updatedOrder = await adminOrderRepository.updateOrderStatus(
+      orderId,
+      orderStatus
+    );
+
+    return updatedOrder;
   }
 }
 

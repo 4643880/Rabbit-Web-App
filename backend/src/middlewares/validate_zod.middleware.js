@@ -1,10 +1,24 @@
 import StatusCodes from '../constants/status_codes.js';
 import ApiError from '../utils/api_error_handler.js';
 
-const validate = (getSchema, type = 'body') => {
+const validate = (getSchema, type = 'body', options = { required: true }) => {
   return (req, res, next) => {
     try {
       const data = req[type];
+
+      // If required but missing → error
+      if (options.required && (data === undefined || data === null)) {
+        return next(
+          new ApiError(StatusCodes.BAD_REQUEST, `${type} is required`, [
+            { field: '', message: `${type} is required` }
+          ])
+        );
+      }
+
+      // If not required and missing → just skip validation
+      if (!options.required && (data === undefined || data === null)) {
+        return next();
+      }
 
       getSchema.parse(data); // Zod throws error if invalid
       next();
