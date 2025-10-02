@@ -1,0 +1,49 @@
+import Order from '../models/order.model.js';
+
+class AdminOrderRepository {
+  async getAlLOrders() {
+    // return await Order.find({}).populate("userRef", "name email");
+    return await Order.aggregate([
+      {
+        $lookup: {
+          from: 'users',
+          localField: 'userRef',
+          foreignField: '_id',
+          as: 'userRef'
+        }
+      },
+      {
+        $unwind: {
+          // convert array into object
+          path: '$userRef'
+        }
+      },
+      {
+        $project: {
+          // what items i want to include from both tables
+          // From table Users Collection
+          'userRef.name': 1,
+          'userRef.email': 1,
+
+          // From Orders Collection
+          _id: 1,
+          shippingAddress: 1,
+          orderItems: 1,
+          paymentMethod: 1,
+          totalPrice: 1,
+          isPaid: 1,
+          paidAt: 1,
+          paymentStatus: 1,
+          isDelivered: 1,
+          orderStatus: 1,
+          createdAt: 1,
+          updatedAt: 1,
+          __v: 1
+        }
+      }
+    ]);
+  }
+}
+
+const adminOrderRepository = new AdminOrderRepository();
+export default adminOrderRepository;

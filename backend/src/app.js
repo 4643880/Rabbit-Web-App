@@ -14,6 +14,7 @@ import uploadRoutes from './routes/upload.routes.js';
 import subscriberRoutes from './routes/subscriber.routes.js';
 import adminRoutes from './routes/admin.users.routes.js';
 import adminProductRoutes from './routes/admin.product.routes.js';
+import adminOrderRoutes from './routes/admin.order.routes.js';
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1/subscribe', subscriberRoutes);
 app.use('/api/v1/admin/users', adminRoutes);
 app.use('/api/v1/admin/products', adminProductRoutes);
+app.use('/api/v1/admin/orders', adminOrderRoutes);
 
 app.use(errorHandler); // Global error handler must be after the routes
 // Add at the end of all routes to catch-all  unsupported routes or methods e.g user hit post method but api expects put method
