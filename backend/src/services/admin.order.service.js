@@ -32,6 +32,21 @@ class AdminOrderService {
 
     return updatedOrder;
   }
+
+  async deleteOrder(orderId) {
+    const fetchedOrder = await orderRepository.findOrderById(orderId);
+
+    if (!fetchedOrder) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        'Orders Not Found with given ID!'
+      );
+    }
+
+    const result = await adminOrderRepository.deleteOrder(orderId);
+
+    return result;
+  }
 }
 
 const adminOrderService = new AdminOrderService();

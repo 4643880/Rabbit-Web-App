@@ -57,6 +57,10 @@ class AdminOrderRepository {
 
     return order;
   }
+
+  async deleteOrder(orderId) {
+    return await orderRepository.findOrderByIdAndDelete(orderId);
+  }
 }
 
 const adminOrderRepository = new AdminOrderRepository();

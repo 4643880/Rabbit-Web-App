@@ -19,7 +19,7 @@ router
 
 /**
  * @desc    Update Order Status from admin panel
- * @route   PUT /api/v1/admin/orders/:id
+ * @route   PUT /api/v1/admin/orders/:id/status
  * @access  Private (requires authentication & only admin can access it)
  */
 router
@@ -30,6 +30,20 @@ router
     isAdmin,
     onlyValidId,
     adminOrderController.updateOrderStatus
+  );
+
+/**
+ * @desc    Delete Order from admin panel
+ * @route   Delete /api/v1/admin/orders/:id
+ * @access  Private (requires authentication & only admin can access it)
+ */
+router
+  .route('/:id')
+  .delete(
+    verifyJwtMiddleware,
+    isAdmin,
+    onlyValidId,
+    adminOrderController.deleteOrder
   );
 
 export default router;

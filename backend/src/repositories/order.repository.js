@@ -9,6 +9,10 @@ class OrderRepository {
     return await Order.findById(orderId).populate('userRef', 'name email');
   }
 
+  async findOrderByIdAndDelete(orderId) {
+    return await Order.findByIdAndDelete(orderId);
+  }
+
   async findAllMyOrders(userId) {
     return await Order.find({ userRef: userId }).sort({ createdAt: -1 });
   }

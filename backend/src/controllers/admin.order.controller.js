@@ -38,6 +38,23 @@ class AdminOrderController {
         )
       );
   });
+
+  deleteOrder = asyncHandler(async (req, res, _next) => {
+    const orderId = req.params.id;
+
+    await adminOrderService.deleteOrder(orderId);
+
+    res
+      .status(StatusCodes.OK)
+      .json(
+        new ApiResponse(
+          StatusCodes.OK,
+          null,
+          'success',
+          'Orders Deleted Successfully!'
+        )
+      );
+  });
 }
 
 const adminOrderController = new AdminOrderController();
