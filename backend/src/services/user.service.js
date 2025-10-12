@@ -74,13 +74,13 @@ const register = async (name, email, password) => {
 const login = async (email, password) => {
   const user = await userRepository.findByEmail(email);
   if (!user) {
-    throw new ApiError(StatusCodes.NOT_FOUND, 'User does not exist');
+    throw new ApiError(StatusCodes.NOT_FOUND, 'User does not exist!');
   }
 
   // @ts-ignore
   const isPasswordValid = await user.isMyPasswordCorrect(password);
   if (!isPasswordValid) {
-    throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid user credentials');
+    throw new ApiError(StatusCodes.UNAUTHORIZED, 'Invalid user credentials!');
   }
 
   const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(

@@ -6,10 +6,9 @@ import loginImg from '../assets/login.webp';
 import config from '../config/env.config.js';
 import { ROUTES } from '../routes/routes.js';
 import { TEXTS } from '../constants/texts.js';
+import { useAuthHook } from '../hooks/use-auth-hook.js';
 
 const Login = () => {
-  // const [email, setEmail] = useState('');
-  // const [password, setPassword] = useState('');
   const {
     register,
     handleSubmit,
@@ -18,9 +17,7 @@ const Login = () => {
     defaultValues: config.loginDefault
   });
 
-  const loginFunc = getData => {
-    console.log(getData);
-  };
+  const { loginFunc, loading, error } = useAuthHook();
 
   return (
     <div className='flex '>
@@ -114,12 +111,21 @@ const Login = () => {
               className='w-full p-2 border rounded'
             /> */}
           </div>
+
+          {/* 🔴 Error feedback */}
+          {error && (
+            <div className='bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-3 text-sm'>
+              {error}
+            </div>
+          )}
+
           <button
             type='submit'
             className='w-full bg-black text-white p-2 rounded-lg font-semibold hover:bg-gray-800 transition-all'
           >
-            {TEXTS.AUTH.LOGIN.SIGN_IN}
+            {loading ? 'Signing in...' : TEXTS.AUTH.LOGIN.SIGN_IN}
           </button>
+
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.LOGIN.NO_ACCOUNT}{' '}
             <Link to={ROUTES.AUTH.REGISTER} className='text-blue-500 '>

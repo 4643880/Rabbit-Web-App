@@ -15,11 +15,23 @@ import subscriberRoutes from './routes/subscriber.routes.js';
 import adminRoutes from './routes/admin.users.routes.js';
 import adminProductRoutes from './routes/admin.product.routes.js';
 import adminOrderRoutes from './routes/admin.order.routes.js';
+import { allowedOrigins } from './constants/constants.js';
 
 const app = express();
 
 app.use(express.json({ limit: '16kb' }));
-app.use(cors({ origin: process.env.CORS_ORIGIN_URL, credentials: true }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true); // will allow 
+      } else {
+        callback(new Error('CORS not allowed for this origin'));
+      }
+    },
+    credentials: true
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 app.use(express.static('public'));
 app.use(appLogger);

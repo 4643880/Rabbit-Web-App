@@ -9,3 +9,8 @@ export const MONGO_DB_URI = `mongodb+srv://${MONGO_DB_USER}:${MONGO_DB_PASS}@${M
 
 export const MAX_RETRIES = 5;
 export const RETRY_DELAY = 3000; // 3 seconds
+
+export const allowedOrigins = [
+  'http://localhost:5173'
+  // 'https://your-production-site.com'
+];

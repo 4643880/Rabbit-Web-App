@@ -4,6 +4,8 @@ const config = {
   devModePassword: String(import.meta.env.VITE_DEV_MODE_PASSWORD || ''),
   paypalClientId: String(import.meta.env.VITE_PAYPAL_CLIENT_ID),
 
+  backendURL: String(import.meta.env.VITE_BACKEND_BASE_URL),
+
   loginDefault: {
     email: import.meta.env.DEV
       ? String(import.meta.env.VITE_DEV_MODE_EMAIL || '')

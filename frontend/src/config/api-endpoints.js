@@ -1,0 +1,12 @@
+export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: '/api/v1/users/login',
+    REGISTER: '/api/v1/users/register',
+    LOGOUT: '/api/v1/users/logout',
+    REFRESH_TOKEN: '/api/v1/users/refresh-token'
+  },
+  PRODUCTS: {
+    LIST: '/api/v1/products',
+    DETAILS: id => `/api/v1/products/${id}`
+  }
+};

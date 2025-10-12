@@ -7,11 +7,11 @@
     "moduleResolution": "bundler", // 🔄 "bundler" is for experimental tooling like Bun
     // "moduleResolution": "node", // 🔄 "bundler" is for experimental tooling like Bun
     "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "baseUrl": "./", // ✅ helps resolve paths correctly
-    "paths": {
-      "@/*": ["src/*"] // optional: for absolute imports like '@/components'
-    }
+    "allowSyntheticDefaultImports": true
+    // "baseUrl": ".",
+    // "paths": {
+    //   "@/*": ["src/*"] // optional: for absolute imports like '@/components'
+    // }
   },
   "include": ["src", "vite.config.js"]
 }

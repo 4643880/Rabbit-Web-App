@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { Toaster } from 'sonner';
+import { Toaster as MyToast } from 'react-hot-toast';
 import {
   AdminLayout,
   EditProduct,
@@ -26,6 +27,7 @@ function App() {
   return (
     <BrowserRouter>
       <Toaster position='top-right' expand={false} />
+      <MyToast position='top-right' reverseOrder={false} />
       <Routes>
         {/* User Layout */}
         <Route path='/' element={<UserLayout />}>
