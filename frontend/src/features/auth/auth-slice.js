@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { loginUser, registerUser } from './auth-thunk';
-import { getItem, removeItem, setItem } from '../../utils/storage';
+import {
+  loginUser,
+  logoutUser,
+  registerUser,
+  generateNewGuestId
+} from './auth-thunk';
+import { getItem } from '../../utils/storage';
 
 const initialState = {
   myUser: getItem('userInfo'),
@@ -12,21 +17,7 @@ const initialState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {
-    logout: state => {
-      state.myUser = null;
-
-      state.guestId = `_guest_${Date.now()}`; // reset guest id on logout
-      setItem('guestId', `_guest_${Date.now()}`); // save new guest on storage
-
-      removeItem('userInfo');
-      removeItem('token');
-    },
-    generateNewGuestId: state => {
-      state.guestId = `_guest_${Date.now()}`;
-      setItem('guestId', `_guest_${Date.now()}`); // save new guest on storage
-    }
-  },
+  reducers: {},
   extraReducers: builder => {
     builder
       // Login
@@ -55,9 +46,20 @@ const authSlice = createSlice({
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+
+      // Generate guest id
+      .addCase(generateNewGuestId.fulfilled, (state, action) => {
+        state.guestId = action.payload;
+      })
+
+      // logout
+      .addCase(logoutUser.fulfilled, (state, action) => {
+        state.myUser = null;
+        state.guestId = action.payload;
       });
   }
 });
 
-export const { logout, generateNewGuestId } = authSlice.actions;
+export const authActions = authSlice.actions;
 export default authSlice.reducer;

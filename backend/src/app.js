@@ -24,7 +24,7 @@ app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true); // will allow 
+        callback(null, true); // will allow
       } else {
         callback(new Error('CORS not allowed for this origin'));
       }

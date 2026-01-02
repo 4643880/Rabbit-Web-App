@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { selectAuth } from '../features/auth/auth-selectors';
-import { loginUser } from '../features/auth/auth-thunk';
+import { loginUser, registerUser } from '../features/auth/auth-thunk';
 import { toast } from 'react-hot-toast';
-import { setItem } from '../utils/storage';
 
 export const useAuthHook = () => {
   const dispatch = useDispatch();
@@ -14,18 +13,33 @@ export const useAuthHook = () => {
 
       if (userData.success) {
         toast.success(`${userData.message}`);
-        setItem('userInfo', userData);
       }
 
       return userData;
     } catch (err) {
       toast.error(err);
-      throw err;
+      return null;
+    }
+  };
+
+  const registerFunc = async formData => {
+    try {
+      const userData = await dispatch(registerUser(formData)).unwrap();
+
+      if (userData.success) {
+        toast.success(`${userData.message}`);
+      }
+
+      return userData;
+    } catch (err) {
+      toast.error(err);
+      return null;
     }
   };
 
   return {
     ...auth,
-    loginFunc
+    loginFunc,
+    registerFunc
   };
 };

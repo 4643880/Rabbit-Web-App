@@ -75,14 +75,18 @@ const loginUser = asyncHandler(async (req, res) => {
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
-  const { user } = await userService.register(name, email, password);
+  const { user, accessToken, refreshToken } = await userService.register(
+    name,
+    email,
+    password
+  );
 
   res
     .status(StatusCodes.CREATED)
     .json(
       new ApiResponse(
         StatusCodes.CREATED,
-        { user },
+        { user, accessToken, refreshToken },
         'success',
         'User registered successfully.'
       )

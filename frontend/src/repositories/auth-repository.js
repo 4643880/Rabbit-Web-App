@@ -1,0 +1,53 @@
+import authService from '../services/auth-service';
+import { removeItem, setItem } from '../utils/storage';
+
+class AuthRepository {
+  async login(userData) {
+    const response = await authService.login(userData);
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Login failed');
+    }
+
+    const { accessToken, user } = payload.data;
+
+    setItem('token', accessToken);
+    setItem('userInfo', user);
+
+    return response.data;
+  }
+
+  async logout() {
+    setItem('guestId', `_guest_${Date.now()}`); // save new guest on storage
+
+    removeItem('userInfo');
+    removeItem('token');
+  }
+
+  async register(userData) {
+    const response = await authService.register(userData);
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Register failed');
+    }
+
+    const { accessToken, user } = payload.data;
+
+    setItem('token', accessToken);
+    setItem('userInfo', user);
+
+    return response.data;
+  }
+
+  generateGuestId() {
+    const guestId = `_guest_${Date.now()}`;
+    setItem('guestId', guestId);
+    return guestId;
+  }
+}
+
+const authRepository = new AuthRepository();
+export default authRepository;

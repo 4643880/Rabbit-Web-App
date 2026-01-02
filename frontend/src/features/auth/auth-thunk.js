@@ -1,27 +1,46 @@
-import authService from '../../services/auth-service';
+import authRepository from '../../repositories/auth-repository';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 export const loginUser = createAsyncThunk(
   'auth/loginUser',
   async (userData, { rejectWithValue }) => {
     try {
-      const { data } = await authService.login(userData);
+      const data = await authRepository.login(userData);
 
       return data;
     } catch (error) {
-      return rejectWithValue(error.message || 'Login failed');
+      // Axios error object
+      const message =
+        error.response?.data?.message || error.message || 'Register failed';
+      return rejectWithValue(message || 'Login failed');
     }
   }
 );
+
+export const generateNewGuestId = createAsyncThunk(
+  'auth/generateNewGuestId',
+  async () => {
+    return authRepository.generateGuestId();
+  }
+);
+
+export const logoutUser = createAsyncThunk('auth/logoutUser', async () => {
+  authRepository.logout();
+  return authRepository.generateGuestId();
+});
 
 export const registerUser = createAsyncThunk(
   'auth/registerUser',
   async (userData, { rejectWithValue }) => {
     try {
-      const response = await authService.register(userData);
-      return response;
+      const data = await authRepository.register(userData);
+      return data;
     } catch (error) {
-      return rejectWithValue(error.response?.data || 'Register failed');
+      // Axios error object
+      const message =
+        error.response?.data?.message || error.message || 'Register failed';
+
+      return rejectWithValue(message || 'Register failed');
     }
   }
 );

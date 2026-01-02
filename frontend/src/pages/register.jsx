@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import config from '../config/env.config';
 import { ROUTES } from '../routes/routes';
 import { TEXTS } from '../constants/texts';
+import { useAuthHook } from '../hooks/use-auth-hook';
 const Register = () => {
   // const [email, setEmail] = useState('');
   // const [password, setPassword] = useState('');
@@ -17,9 +18,7 @@ const Register = () => {
     defaultValues: config.registerDefault
   });
 
-  const registerFunc = getData => {
-    console.log(getData);
-  };
+  const { registerFunc, loading, error } = useAuthHook();
 
   return (
     <div className='flex '>
@@ -135,11 +134,21 @@ const Register = () => {
               className='w-full p-2 border rounded'
             /> */}
           </div>
+
+          {/* 🔴 Error feedback */}
+          {error && (
+            <div className='bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-3 text-sm'>
+              {error}
+            </div>
+          )}
+
           <button
             type='submit'
             className='w-full bg-black text-white p-2 rounded-lg font-semibold hover:bg-gray-800 transition-all'
           >
-            {TEXTS.AUTH.REGISTER.BUTTON}
+            {loading == true
+              ? 'Registering, please wait...'
+              : TEXTS.AUTH.REGISTER.BUTTON}
           </button>
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.REGISTER.ALREADY_ACCOUNT}{' '}

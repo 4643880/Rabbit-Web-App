@@ -56,7 +56,7 @@ const register = async (name, email, password) => {
     password
   });
 
-  const { accessToken } = await generateAccessAndRefreshTokens(myUser._id);
+  const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(myUser._id);
 
   // Remove Password
   const createdUser = await userRepository.findUserById(myUser._id);
@@ -68,7 +68,7 @@ const register = async (name, email, password) => {
     );
   }
 
-  return { user: createdUser, accessToken };
+  return { user: createdUser, accessToken, refreshToken };
 };
 
 const login = async (email, password) => {
