@@ -1,0 +1,29 @@
+import { API_ENDPOINTS } from '../config/api-endpoints';
+import api from './api';
+
+class ProductService {
+  fetchSingleProductById = async productId => {
+    const response = await api.get(
+      `${API_ENDPOINTS.PRODUCTS.DETAILS(productId)}`
+    );
+    return response;
+  };
+
+  updateProduct = async (productId, productData) => {
+    return await api.put(
+      `${API_ENDPOINTS.PRODUCTS.DETAILS(productId)}`,
+      productData
+    );
+  };
+
+  fetchProducts = async productFiltersQuery => {
+    const response = await api.get(
+      `${API_ENDPOINTS.PRODUCTS.LIST}${productFiltersQuery}`,
+      productFiltersQuery
+    );
+    return response;
+  };
+}
+
+const productService = new ProductService();
+export default productService;

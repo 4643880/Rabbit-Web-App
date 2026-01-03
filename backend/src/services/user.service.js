@@ -56,7 +56,9 @@ const register = async (name, email, password) => {
     password
   });
 
-  const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(myUser._id);
+  const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(
+    myUser._id
+  );
 
   // Remove Password
   const createdUser = await userRepository.findUserById(myUser._id);

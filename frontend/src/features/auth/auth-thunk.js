@@ -6,12 +6,11 @@ export const loginUser = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const data = await authRepository.login(userData);
-
       return data;
     } catch (error) {
       // Axios error object
       const message =
-        error.response?.data?.message || error.message || 'Register failed';
+        error.response?.data?.message || error.message || 'Login failed';
       return rejectWithValue(message || 'Login failed');
     }
   }

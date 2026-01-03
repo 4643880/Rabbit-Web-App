@@ -1,0 +1,79 @@
+import productService from '../services/product-service';
+
+class ProductRepository {
+  async fetchSingleProductById(productId) {
+    const response = await productService.fetchSingleProductById(productId);
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch product!');
+    }
+
+    return response.data;
+  }
+
+  async updateProduct(productId, productData) {
+    const response = await productService.updateProduct(productId, productData);
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not update product!');
+    }
+
+    return payload;
+  }
+
+  async fetchProducts({
+    collection,
+    category,
+    gender,
+    sizes,
+    colors,
+    minPrice,
+    maxPrice,
+    material,
+    brands,
+    sortBy,
+    search,
+    limit
+  }) {
+    // build filters object
+    const productFilters = {
+      collection,
+      category,
+      gender,
+      sizes,
+      colors,
+      minPrice,
+      maxPrice,
+      material,
+      brands,
+      sortBy,
+      search,
+      limit
+    };
+
+    const query = new URLSearchParams(); // Creating new URL
+
+    Object.entries(productFilters).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        query.append(key, value);
+      }
+    });
+
+    const response = await productService.fetchProducts(query.toString());
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch products!');
+    }
+
+    return response.data;
+  }
+}
+
+const productRepository = new ProductRepository();
+export default productRepository;

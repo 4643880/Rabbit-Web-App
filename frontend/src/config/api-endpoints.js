@@ -6,7 +6,7 @@ export const API_ENDPOINTS = {
     REFRESH_TOKEN: '/api/v1/users/refresh-token'
   },
   PRODUCTS: {
-    LIST: '/api/v1/products',
+    LIST: '/api/v1/products/?search=',
     DETAILS: id => `/api/v1/products/${id}`
   }
 };

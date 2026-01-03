@@ -3,7 +3,7 @@ import api from './api';
 
 class AuthService {
   login = async userData => {
-    const response = api.post(API_ENDPOINTS.AUTH.LOGIN, userData);
+    const response = await api.post(API_ENDPOINTS.AUTH.LOGIN, userData);
     return response;
   };
 
