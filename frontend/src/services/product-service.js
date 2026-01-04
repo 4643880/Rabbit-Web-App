@@ -23,6 +23,13 @@ class ProductService {
     );
     return response;
   };
+
+  fetchSimilarProducts = async productId => {
+    const response = await api.get(
+      `${API_ENDPOINTS.PRODUCTS.SIMILAR(productId)}`
+    );
+    return response;
+  };
 }
 
 const productService = new ProductService();

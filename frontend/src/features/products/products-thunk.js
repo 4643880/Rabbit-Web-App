@@ -5,7 +5,7 @@ export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async (productFilters, { rejectWithValue }) => {
     try {
-      const data = productRepository.fetchProducts(productFilters);
+      const data = await productRepository.fetchProducts(productFilters);
       return data;
     } catch (error) {
       // Axios Error object
@@ -23,7 +23,7 @@ export const fetchSingleProductById = createAsyncThunk(
   'products/fetchSingleProductById',
   async (productId, { rejectWithValue }) => {
     try {
-      const data = productRepository.fetchSingleProductById(productId);
+      const data = await productRepository.fetchSingleProductById(productId);
       return data;
     } catch (error) {
       // Axios Error object
@@ -37,11 +37,32 @@ export const fetchSingleProductById = createAsyncThunk(
   }
 );
 
+export const fetchSimilarProducts = createAsyncThunk(
+  'products/fetchSimilarProducts',
+  async (productId, { rejectWithValue }) => {
+    try {
+      const data = await productRepository.fetchSimilarProducts(productId);
+      return data;
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not fetch similar Products!';
+
+      return rejectWithValue(message || 'Could not fetch Product!');
+    }
+  }
+);
+
 export const updateProduct = createAsyncThunk(
   'products/updateProduct',
   async ({ productId, productData }, { rejectWithValue }) => {
     try {
-      const data = productRepository.updateProduct(productId, productData);
+      const data = await productRepository.updateProduct(
+        productId,
+        productData
+      );
       return data;
     } catch (error) {
       // Axios Error object
