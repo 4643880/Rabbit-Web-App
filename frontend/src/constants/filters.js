@@ -47,3 +47,16 @@ export const BRAND_OPTIONS = [
   'Fashionista',
   'Chickstyle'
 ];
+
+export const DEFAULT_FILTERS = {
+  category: '',
+  gender: '',
+  color: '',
+  minPrice: 0,
+  maxPrice: 100,
+  size: [],
+  material: [],
+  brand: [],
+  sortBy: '',
+  collection: ''
+};

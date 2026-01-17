@@ -42,7 +42,7 @@ class AuthRepository {
     return response.data;
   }
 
-  generateGuestId() {
+  async generateGuestId() {
     const guestId = `_guest_${Date.now()}`;
     setItem('guestId', guestId);
     return guestId;

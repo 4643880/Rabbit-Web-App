@@ -18,15 +18,26 @@ export const loginUser = createAsyncThunk(
 
 export const generateNewGuestId = createAsyncThunk(
   'auth/generateNewGuestId',
-  async () => {
-    return authRepository.generateGuestId();
+  async (_, { rejectWithValue }) => {
+    try {
+      return await authRepository.generateGuestId();
+    } catch (error) {
+      return rejectWithValue(error.message || 'Failed to generate guest ID');
+    }
   }
 );
 
-export const logoutUser = createAsyncThunk('auth/logoutUser', async () => {
-  authRepository.logout();
-  return authRepository.generateGuestId();
-});
+export const logoutUser = createAsyncThunk(
+  'auth/logoutUser',
+  async (_, { rejectWithValue }) => {
+    try {
+      await authRepository.logout();
+      return authRepository.generateGuestId();
+    } catch (error) {
+      return rejectWithValue(error.message || 'Failed to logout!');
+    }
+  }
+);
 
 export const registerUser = createAsyncThunk(
   'auth/registerUser',
