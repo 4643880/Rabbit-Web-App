@@ -1,5 +1,5 @@
-import { API_ENDPOINTS } from '../config/api-endpoints';
-import api from './api';
+import { API_ENDPOINTS } from '../../config/api-endpoints';
+import api from '../../core/api-client';
 
 class ProductService {
   fetchSingleProductById = async productId => {

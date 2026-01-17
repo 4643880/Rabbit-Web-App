@@ -1,5 +1,5 @@
-import authService from '../services/auth-service';
-import { removeItem, setItem } from '../utils/storage';
+import authService from './auth-service';
+import { removeItem, setItem } from '../../utils/storage';
 
 class AuthRepository {
   async login(userData) {

@@ -1,4 +1,4 @@
-import authRepository from '../../repositories/auth-repository';
+import authRepository from './auth-repository';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 export const loginUser = createAsyncThunk(
