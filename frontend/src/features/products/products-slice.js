@@ -1,5 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchProducts, fetchSingleProductById } from './products-thunk';
+import {
+  fetchProducts,
+  fetchSimilarProducts,
+  fetchSingleProductById,
+  updateProduct
+} from './products-thunk';
 import { DEFAULT_FILTERS } from '../../constants/filters';
 
 const initialState = {
@@ -59,9 +64,55 @@ const productSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not fetch product!';
+      })
+
+      // Fetch similar Products
+      .addCase(fetchSimilarProducts.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchSimilarProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.similarProducts = Array.isArray(action.payload)
+          ? action.payload
+          : [];
+      })
+      .addCase(fetchSimilarProducts.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch similar products!';
+      })
+
+      // Update Product
+      .addCase(updateProduct.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateProduct.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+
+        // --> Set updated product in already fetched list of product
+        const updatedProduct = action.payload;
+        const index = state.products.findIndex(
+          eachProduct => eachProduct._id === updatedProduct._id
+        );
+        if (index !== -1) {
+          state.products[index] = updatedProduct;
+        }
+      })
+      .addCase(updateProduct.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not update product!';
       });
   }
 });
 
-export const productActions = productSlice.actions;
+export const { setFilters, clearFilters } = productSlice.actions;
 export default productSlice.reducer;

@@ -69,9 +69,9 @@ export const updateProduct = createAsyncThunk(
       const message =
         error.response?.data?.message ||
         error.message ||
-        'Could not fetch Product!';
+        'Could not update Product!';
 
-      return rejectWithValue(message || 'Could not fetch Product!');
+      return rejectWithValue(message || 'Could not update Product!');
     }
   }
 );
