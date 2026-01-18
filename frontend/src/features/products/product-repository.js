@@ -36,17 +36,6 @@ class ProductRepository {
 
     return response.data;
   }
-  /**
-   const response = await productService.fetchSingleProductById(productId);
-
-    const payload = response.data;
-
-    if (!payload || !payload.success) {
-      throw new Error(payload?.message || 'Could not fetch product!');
-    }
-
-    return response.data;
-   */
 
   async fetchProducts({
     collection,
