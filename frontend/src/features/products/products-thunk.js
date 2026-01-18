@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import productRepository from '../../repositories/product-repository';
+import productRepository from './product-repository';
 
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',

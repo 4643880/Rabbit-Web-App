@@ -1,4 +1,4 @@
-import productService from '../services/product-service';
+import productService from '../products/product-service.js';
 
 class ProductRepository {
   async fetchSingleProductById(productId) {

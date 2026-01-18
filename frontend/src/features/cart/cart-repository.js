@@ -15,6 +15,25 @@ class CartRepository {
 
     return response.data;
   }
+
+  async addItemToCart({ productId, size, color, quantity, guestId, userId }) {
+    const response = await cartService.addItemToCart({
+      productId,
+      size,
+      color,
+      quantity,
+      guestId,
+      userId
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch cart items!');
+    }
+
+    return response.data;
+  }
 }
 
 const cartRepository = new CartRepository();

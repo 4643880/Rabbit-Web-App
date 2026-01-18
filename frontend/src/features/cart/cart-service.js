@@ -8,6 +8,25 @@ class CartService {
     });
     return response;
   };
+
+  addItemToCart = async ({
+    productId,
+    size,
+    color,
+    quantity,
+    guestId,
+    userId
+  }) => {
+    const response = await api.post(`${API_ENDPOINTS.CART.LIST}`, {
+      productId,
+      size,
+      color,
+      quantity,
+      guestId,
+      userId
+    });
+    return response;
+  };
 }
 
 const cartService = new CartService();

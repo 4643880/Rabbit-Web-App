@@ -20,3 +20,30 @@ export const fetchCartItemsListById = createAsyncThunk(
     }
   }
 );
+
+export const addItemToCart = createAsyncThunk(
+  'cart/addItemToCart',
+  async (
+    { productId, size, color, quantity, guestId, userId },
+    { rejectWithValue }
+  ) => {
+    try {
+      return await cartRepository.addItemToCart({
+        productId,
+        size,
+        color,
+        quantity,
+        guestId,
+        userId
+      });
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not add Item in cart!';
+
+      return rejectWithValue(message || 'Could not add Item in cart!');
+    }
+  }
+);
