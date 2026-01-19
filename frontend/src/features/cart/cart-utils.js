@@ -5,11 +5,11 @@ import { getItem, setItem } from '../../utils/storage';
 const loadCartFromLocalStorage = () => {
   const storedCartItems = getItem(STORAGE_KEYS.CART);
 
-  return storedCartItems ? JSON.parse(storedCartItems) : { products: [] };
+  return storedCartItems ? storedCartItems : { products: [] };
 };
 
 const saveCartToLocalStorage = cartItemsList => {
-  setItem(STORAGE_KEYS.CART, JSON.stringify(cartItemsList));
+  setItem(STORAGE_KEYS.CART, cartItemsList);
 };
 
 export { loadCartFromLocalStorage, saveCartToLocalStorage };

@@ -27,6 +27,16 @@ class CartService {
     });
     return response;
   };
+
+  updateQuantity = async ({ productId, quantity, guestId, userId }) => {
+    const response = await api.put(`${API_ENDPOINTS.CART.LIST}`, {
+      productId,
+      quantity,
+      guestId,
+      userId
+    });
+    return response;
+  };
 }
 
 const cartService = new CartService();

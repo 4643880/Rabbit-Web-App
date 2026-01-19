@@ -47,3 +47,25 @@ export const addItemToCart = createAsyncThunk(
     }
   }
 );
+
+export const updateQuantity = createAsyncThunk(
+  'cart/updateQuantity',
+  async ({ productId, quantity, guestId, userId }, { rejectWithValue }) => {
+    try {
+      return await cartRepository.updateQuantity({
+        productId,
+        quantity,
+        guestId,
+        userId
+      });
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could update quantity in cart!';
+
+      return rejectWithValue(message || 'Could not update quantity in cart!');
+    }
+  }
+);

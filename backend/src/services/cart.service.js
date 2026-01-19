@@ -97,6 +97,7 @@ class CartService {
 
     return await cartRepository.removeItemFromCart(existingCart, itemIdx);
   }
+
   async updateCart(getData) {
     const { productId, quantity, guestId, userId } = getData;
 
