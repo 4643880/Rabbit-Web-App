@@ -69,3 +69,26 @@ export const updateQuantity = createAsyncThunk(
     }
   }
 );
+
+export const removeItemFromCart = createAsyncThunk(
+  'cart/removeItemFromCart',
+  async ({ productId, color, size, guestId, userId }, { rejectWithValue }) => {
+    try {
+      return await cartRepository.removeItemFromCart({
+        productId,
+        color,
+        size,
+        guestId,
+        userId
+      });
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not delete item from cart!';
+
+      return rejectWithValue(message || 'Could not delete item from cart!');
+    }
+  }
+);

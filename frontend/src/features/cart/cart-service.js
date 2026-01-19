@@ -37,6 +37,19 @@ class CartService {
     });
     return response;
   };
+
+  removeItemFromCart = async ({ productId, color, size, guestId, userId }) => {
+    const response = await api.delete(`${API_ENDPOINTS.CART.LIST}`, {
+      data: {
+        productId,
+        color,
+        size,
+        guestId,
+        userId
+      }
+    });
+    return response;
+  };
 }
 
 const cartService = new CartService();

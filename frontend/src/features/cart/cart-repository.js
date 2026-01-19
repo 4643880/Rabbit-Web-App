@@ -51,6 +51,23 @@ class CartRepository {
 
     return response.data;
   }
+  async removeItemFromCart({ productId, color, size, guestId, userId }) {
+    const response = await cartService.removeItemFromCart({
+      productId,
+      color,
+      size,
+      guestId,
+      userId
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not delete item from cart!');
+    }
+
+    return response.data;
+  }
 }
 
 const cartRepository = new CartRepository();
