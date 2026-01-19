@@ -92,3 +92,22 @@ export const removeItemFromCart = createAsyncThunk(
     }
   }
 );
+
+export const mergeGuestCartIntoUserCart = createAsyncThunk(
+  'cart/mergeGuestCartIntoUserCart',
+  async ({ guestId }, { rejectWithValue }) => {
+    try {
+      return await cartRepository.mergeGuestCartIntoUserCart({ guestId });
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not merge guest cart into cart!';
+
+      return rejectWithValue(
+        message || 'Could not merge guest cart into cart!'
+      );
+    }
+  }
+);

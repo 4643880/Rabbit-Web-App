@@ -50,6 +50,11 @@ class CartService {
     });
     return response;
   };
+
+  mergeGuestCartIntoUserCart = async ({ guestId }) => {
+    const response = await api.post(`${API_ENDPOINTS.CART.MERGE}`, { guestId });
+    return response;
+  };
 }
 
 const cartService = new CartService();

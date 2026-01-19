@@ -11,6 +11,7 @@ export const API_ENDPOINTS = {
     SIMILAR: id => `/api/v1/products/similar/${id}`
   },
   CART: {
-    LIST: `/api/v1/cart`
+    LIST: `/api/v1/cart`,
+    MERGE: `/api/v1/cart/merge`
   }
 };
