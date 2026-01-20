@@ -2,7 +2,11 @@ import { createSlice } from '@reduxjs/toolkit';
 import { loadCartFromLocalStorage, saveCartToLocalStorage } from './cart-utils';
 import { removeItem } from '../../utils/storage';
 import { STORAGE_KEYS } from '../../core/storage-keys';
-import { fetchCartItemsListById } from './cart-thunk';
+import {
+  addItemToCart,
+  fetchCartItemsListById,
+  updateQuantity
+} from './cart-thunk';
 
 const initialState = {
   cart: loadCartFromLocalStorage(),
@@ -20,23 +24,58 @@ const cartSlice = createSlice({
     }
   },
   extraReducers: builder => {
-    // Fetch Cart Items List
-    builder.addCase(fetchCartItemsListById.pending, state => {
-      state.loading = true;
-      state.error = null;
-    });
-    builder.addCase(fetchCartItemsListById.fulfilled, (state, action) => {
-      state.loading = false;
-      state.cart = action.payload;
-      saveCartToLocalStorage(action.payload);
-    });
-    builder.addCase(fetchCartItemsListById.error, (state, action) => {
-      state.loading = false;
-      state.error =
-        action.payload ||
-        action.error.message ||
-        'Something went wrong, could not fetch cart items!';
-    });
+    builder
+      // Fetch Cart Items List
+      .addCase(fetchCartItemsListById.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchCartItemsListById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cart = action.payload;
+        saveCartToLocalStorage(action.payload);
+      })
+      .addCase(fetchCartItemsListById.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch cart items!';
+      })
+      // Add to Cart
+      .addCase(addItemToCart.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(addItemToCart.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cart = action.payload;
+        saveCartToLocalStorage(action.payload);
+      })
+      .addCase(addItemToCart.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not add to cart!';
+      })
+      // Update to Cart
+      .addCase(updateQuantity.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateQuantity.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cart = action.payload;
+        saveCartToLocalStorage(action.payload);
+      })
+      .addCase(updateQuantity.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not update item quantity to cart!';
+      });
   }
 });
 

@@ -75,7 +75,7 @@ class CartRepository {
       0
     );
 
-    return getExistingCart.save();
+    return await getExistingCart.save();
   }
 
   async deleteCartById(getId) {
