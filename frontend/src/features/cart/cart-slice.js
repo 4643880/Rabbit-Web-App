@@ -5,6 +5,8 @@ import { STORAGE_KEYS } from '../../core/storage-keys';
 import {
   addItemToCart,
   fetchCartItemsListById,
+  mergeGuestCartIntoUserCart,
+  removeItemFromCart,
   updateQuantity
 } from './cart-thunk';
 
@@ -75,9 +77,43 @@ const cartSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not update item quantity to cart!';
+      })
+      // Remove item from Cart
+      .addCase(removeItemFromCart.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(removeItemFromCart.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cart = action.payload;
+        saveCartToLocalStorage(action.payload);
+      })
+      .addCase(removeItemFromCart.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not remove item from cart!';
+      })
+      // Merge Cart
+      .addCase(mergeGuestCartIntoUserCart.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(mergeGuestCartIntoUserCart.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cart = action.payload;
+        saveCartToLocalStorage(action.payload);
+      })
+      .addCase(mergeGuestCartIntoUserCart.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, failed to merge cart!';
       });
   }
 });
 
-export const cartActions = cartSlice.actions;
+export const { clearCart } = cartSlice.actions;
 export default cartSlice.reducer;
