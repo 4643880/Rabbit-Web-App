@@ -1,6 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { createCheckout } from './checkout-thunk';
 
 const initialState = {
+  checkout: null,
   loading: false,
   error: null
 };
@@ -8,8 +10,26 @@ const initialState = {
 const checkoutSlice = createSlice({
   name: 'checkout',
   initialState,
-  reducers: {}
-  // extraReducers: builder => {}
+  reducers: {},
+  extraReducers: builder => {
+    builder
+      // Create checkout
+      .addCase(createCheckout.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(createCheckout.fulfilled, (state, action) => {
+        state.loading = false;
+        state.checkout = action.payload;
+      })
+      .addCase(createCheckout.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not create checkout!';
+      });
+  }
 });
 
 export const actions = checkoutSlice.actions;
