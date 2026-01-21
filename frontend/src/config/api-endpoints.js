@@ -16,5 +16,8 @@ export const API_ENDPOINTS = {
   },
   CHECKOUT: {
     CREATE: `/api/v1/checkout`
+  },
+  ORDER: {
+    LIST: `/api/orders/my-orders`
   }
 };
