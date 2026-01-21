@@ -21,6 +21,7 @@ class CheckoutController {
         )
       );
   });
+
   updateCheckoutToPaid = asyncHandler(async (req, res, _next) => {
     const checkoutId = req.params.id;
     const { paymentDetails, paymentStatus } = req.body;

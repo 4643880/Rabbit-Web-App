@@ -13,5 +13,8 @@ export const API_ENDPOINTS = {
   CART: {
     LIST: `/api/v1/cart`,
     MERGE: `/api/v1/cart/merge`
+  },
+  CHECKOUT: {
+    CREATE: `/api/v1/checkout`
   }
 };

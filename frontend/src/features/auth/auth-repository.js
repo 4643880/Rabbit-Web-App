@@ -1,5 +1,6 @@
 import authService from './auth-service';
 import { removeItem, setItem } from '../../utils/storage';
+import { STORAGE_KEYS } from '../../core/storage-keys';
 
 class AuthRepository {
   async login(userData) {
@@ -13,7 +14,7 @@ class AuthRepository {
 
     const { accessToken, user } = payload.data;
 
-    setItem('token', accessToken);
+    setItem(STORAGE_KEYS.TOKEN, accessToken);
     setItem('userInfo', user);
 
     return response.data;
@@ -23,7 +24,7 @@ class AuthRepository {
     setItem('guestId', `_guest_${Date.now()}`); // save new guest on storage
 
     removeItem('userInfo');
-    removeItem('token');
+    removeItem(STORAGE_KEYS.TOKEN);
   }
 
   async register(userData) {
@@ -36,7 +37,7 @@ class AuthRepository {
 
     const { accessToken, user } = payload.data;
 
-    setItem('token', accessToken);
+    setItem(STORAGE_KEYS.TOKEN, accessToken);
     setItem('userInfo', user);
 
     return response.data;
