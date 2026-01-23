@@ -23,6 +23,5 @@ class CheckoutRepository {
     return response.data;
   }
 }
-
 const checkoutRepository = new CheckoutRepository();
 export default checkoutRepository;

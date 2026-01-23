@@ -7,6 +7,11 @@ class OrderService {
 
     return response;
   };
+
+  findOrderById = async orderId => {
+    const response = await api.get(`${API_ENDPOINTS.ORDER.DETAILS(orderId)}`);
+    return response;
+  };
 }
 
 const orderService = new OrderService();

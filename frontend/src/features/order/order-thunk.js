@@ -17,3 +17,20 @@ export const fetchOrders = createAsyncThunk(
     }
   }
 );
+
+export const findOrderById = createAsyncThunk(
+  'checkout/findOrderById',
+  async (orderId, { rejectWithValue }) => {
+    try {
+      return await ordersRepository.findOrderById(orderId);
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not fetch order details by ID!';
+
+      return rejectWithValue(message || 'Could not fetch order details by ID!');
+    }
+  }
+);
