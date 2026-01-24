@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { fetchOrders, findOrderById } from './order-thunk';
 
 const initialState = {
+  ordersList: [],
+  totalOrders: 0,
+  orderDetails: null,
+
   loading: false,
   error: null
 };
@@ -10,23 +15,39 @@ const orderSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: builder => {
-    builder;
-    // Create checkout
-    // .addCase(createCheckout.pending, state => {
-    //   state.loading = true;
-    //   state.error = null;
-    // })
-    // .addCase(createCheckout.fulfilled, (state, action) => {
-    //   state.loading = false;
-    //   state.checkout = action.payload;
-    // })
-    // .addCase(createCheckout.error, (state, action) => {
-    //   state.loading = false;
-    //   state.error =
-    //     action.payload ||
-    //     action.error.message ||
-    //     'Something went wrong, could not create checkout!';
-    // });
+    builder
+      // Fetch User Orders
+      .addCase(fetchOrders.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchOrders.fulfilled, (state, action) => {
+        state.loading = false;
+        state.ordersList = action.payload;
+      })
+      .addCase(fetchOrders.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch orders!';
+      })
+      // Fetch order details
+      .addCase(findOrderById.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(findOrderById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.orderDetails = action.payload;
+      })
+      .addCase(findOrderById.error, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch order details by ID!';
+      });
   }
 });
 
