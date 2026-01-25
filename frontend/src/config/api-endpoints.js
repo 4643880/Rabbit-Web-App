@@ -20,5 +20,10 @@ export const API_ENDPOINTS = {
   ORDER: {
     LIST: `/api/orders/my-orders`,
     DETAILS: id => `/api/orders/${id}`
+  },
+  ADMIN: {
+    USERS: {
+      ALLUSERS: `/api/admin/users`
+    }
   }
 };

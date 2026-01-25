@@ -1,0 +1,18 @@
+import adminService from './admin-users-service';
+
+class AdminRepository {
+  async fetchUsers() {
+    const response = await adminService.fetchUsers();
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Login failed');
+    }
+
+    return response.data;
+  }
+}
+
+const adminRepository = new AdminRepository();
+export default adminRepository;
