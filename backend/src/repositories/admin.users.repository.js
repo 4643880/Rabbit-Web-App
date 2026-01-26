@@ -40,7 +40,8 @@ class AdminRepository {
       return null;
     }
 
-    return await user.deleteOne();
+    const result = await user.deleteOne();
+    return { _id: user._id, deletedCount: result.deletedCount };
   }
 }
 
