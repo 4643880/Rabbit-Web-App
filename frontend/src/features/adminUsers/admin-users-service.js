@@ -14,6 +14,15 @@ class AdminService {
     });
     return response;
   };
+
+  updateUser = async ({ id, name, email, role }) => {
+    const response = await api.put(API_ENDPOINTS.ADMIN.USERS.UPDATE_USER(id), {
+      name,
+      email,
+      role
+    });
+    return response;
+  };
 }
 
 const adminService = new AdminService();

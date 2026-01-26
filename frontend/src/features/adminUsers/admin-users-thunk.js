@@ -39,9 +39,9 @@ export const createUser = createAsyncThunk(
 
 export const updateUser = createAsyncThunk(
   'admin/updateUser',
-  async ({ email, password }, { rejectWithValue }) => {
+  async ({ id, name, email, role }, { rejectWithValue }) => {
     try {
-      const data = await adminRepository.updateUser({ email, password });
+      const data = await adminRepository.updateUser({ id, name, email, role });
       return data;
     } catch (error) {
       // Axios error object

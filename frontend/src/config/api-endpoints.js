@@ -24,7 +24,8 @@ export const API_ENDPOINTS = {
   ADMIN: {
     USERS: {
       ALL_USERS: `/api/admin/users`,
-      CREATE_USER: `/api/admin/users`
+      CREATE_USER: `/api/admin/users`,
+      UPDATE_USER: id => `/api/admin/users${id}`
     }
   }
 };

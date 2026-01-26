@@ -24,6 +24,17 @@ class AdminRepository {
 
     return response.data;
   }
+  async updateUser({ id, name, email, role }) {
+    const response = await adminService.updateUser({ id, name, email, role });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not update user!');
+    }
+
+    return response.data;
+  }
 }
 
 const adminRepository = new AdminRepository();
