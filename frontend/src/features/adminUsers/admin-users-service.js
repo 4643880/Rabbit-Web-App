@@ -23,6 +23,13 @@ class AdminService {
     });
     return response;
   };
+
+  deleteUser = async ({ id }) => {
+    const response = await api.delete(
+      API_ENDPOINTS.ADMIN.USERS.DELETE_USER(id)
+    );
+    return response;
+  };
 }
 
 const adminService = new AdminService();

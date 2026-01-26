@@ -54,3 +54,21 @@ export const updateUser = createAsyncThunk(
     }
   }
 );
+
+export const deleteUser = createAsyncThunk(
+  'admin/deleteUser',
+  async ({ id }, { rejectWithValue }) => {
+    try {
+      const data = await adminRepository.deleteUser({ id });
+      return data;
+    } catch (error) {
+      // Axios error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not delete user!';
+
+      return rejectWithValue(message || 'Could not delete user!');
+    }
+  }
+);

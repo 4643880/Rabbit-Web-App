@@ -24,6 +24,7 @@ class AdminRepository {
 
     return response.data;
   }
+
   async updateUser({ id, name, email, role }) {
     const response = await adminService.updateUser({ id, name, email, role });
 
@@ -31,6 +32,18 @@ class AdminRepository {
 
     if (!payload || !payload.success) {
       throw new Error(payload?.message || 'Could not update user!');
+    }
+
+    return response.data;
+  }
+
+  async deleteUser({ id }) {
+    const response = await adminService.deleteUser({ id });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not delete user!');
     }
 
     return response.data;
