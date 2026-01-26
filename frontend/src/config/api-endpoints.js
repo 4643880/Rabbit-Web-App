@@ -23,7 +23,8 @@ export const API_ENDPOINTS = {
   },
   ADMIN: {
     USERS: {
-      ALLUSERS: `/api/admin/users`
+      ALL_USERS: `/api/admin/users`,
+      CREATE_USER: `/api/admin/users`
     }
   }
 };

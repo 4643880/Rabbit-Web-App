@@ -12,6 +12,18 @@ class AdminRepository {
 
     return response.data;
   }
+
+  async createUser({ email, password }) {
+    const response = await adminService.createUser({ email, password });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'User creation failed');
+    }
+
+    return response.data;
+  }
 }
 
 const adminRepository = new AdminRepository();
