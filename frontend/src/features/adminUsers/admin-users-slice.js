@@ -1,5 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { deleteUser, fetchUsers, updateUser } from './admin-users-thunk';
+import {
+  createUser,
+  deleteUser,
+  fetchUsers,
+  updateUser
+} from './admin-users-thunk';
 
 const initialState = {
   users: [],
@@ -8,7 +13,7 @@ const initialState = {
 };
 
 const adminUsersSlice = createSlice({
-  name: 'admin',
+  name: 'adminUsers',
   initialState,
   reducers: {},
   extraReducers: builder => {
@@ -69,6 +74,22 @@ const adminUsersSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not delete user!';
+      })
+      // Create User
+      .addCase(createUser.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(createUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.users.push(action.payload.user);
+      })
+      .addCase(createUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not create user!';
       });
   }
 });
