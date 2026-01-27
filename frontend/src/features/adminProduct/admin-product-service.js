@@ -6,6 +6,51 @@ class AdminProductService {
     const response = await api.get(API_ENDPOINTS.ADMIN.PRODUCT.LIST);
     return response;
   };
+
+  createProduct = async ({
+    name,
+    description,
+    price,
+    discountPrice,
+    countInStock,
+    sku,
+    category,
+    brand,
+    sizes,
+    colors,
+    collections,
+    material,
+    gender,
+    images,
+    isFeatured,
+    isPublished,
+    tags,
+    dimensions,
+    weight
+  }) => {
+    const response = await api.post(API_ENDPOINTS.ADMIN.PRODUCT.CREATE, {
+      name,
+      description,
+      price,
+      discountPrice,
+      countInStock,
+      sku,
+      category,
+      brand,
+      sizes,
+      colors,
+      collections,
+      material,
+      gender,
+      images,
+      isFeatured,
+      isPublished,
+      tags,
+      dimensions,
+      weight
+    });
+    return response;
+  };
 }
 
 const adminProductService = new AdminProductService();

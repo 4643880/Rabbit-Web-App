@@ -12,6 +12,46 @@ class AdminProductService {
 
     return products;
   }
+
+  async deleteProduct(getId) {
+    const deletedProduct = await adminProductRepository.deleteProduct(getId);
+
+    if (!deletedProduct) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        `Product with id ${getId} not found`
+      );
+    }
+
+    return deletedProduct;
+  }
+  async updateProduct(getId, productData) {
+    const fetchedProduct = await adminProductRepository.findProductById(getId);
+
+    if (!fetchedProduct) {
+      throw new ApiError(
+        StatusCodes.NOT_FOUND,
+        `Product with id ${getId} not found`
+      );
+    }
+
+    Object.keys(productData).map(eachKey => {
+      if (productData[eachKey] !== undefined && productData[eachKey] != null) {
+        fetchedProduct[eachKey] = productData[eachKey];
+      }
+    });
+
+    const updatedProduct = await fetchedProduct.save();
+
+    return updatedProduct;
+  }
+
+  async createProduct(userRef, productData) {
+    return await adminProductRepository.createProduct({
+      ...productData,
+      userRef
+    });
+  }
 }
 
 const adminProductService = new AdminProductService();

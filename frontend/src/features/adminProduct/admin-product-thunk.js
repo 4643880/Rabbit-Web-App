@@ -18,3 +18,64 @@ export const getAllProducts = createAsyncThunk(
     }
   }
 );
+
+export const createProduct = createAsyncThunk(
+  'admin/createProduct',
+  async (
+    {
+      name,
+      description,
+      price,
+      discountPrice,
+      countInStock,
+      sku,
+      category,
+      brand,
+      sizes,
+      colors,
+      collections,
+      material,
+      gender,
+      images,
+      isFeatured,
+      isPublished,
+      tags,
+      dimensions,
+      weight
+    },
+    { rejectWithValue }
+  ) => {
+    try {
+      const data = await adminProductRepository.createProduct({
+        name,
+        description,
+        price,
+        discountPrice,
+        countInStock,
+        sku,
+        category,
+        brand,
+        sizes,
+        colors,
+        collections,
+        material,
+        gender,
+        images,
+        isFeatured,
+        isPublished,
+        tags,
+        dimensions,
+        weight
+      });
+      return data;
+    } catch (error) {
+      // Axios error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not create product!';
+
+      return rejectWithValue(message || 'Could not create product!');
+    }
+  }
+);

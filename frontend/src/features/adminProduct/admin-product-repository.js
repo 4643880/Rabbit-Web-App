@@ -12,6 +12,58 @@ class AdminProductRepository {
 
     return response.data;
   }
+
+  async createProduct({
+    name,
+    description,
+    price,
+    discountPrice,
+    countInStock,
+    sku,
+    category,
+    brand,
+    sizes,
+    colors,
+    collections,
+    material,
+    gender,
+    images,
+    isFeatured,
+    isPublished,
+    tags,
+    dimensions,
+    weight
+  }) {
+    const response = await adminProductService.createProduct({
+      name,
+      description,
+      price,
+      discountPrice,
+      countInStock,
+      sku,
+      category,
+      brand,
+      sizes,
+      colors,
+      collections,
+      material,
+      gender,
+      images,
+      isFeatured,
+      isPublished,
+      tags,
+      dimensions,
+      weight
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not create product!');
+    }
+
+    return response.data;
+  }
 }
 
 const adminProductRepository = new AdminProductRepository();

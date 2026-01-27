@@ -29,7 +29,8 @@ export const API_ENDPOINTS = {
       DELETE_USER: id => `/api/v1/admin/users${id}`
     },
     PRODUCT: {
-      LIST: `/api/v1/admin/products`
+      LIST: `/api/v1/admin/products`,
+      CREATE: `/api/v1/admin/products`
     }
   }
 };

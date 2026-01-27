@@ -1,40 +1,18 @@
 import express from 'express';
 import validate from '../middlewares/validate_zod.middleware.js';
 import {
-  createProduct,
-  updateProduct,
-  deleteProduct,
   getAllProducts,
   getProduct,
   getSimilarProducts,
   getBestSeller,
   getNewArrivals
 } from '../controllers/product.controller.js';
-import {
-  productZodSchema,
-  productUpdateZodSchema
-} from '../validators/product.validator.js';
 import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
-import isAdmin from '../middlewares/is_admin.middleware.js';
 import { getAllProductsQuerySchema } from '../validators/product.query.validator.js';
 import { productParamSchema } from '../validators/product.params.validator.js';
 import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
 
 const router = express.Router();
-
-/**
- * @desc    Create a new product
- * @route   POST /api/v1/products
- * @access  Private/Admin
- */
-router
-  .route('/')
-  .post(
-    validate(productZodSchema),
-    verifyJwtMiddleware,
-    isAdmin,
-    createProduct
-  );
 
 /**
  * @desc    Get all products (with optional filters like category, price, etc.)
@@ -90,28 +68,5 @@ router
     verifyJwtMiddleware,
     getProduct
   );
-
-/**
- * @desc    Update product by ID
- * @route   PUT /api/v1/products/:id
- * @access  Private/Admin
- */
-router
-  .route('/:id')
-  .put(
-    onlyValidId,
-    validate(productParamSchema, 'params'),
-    validate(productUpdateZodSchema, 'body'),
-    verifyJwtMiddleware,
-    isAdmin,
-    updateProduct
-  );
-
-/**
- * @desc    Delete product by ID
- * @route   DELETE /api/v1/products/:id
- * @access  Private/Admin
- */
-router.route('/:id').delete(verifyJwtMiddleware, isAdmin, deleteProduct);
 
 export default router;
