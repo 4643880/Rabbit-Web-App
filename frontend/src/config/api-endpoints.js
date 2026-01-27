@@ -18,15 +18,18 @@ export const API_ENDPOINTS = {
     CREATE: `/api/v1/checkout`
   },
   ORDER: {
-    LIST: `/api/orders/my-orders`,
-    DETAILS: id => `/api/orders/${id}`
+    LIST: `/api/v1/orders/my-orders`,
+    DETAILS: id => `/api/v1/orders/${id}`
   },
   ADMIN: {
     USERS: {
-      ALL_USERS: `/api/admin/users`,
-      CREATE_USER: `/api/admin/users`,
-      UPDATE_USER: id => `/api/admin/users${id}`,
-      DELETE_USER: id => `/api/admin/users${id}`
+      ALL_USERS: `/api/v1/admin/users`,
+      CREATE_USER: `/api/v1/admin/users`,
+      UPDATE_USER: id => `/api/v1/admin/users${id}`,
+      DELETE_USER: id => `/api/v1/admin/users${id}`
+    },
+    PRODUCT: {
+      LIST: `/api/v1/admin/products`
     }
   }
 };

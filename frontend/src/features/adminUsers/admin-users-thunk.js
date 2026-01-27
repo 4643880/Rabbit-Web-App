@@ -1,11 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import adminRepository from './admin-users-repository';
+import adminUsersRepository from './admin-users-repository';
 
 export const fetchUsers = createAsyncThunk(
   'admin/fetchUsers',
   async (_, { rejectWithValue }) => {
     try {
-      const data = await adminRepository.fetchUsers();
+      const data = await adminUsersRepository.fetchUsers();
       return data;
     } catch (error) {
       // Axios error object
@@ -23,7 +23,7 @@ export const createUser = createAsyncThunk(
   'admin/createUser',
   async ({ email, password }, { rejectWithValue }) => {
     try {
-      const data = await adminRepository.createUser({ email, password });
+      const data = await adminUsersRepository.createUser({ email, password });
       return data;
     } catch (error) {
       // Axios error object
@@ -41,7 +41,12 @@ export const updateUser = createAsyncThunk(
   'admin/updateUser',
   async ({ id, name, email, role }, { rejectWithValue }) => {
     try {
-      const data = await adminRepository.updateUser({ id, name, email, role });
+      const data = await adminUsersRepository.updateUser({
+        id,
+        name,
+        email,
+        role
+      });
       return data;
     } catch (error) {
       // Axios error object
@@ -59,7 +64,7 @@ export const deleteUser = createAsyncThunk(
   'admin/deleteUser',
   async ({ id }, { rejectWithValue }) => {
     try {
-      const data = await adminRepository.deleteUser({ id });
+      const data = await adminUsersRepository.deleteUser({ id });
       return data;
     } catch (error) {
       // Axios error object

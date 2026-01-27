@@ -1,7 +1,7 @@
 import { API_ENDPOINTS } from '../../config/api-endpoints';
 import api from '../../core/api-client';
 
-class AdminService {
+class AdminUsersService {
   fetchUsers = async () => {
     const response = await api.get(API_ENDPOINTS.ADMIN.USERS.ALL_USERS);
     return response;
@@ -32,5 +32,5 @@ class AdminService {
   };
 }
 
-const adminService = new AdminService();
-export default adminService;
+const adminUsersService = new AdminUsersService();
+export default adminUsersService;

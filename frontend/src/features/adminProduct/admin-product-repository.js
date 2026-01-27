@@ -1,0 +1,18 @@
+import adminProductService from './admin-product-service';
+
+class AdminProductRepository {
+  async getAllProducts() {
+    const response = await adminProductService.getAllProducts();
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch admin products!');
+    }
+
+    return response.data;
+  }
+}
+
+const adminProductRepository = new AdminProductRepository();
+export default adminProductRepository;

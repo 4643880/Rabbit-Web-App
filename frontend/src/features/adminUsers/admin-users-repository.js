@@ -1,8 +1,8 @@
-import adminService from './admin-users-service';
+import adminUsersService from './admin-users-service';
 
-class AdminRepository {
+class AdminUsersRepository {
   async fetchUsers() {
-    const response = await adminService.fetchUsers();
+    const response = await adminUsersService.fetchUsers();
 
     const payload = response.data;
 
@@ -14,7 +14,7 @@ class AdminRepository {
   }
 
   async createUser({ email, password }) {
-    const response = await adminService.createUser({ email, password });
+    const response = await adminUsersService.createUser({ email, password });
 
     const payload = response.data;
 
@@ -26,7 +26,12 @@ class AdminRepository {
   }
 
   async updateUser({ id, name, email, role }) {
-    const response = await adminService.updateUser({ id, name, email, role });
+    const response = await adminUsersService.updateUser({
+      id,
+      name,
+      email,
+      role
+    });
 
     const payload = response.data;
 
@@ -38,7 +43,7 @@ class AdminRepository {
   }
 
   async deleteUser({ id }) {
-    const response = await adminService.deleteUser({ id });
+    const response = await adminUsersService.deleteUser({ id });
 
     const payload = response.data;
 
@@ -50,5 +55,5 @@ class AdminRepository {
   }
 }
 
-const adminRepository = new AdminRepository();
-export default adminRepository;
+const adminUsersRepository = new AdminUsersRepository();
+export default adminUsersRepository;
