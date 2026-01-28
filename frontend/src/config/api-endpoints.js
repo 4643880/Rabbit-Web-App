@@ -30,7 +30,8 @@ export const API_ENDPOINTS = {
     },
     PRODUCT: {
       LIST: `/api/v1/admin/products`,
-      CREATE: `/api/v1/admin/products`
+      CREATE: `/api/v1/admin/products`,
+      UPDATE: id => `/api/v1/admin/products${id}`
     }
   }
 };

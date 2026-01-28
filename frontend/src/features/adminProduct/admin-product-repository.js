@@ -64,6 +64,60 @@ class AdminProductRepository {
 
     return response.data;
   }
+
+  async updateProduct({
+    id,
+    name,
+    description,
+    price,
+    discountPrice,
+    countInStock,
+    sku,
+    category,
+    brand,
+    sizes,
+    colors,
+    collections,
+    material,
+    gender,
+    images,
+    isFeatured,
+    isPublished,
+    tags,
+    dimensions,
+    weight
+  }) {
+    const response = await adminProductService.updateProduct({
+      id,
+      name,
+      description,
+      price,
+      discountPrice,
+      countInStock,
+      sku,
+      category,
+      brand,
+      sizes,
+      colors,
+      collections,
+      material,
+      gender,
+      images,
+      isFeatured,
+      isPublished,
+      tags,
+      dimensions,
+      weight
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not update product!');
+    }
+
+    return response.data;
+  }
 }
 
 const adminProductRepository = new AdminProductRepository();

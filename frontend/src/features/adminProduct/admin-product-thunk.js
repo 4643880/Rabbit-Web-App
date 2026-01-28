@@ -79,3 +79,66 @@ export const createProduct = createAsyncThunk(
     }
   }
 );
+
+export const updateProduct = createAsyncThunk(
+  'admin/updateProduct',
+  async (
+    {
+      id,
+      name,
+      description,
+      price,
+      discountPrice,
+      countInStock,
+      sku,
+      category,
+      brand,
+      sizes,
+      colors,
+      collections,
+      material,
+      gender,
+      images,
+      isFeatured,
+      isPublished,
+      tags,
+      dimensions,
+      weight
+    },
+    { rejectWithValue }
+  ) => {
+    try {
+      const data = await adminProductRepository.updateProduct({
+        id,
+        name,
+        description,
+        price,
+        discountPrice,
+        countInStock,
+        sku,
+        category,
+        brand,
+        sizes,
+        colors,
+        collections,
+        material,
+        gender,
+        images,
+        isFeatured,
+        isPublished,
+        tags,
+        dimensions,
+        weight
+      });
+      return data;
+    } catch (error) {
+      // Axios error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not update product!';
+
+      return rejectWithValue(message || 'Could not update product!');
+    }
+  }
+);
