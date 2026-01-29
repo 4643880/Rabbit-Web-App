@@ -97,6 +97,11 @@ class AdminProductService {
     });
     return response;
   };
+
+  deleteProduct = async ({ id }) => {
+    const response = await api.delete(API_ENDPOINTS.ADMIN.PRODUCT.DELETE(id));
+    return response;
+  };
 }
 
 const adminProductService = new AdminProductService();

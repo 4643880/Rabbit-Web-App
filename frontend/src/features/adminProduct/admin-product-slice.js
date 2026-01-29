@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { getAllProducts } from './admin-product-thunk';
 
 const initialState = {
   adminProductsList: [],
@@ -11,23 +12,23 @@ const adminProductSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: builder => {
-    builder;
-    // Fetch Users
-    // .addCase(fetchUsers.pending, state => {
-    //   state.loading = true;
-    //   state.error = null;
-    // })
-    // .addCase(fetchUsers.fulfilled, (state, action) => {
-    //   state.loading = false;
-    //   state.users = action.payload;
-    // })
-    // .addCase(fetchUsers.rejected, (state, action) => {
-    //   state.loading = false;
-    //   state.error =
-    //     action.payload ||
-    //     action.error.message ||
-    //     'Something went wrong, could not fetch users!';
-    // })
+    builder
+      // Fetch Admin Products List
+      .addCase(getAllProducts.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getAllProducts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.adminProductsList = action.payload;
+      })
+      .addCase(getAllProducts.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch products!';
+      });
   }
 });
 

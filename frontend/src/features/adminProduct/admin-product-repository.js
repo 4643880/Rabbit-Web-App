@@ -118,6 +118,20 @@ class AdminProductRepository {
 
     return response.data;
   }
+
+  async deleteProduct({ id }) {
+    const response = await adminProductService.deleteProduct({
+      id
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not delete product!');
+    }
+
+    return response.data;
+  }
 }
 
 const adminProductRepository = new AdminProductRepository();

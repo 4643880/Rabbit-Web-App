@@ -142,3 +142,23 @@ export const updateProduct = createAsyncThunk(
     }
   }
 );
+
+export const deleteProduct = createAsyncThunk(
+  'admin/deleteProduct',
+  async ({ id }, { rejectWithValue }) => {
+    try {
+      const data = await adminProductRepository.deleteProduct({
+        id
+      });
+      return data;
+    } catch (error) {
+      // Axios error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not delete product!';
+
+      return rejectWithValue(message || 'Could not delete product!');
+    }
+  }
+);
