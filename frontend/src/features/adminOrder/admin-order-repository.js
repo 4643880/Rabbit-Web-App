@@ -12,6 +12,23 @@ class AdminOrderRepository {
 
     return response.data;
   }
+
+  async updateOrderDeliveryStatus({ id, orderStatus }) {
+    const response = await adminOrderService.updateOrderDeliveryStatus({
+      id,
+      orderStatus
+    });
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(
+        payload?.message || 'Could not fetch update order delivery status!'
+      );
+    }
+
+    return response.data;
+  }
 }
 
 const adminOrderRepository = new AdminOrderRepository();

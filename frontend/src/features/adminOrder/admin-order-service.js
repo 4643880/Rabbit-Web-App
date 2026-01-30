@@ -6,6 +6,13 @@ class AdminOrderService {
     const response = await api.get(API_ENDPOINTS.ADMIN.ORDER.LIST);
     return response;
   };
+
+  updateOrderDeliveryStatus = async ({ id, orderStatus }) => {
+    const response = await api.put(API_ENDPOINTS.ADMIN.ORDER.STATUS(id), {
+      orderStatus
+    });
+    return response;
+  };
 }
 
 const adminOrderService = new AdminOrderService();
