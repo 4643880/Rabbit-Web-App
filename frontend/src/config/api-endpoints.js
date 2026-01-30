@@ -33,6 +33,9 @@ export const API_ENDPOINTS = {
       CREATE: `/api/v1/admin/products`,
       UPDATE: id => `/api/v1/admin/products${id}`,
       DELETE: id => `/api/v1/admin/products${id}`
+    },
+    ORDER: {
+      LIST: `/api/v1/admin/orders`
     }
   }
 };
