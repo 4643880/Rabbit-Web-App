@@ -10,7 +10,8 @@ class OrderRepository {
   }
 
   async findOrderByIdAndDelete(orderId) {
-    return await Order.findByIdAndDelete(orderId);
+    const deletedOrder = await Order.findByIdAndDelete(orderId);
+    return { id: orderId, deletedOrder };
   }
 
   async findAllMyOrders(userId) {

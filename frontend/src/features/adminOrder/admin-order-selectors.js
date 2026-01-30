@@ -1,59 +1,34 @@
 import { createSelector } from '@reduxjs/toolkit';
 
 // Base slice selector
-export const selectAdminProductState = state => state.adminProduct;
+export const selectAdminOrderState = state => state.adminOrder;
 
-// Select all products
-export const selectAdminProductsList = createSelector(
-  [selectAdminProductState],
-  adminProductState => adminProductState.adminProductsList
+// Select all Orders List
+export const selectAdminOrdersList = createSelector(
+  [selectAdminOrderState],
+  adminOrderState => adminOrderState.ordersList
 );
 
-// Select a single product by ID
-export const selectProductById = createSelector(
-  [selectAdminProductsList, (_, productId) => productId],
-  (productsList, productId) =>
-    productsList.find(product => product._id === productId)
+// Total Orders Length
+export const selectOrdersLength = createSelector(
+  [selectAdminOrderState],
+  adminOrderState => adminOrderState.ordersList.length
 );
 
-// Select products by brand
-export const selectProductsByBrand = createSelector(
-  [selectAdminProductsList, (_, brand) => brand],
-  (productsList, brand) =>
-    productsList.filter(
-      product => product.brand?.toLowerCase() === brand?.toLowerCase()
-    )
+// Total Sales
+export const selectTotalSales = createSelector(
+  [selectAdminOrdersList],
+  ordersList =>
+    ordersList.reduce((total, eachOrder) => (total += eachOrder.totalPrice), 0)
 );
-
-// Select products by category
-export const selectProductsByCategory = createSelector(
-  [selectAdminProductsList, (_, category) => category],
-  (productsList, category) =>
-    productsList.filter(
-      product => product.category?.toLowerCase() === category?.toLowerCase()
-    )
-);
-
-// Select featured products
-export const selectFeaturedProducts = createSelector(
-  [selectAdminProductsList],
-  productsList => productsList.filter(product => product.isFeatured)
-);
-
-// Select total count of products
-export const selectAdminProductsCount = createSelector(
-  [selectAdminProductsList],
-  productsList => productsList.length
-);
-
 // Select loading state
 export const selectAdminProductLoading = createSelector(
-  [selectAdminProductState],
+  [selectAdminOrderState],
   adminProductState => adminProductState.loading
 );
 
 // Select error state
 export const selectAdminProductError = createSelector(
-  [selectAdminProductState],
+  [selectAdminOrderState],
   adminProductState => adminProductState.error
 );

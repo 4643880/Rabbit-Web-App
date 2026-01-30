@@ -1,13 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 import {
-  createProduct,
-  deleteProduct,
-  getAllProducts,
-  updateProduct
+  deleteOrder,
+  fetchAllOrders,
+  updateOrderDeliveryStatus
 } from './admin-order-thunk';
 
 const initialState = {
-  adminProductsList: [],
+  ordersList: [],
+  totalOrders: 0,
+  totalSales: 0,
   loading: false,
   error: null
 };
@@ -18,79 +19,70 @@ const adminProductSlice = createSlice({
   reducers: {},
   extraReducers: builder => {
     builder
-      // Fetch Admin Products List
-      .addCase(getAllProducts.pending, state => {
+      // Fetch All Orders
+      .addCase(fetchAllOrders.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getAllProducts.fulfilled, (state, action) => {
+      .addCase(fetchAllOrders.fulfilled, (state, action) => {
         state.loading = false;
-        state.adminProductsList = action.payload;
+        state.ordersList = action.payload;
+        state.totalOrders = action.payload.length;
+        state.totalSales = action.payload.reduce(
+          (total, eachOrder) => total + eachOrder.totalPrice,
+          0
+        );
       })
-      .addCase(getAllProducts.rejected, (state, action) => {
+      .addCase(fetchAllOrders.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
           action.error.message ||
-          'Something went wrong, could not fetch products!';
+          'Something went wrong, could not fetch all orders!';
       })
-      // Create Product
-      .addCase(createProduct.pending, state => {
+      // Update Order Delivery Status
+      .addCase(updateOrderDeliveryStatus.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(createProduct.fulfilled, (state, action) => {
+      .addCase(updateOrderDeliveryStatus.fulfilled, (state, action) => {
         state.loading = false;
-        state.adminProductsList.push(action.payload);
-      })
-      .addCase(createProduct.rejected, (state, action) => {
-        state.loading = false;
-        state.error =
-          action.payload ||
-          action.error.message ||
-          'Something went wrong, could not create product!';
-      })
-      // Update Product
-      .addCase(updateProduct.pending, state => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(updateProduct.fulfilled, (state, action) => {
-        state.loading = false;
+        const updatedOrder = action.payload;
 
-        const updatedProduct = action.payload;
-        const productIdx = state.adminProductsList.findIndex(
-          eachProduct => eachProduct._id === action.payload._id
+        const updatedOrderIdx = state.ordersList.findIndex(
+          eachOrder => eachOrder._id === updatedOrder._id
         );
 
-        if (productIdx !== -1) {
-          state.adminProductsList[productIdx] = updatedProduct;
+        if (updatedOrderIdx !== -1) {
+          state.ordersList[updatedOrderIdx] = updatedOrder;
         }
       })
-      .addCase(updateProduct.rejected, (state, action) => {
+      .addCase(updateOrderDeliveryStatus.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
           action.error.message ||
-          'Something went wrong, could not update product!';
+          'Something went wrong, could not update order delivery status!';
       })
-      // Delete Product
-      .addCase(deleteProduct.pending, state => {
+      // Delete Order Delivery Status
+      .addCase(deleteOrder.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(deleteProduct.fulfilled, (state, action) => {
+      .addCase(deleteOrder.fulfilled, (state, action) => {
         state.loading = false;
-        state.adminProductsList = state.adminProductsList.filter(
-          eachProduct => eachProduct._id !== action.payload._id
+        const deletedOrderId = action.payload.id;
+
+        state.ordersList = state.ordersList.filter(
+          eachOrder => eachOrder._id !== deletedOrderId
         );
       })
-      .addCase(deleteProduct.rejected, (state, action) => {
+      .addCase(deleteOrder.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
           action.error.message ||
-          'Something went wrong, could not delete product!';
+          'Something went wrong, could not delete order!';
       });
   }
 });
