@@ -13,6 +13,11 @@ class AdminOrderService {
     });
     return response;
   };
+
+  deleteOrder = async id => {
+    const response = await api.delete(API_ENDPOINTS.ADMIN.ORDER.DELETE(id));
+    return response;
+  };
 }
 
 const adminOrderService = new AdminOrderService();

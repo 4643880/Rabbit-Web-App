@@ -29,6 +29,17 @@ class AdminOrderRepository {
 
     return response.data;
   }
+  async deleteOrder(id) {
+    const response = await adminOrderService.deleteOrder(id);
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not delete order!');
+    }
+
+    return response.data;
+  }
 }
 
 const adminOrderRepository = new AdminOrderRepository();

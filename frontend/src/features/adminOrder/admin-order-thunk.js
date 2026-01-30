@@ -41,3 +41,21 @@ export const updateOrderDeliveryStatus = createAsyncThunk(
     }
   }
 );
+
+export const deleteOrder = createAsyncThunk(
+  'admin/deleteOrder',
+  async (id, { rejectWithValue }) => {
+    try {
+      const data = await adminOrderRepository.deleteOrder(id);
+      return data;
+    } catch (error) {
+      // Axios error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not delete order!';
+
+      return rejectWithValue(message || 'Could not delete order!');
+    }
+  }
+);

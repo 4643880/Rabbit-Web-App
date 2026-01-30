@@ -36,7 +36,8 @@ export const API_ENDPOINTS = {
     },
     ORDER: {
       LIST: `/api/v1/admin/orders`,
-      STATUS: id => `/api/v1/admin/orders/${id}/status`
+      STATUS: id => `/api/v1/admin/orders/${id}/status`,
+      DELETE: id => `/api/v1/admin/orders/${id}`
     }
   }
 };
