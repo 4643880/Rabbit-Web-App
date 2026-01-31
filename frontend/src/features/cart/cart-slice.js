@@ -37,7 +37,7 @@ const cartSlice = createSlice({
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
       })
-      .addCase(fetchCartItemsListById.error, (state, action) => {
+      .addCase(fetchCartItemsListById.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
@@ -54,7 +54,7 @@ const cartSlice = createSlice({
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
       })
-      .addCase(addItemToCart.error, (state, action) => {
+      .addCase(addItemToCart.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
@@ -71,7 +71,7 @@ const cartSlice = createSlice({
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
       })
-      .addCase(updateQuantity.error, (state, action) => {
+      .addCase(updateQuantity.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
@@ -88,7 +88,7 @@ const cartSlice = createSlice({
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
       })
-      .addCase(removeItemFromCart.error, (state, action) => {
+      .addCase(removeItemFromCart.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
@@ -105,7 +105,7 @@ const cartSlice = createSlice({
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
       })
-      .addCase(mergeGuestCartIntoUserCart.error, (state, action) => {
+      .addCase(mergeGuestCartIntoUserCart.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||

@@ -27,7 +27,7 @@ const LoadingSpinner = ({
 }) => {
   const LoaderComponent = loaderMap[loaderType] || GridLoader;
 
-  let wrapperClasses = 'flex w-full ' + className;
+  let wrapperClasses = 'flex w-full' + className;
 
   if (fullScreen && position === 'center') {
     wrapperClasses += ' justify-center items-center min-h-screen';

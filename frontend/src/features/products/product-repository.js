@@ -22,7 +22,7 @@ class ProductRepository {
       throw new Error(payload?.message || 'Could not update product!');
     }
 
-    return payload;
+    return payload.data;
   }
 
   async fetchSimilarProducts(productId) {
@@ -34,7 +34,7 @@ class ProductRepository {
       throw new Error(payload?.message || 'Could not fetch similar products!');
     }
 
-    return response.data;
+    return payload.data;
   }
 
   async fetchProducts({
@@ -83,7 +83,19 @@ class ProductRepository {
       throw new Error(payload?.message || 'Could not fetch products!');
     }
 
-    return response.data;
+    return payload.data;
+  }
+
+  async fetchNewArrivals() {
+    const response = await productService.fetchNewArrivals();
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch new arrivals!');
+    }
+
+    return payload.data;
   }
 }
 

@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { selectNewArrivalsList } from '../features/products/products-selectors';
+import { useSelector } from 'react-redux';
+import { fetchNewArrivals } from '../features/products/products-thunk';
+import { setItem } from '../utils/storage';
+import { STORAGE_KEYS } from '../core/storage-keys';
 
 export const useNewArrivalHook = () => {
+  const dispatch = useDispatch();
+  const newArrivalsList = useSelector(selectNewArrivalsList);
+
   const scrollRef = useRef(null);
 
   const [isDragging, setIsDragging] = useState(false);
@@ -66,14 +75,22 @@ export const useNewArrivalHook = () => {
     container.addEventListener('scroll', updateScrollButton);
     updateScrollButton();
 
+    setItem(
+      STORAGE_KEYS.TOKEN,
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGViNTZkMjIwMjAxMzI4NTY1NDg3NzgiLCJuYW1lIjoiQWl6YXogKEFkbWluIFVzZXIpIiwiZW1haWwiOiJkZXZAZXhhbXBsZS5jb20iLCJpYXQiOjE3Njk4Nzc0OTAsImV4cCI6MTc2OTk2Mzg5MH0.xVNYZg7QEIXR-ADH7aMXop_FDjxnLEP1rqYscE48PSc'
+    );
+    dispatch(fetchNewArrivals());
+    console.log('aizaz', selectNewArrivalsList);
+
     return () => {
       container.removeEventListener('scroll', updateScrollButton);
     };
-  }, []);
+  }, [dispatch]);
 
   return {
     scrollRef,
     isDragging,
+    newArrivalsList,
     handleOnMouseDown,
     handleOnMouseMove,
     handleOnMouseUpOrLeave,

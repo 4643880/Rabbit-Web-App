@@ -25,7 +25,7 @@ const orderSlice = createSlice({
         state.loading = false;
         state.ordersList = action.payload;
       })
-      .addCase(fetchOrders.error, (state, action) => {
+      .addCase(fetchOrders.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||
@@ -41,7 +41,7 @@ const orderSlice = createSlice({
         state.loading = false;
         state.orderDetails = action.payload;
       })
-      .addCase(findOrderById.error, (state, action) => {
+      .addCase(findOrderById.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||

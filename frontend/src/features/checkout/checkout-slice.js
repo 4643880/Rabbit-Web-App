@@ -22,7 +22,7 @@ const checkoutSlice = createSlice({
         state.loading = false;
         state.checkout = action.payload;
       })
-      .addCase(createCheckout.error, (state, action) => {
+      .addCase(createCheckout.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||

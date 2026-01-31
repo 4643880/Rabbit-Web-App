@@ -75,3 +75,21 @@ export const updateProduct = createAsyncThunk(
     }
   }
 );
+
+export const fetchNewArrivals = createAsyncThunk(
+  'products/fetchNewArrivals',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await productRepository.fetchNewArrivals();
+      return data;
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not fetch new arrivals!';
+
+      return rejectWithValue(message || 'Could not fetch new arrivals!');
+    }
+  }
+);

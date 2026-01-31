@@ -4,6 +4,9 @@ export const selectProducts = state => state.products;
 // Select the list of products
 export const selectProductList = state => state.products.products;
 
+// Select the new arrivals list
+export const selectNewArrivalsList = state => state.products.newArrivalsList;
+
 // Select the currently selected product
 export const selectSelectedProduct = state => state.products.selectedProduct;
 

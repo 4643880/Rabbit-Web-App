@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import {
+  fetchNewArrivals,
   fetchProducts,
   fetchSimilarProducts,
   fetchSingleProductById,
@@ -11,6 +12,7 @@ const initialState = {
   products: [],
   selectedProduct: null,
   similarProducts: [],
+  newArrivalsList: [],
 
   loading: false,
   error: null,
@@ -110,6 +112,27 @@ const productSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not update product!';
+      })
+
+      // Fetch new arrivals
+      .addCase(fetchNewArrivals.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchNewArrivals.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        console.log(action.payload);
+        state.newArrivalsList = Array.isArray(action.payload)
+          ? action.payload
+          : [];
+      })
+      .addCase(fetchNewArrivals.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch new arrivals!';
       });
   }
 });

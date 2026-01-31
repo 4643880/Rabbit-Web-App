@@ -1,8 +1,8 @@
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { Link } from 'react-router';
-import { newArrivalsList } from '../../data/new-arrivals-list';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
 import { TEXTS } from '../../constants/texts';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const NewArrivals = () => {
   const {
@@ -13,7 +13,8 @@ const NewArrivals = () => {
     handleOnMouseUpOrLeave,
     scrollFunc,
     canScrollLeft,
-    canScrollRight
+    canScrollRight,
+    newArrivalsList
   } = useNewArrivalHook();
 
   return (
@@ -44,34 +45,38 @@ const NewArrivals = () => {
       </div>
 
       {/* Scrollable Content */}
-      <div
-        ref={scrollRef}
-        onMouseDown={handleOnMouseDown}
-        onMouseMove={handleOnMouseMove}
-        onMouseUp={handleOnMouseUpOrLeave}
-        onMouseLeave={handleOnMouseUpOrLeave}
-        className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative`}
-      >
-        {newArrivalsList.map((item, idx) => (
-          <div
-            key={idx}
-            className=' min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative'
-          >
-            <img
-              src={item.images[0].url}
-              alt={item.images[0].altText}
-              draggable='false'
-              className='w-full h-[500px] object-cover rounded-lg'
-            />
-            <div className='absolute bottom-0 right-0 left-0 backdrop-blur-sm text-white p-4 rounded-b-lg'>
-              <Link to={`/product/${item._id}`} className='block'>
-                <h4 className='font-medium'>{item.name}</h4>
-                <p className='mt-1'>$ {item.price}</p>
-              </Link>
+      {!newArrivalsList.length > 0 ? (
+        <LoadingSpinner />
+      ) : (
+        <div
+          ref={scrollRef}
+          onMouseDown={handleOnMouseDown}
+          onMouseMove={handleOnMouseMove}
+          onMouseUp={handleOnMouseUpOrLeave}
+          onMouseLeave={handleOnMouseUpOrLeave}
+          className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative`}
+        >
+          {newArrivalsList.map((item, idx) => (
+            <div
+              key={idx}
+              className=' min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative'
+            >
+              <img
+                src={item.images[0].url}
+                alt={item.images[0].altText}
+                draggable='false'
+                className='w-full h-[500px] object-cover rounded-lg'
+              />
+              <div className='absolute bottom-0 right-0 left-0 backdrop-blur-sm text-white p-4 rounded-b-lg'>
+                <Link to={`/product/${item._id}`} className='block'>
+                  <h4 className='font-medium'>{item.name}</h4>
+                  <p className='mt-1'>$ {item.price}</p>
+                </Link>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 };
