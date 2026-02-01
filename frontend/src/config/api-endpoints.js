@@ -9,7 +9,8 @@ export const API_ENDPOINTS = {
     LIST: '/api/v1/products/?search=',
     DETAILS: id => `/api/v1/products/${id}`,
     SIMILAR: id => `/api/v1/products/similar/${id}`,
-    NEW_ARRIVALS: `/api/v1/products/new-arrivals`
+    NEW_ARRIVALS: `/api/v1/products/new-arrivals`,
+    BEST_SELLER: `/api/v1/products/best-seller`
   },
   CART: {
     LIST: `/api/v1/cart`,

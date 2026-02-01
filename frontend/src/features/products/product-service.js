@@ -35,6 +35,11 @@ class ProductService {
     const response = await api.get(`${API_ENDPOINTS.PRODUCTS.NEW_ARRIVALS}`);
     return response;
   };
+
+  fetchBestSeller = async () => {
+    const response = await api.get(`${API_ENDPOINTS.PRODUCTS.BEST_SELLER}`);
+    return response;
+  };
 }
 
 const productService = new ProductService();

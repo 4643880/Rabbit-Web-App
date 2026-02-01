@@ -7,6 +7,10 @@ export const selectProductList = state => state.products.products;
 // Select the new arrivals list
 export const selectNewArrivalsList = state => state.products.newArrivalsList;
 
+// Select the best Seller Product
+export const selectBestSellerProduct = state =>
+  state.products.bestSellerProduct;
+
 // Select the currently selected product
 export const selectSelectedProduct = state => state.products.selectedProduct;
 

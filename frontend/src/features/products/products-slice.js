@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import {
+  fetchBestSeller,
   fetchNewArrivals,
   fetchProducts,
   fetchSimilarProducts,
@@ -13,6 +14,7 @@ const initialState = {
   selectedProduct: null,
   similarProducts: [],
   newArrivalsList: [],
+  bestSellerProduct: null,
 
   loading: false,
   error: null,
@@ -122,7 +124,6 @@ const productSlice = createSlice({
       .addCase(fetchNewArrivals.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        console.log(action.payload);
         state.newArrivalsList = Array.isArray(action.payload)
           ? action.payload
           : [];
@@ -133,6 +134,24 @@ const productSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not fetch new arrivals!';
+      })
+
+      // Fetch Best Seller Product
+      .addCase(fetchBestSeller.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchBestSeller.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.bestSellerProduct = action.payload;
+      })
+      .addCase(fetchBestSeller.rejected, (state, action) => {
+        state.loading = false;
+        state.error =
+          action.payload ||
+          action.error.message ||
+          'Something went wrong, could not fetch best seller!';
       });
   }
 });

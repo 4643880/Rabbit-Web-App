@@ -1,12 +1,25 @@
 import { toast } from 'sonner';
 import React, { useEffect, useState } from 'react';
-import { selectedProduct } from '../data/selected-product';
+import { useSelector } from 'react-redux';
+import {
+  selectBestSellerProduct,
+  selectSimilarProducts
+} from '../features/products/products-selectors';
+import { useDispatch } from 'react-redux';
+import {
+  fetchBestSeller,
+  fetchSimilarProducts
+} from '../features/products/products-thunk';
 
 const useProductDetailsHook = () => {
   const [selectedImage, setSelectedImage] = useState({
     url: '',
     altText: ''
   });
+
+  const dispatch = useDispatch();
+  const similarProductsList = useSelector(selectSimilarProducts);
+  const bestSellerProduct = useSelector(selectBestSellerProduct);
 
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
@@ -89,10 +102,18 @@ const useProductDetailsHook = () => {
   };
 
   useEffect(() => {
-    if (selectedProduct) {
-      setSelectedImage(selectedProduct.images[0]);
+    dispatch(fetchBestSeller());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (bestSellerProduct?._id) {
+      dispatch(fetchSimilarProducts(bestSellerProduct._id));
     }
-  }, []);
+
+    if (bestSellerProduct && bestSellerProduct.images?.length > 0) {
+      setSelectedImage(bestSellerProduct.images[0]);
+    }
+  }, [bestSellerProduct, dispatch]);
 
   return {
     selectedImage,
@@ -108,7 +129,9 @@ const useProductDetailsHook = () => {
     updateImage,
     setSelectedColor,
     setSelectedSize,
-    setQuantity
+    setQuantity,
+    bestSellerProduct,
+    similarProductsList
   };
 };
 

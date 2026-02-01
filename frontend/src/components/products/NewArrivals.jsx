@@ -46,7 +46,7 @@ const NewArrivals = () => {
 
       {/* Scrollable Content */}
       {!newArrivalsList.length > 0 ? (
-        <LoadingSpinner />
+        <LoadingSpinner color='black' />
       ) : (
         <div
           ref={scrollRef}

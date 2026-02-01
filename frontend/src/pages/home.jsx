@@ -22,6 +22,7 @@ const Home = () => {
         {TEXTS.HOME.BEST_SELLER}
       </h2>
       <ProductDetails />
+
       {/* Top Wears For Women */}
       <div className='container mx-auto'>
         <h2 className='text-3xl text-center font-bold mb-4'>

@@ -97,6 +97,18 @@ class ProductRepository {
 
     return payload.data;
   }
+
+  async fetchBestSeller() {
+    const response = await productService.fetchBestSeller();
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not fetch best seller!');
+    }
+
+    return payload.data;
+  }
 }
 
 const productRepository = new ProductRepository();

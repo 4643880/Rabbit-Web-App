@@ -1,9 +1,9 @@
-import similarProducts from '../../data/similar-products';
-import { selectedProduct } from '../../data/selected-product';
+// import similarProducts from '../../data/similar-products';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
 import useProductDetailsHook from '../../hooks/use-product-details-hook';
 import ProductGrid from './ProductGrid';
 import { TEXTS } from '../../constants/texts';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const ProductDetails = () => {
   const {
@@ -25,8 +25,14 @@ const ProductDetails = () => {
     handleAddToCart,
     updateColor,
     updateSize,
-    updateImage
+    updateImage,
+    bestSellerProduct,
+    similarProductsList
   } = useProductDetailsHook();
+
+  if (!bestSellerProduct) {
+    return <LoadingSpinner color='black' />;
+  }
 
   return (
     <div className='p-6'>
@@ -34,12 +40,12 @@ const ProductDetails = () => {
         <div className='flex flex-col md:flex-row'>
           {/* Left Thumbnails */}
           <div className='hidden md:flex flex-col space-y-4 mr-6'>
-            {selectedProduct['images']?.map((img, idx) => {
+            {bestSellerProduct['images']?.map((img, idx) => {
               return (
                 <button key={idx} onClick={() => updateImage(img)}>
                   <img
                     src={img.url}
-                    alt={img.altText || selectedProduct.name}
+                    alt={img.altText || bestSellerProduct.name}
                     className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
                   />
                 </button>
@@ -69,7 +75,7 @@ const ProductDetails = () => {
             onMouseLeave={handleOnMouseUpOrLeave}
             className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} md:hidden flex flex-row space-x-4 mb-4 custom-scroll-hide overflow-x-scroll`}
           >
-            {selectedProduct['images']?.map((img, idx) => {
+            {bestSellerProduct['images']?.map((img, idx) => {
               return (
                 <button key={idx} onClick={() => updateImage(img)}>
                   <img
@@ -86,19 +92,20 @@ const ProductDetails = () => {
           {/* Right Side */}
           <div className='md:w-1/2 md:ml-10'>
             <h1 className='text-2xl md:text-3xl font-semibold mb-2'>
-              {selectedProduct['name']}
+              {bestSellerProduct['name']}
             </h1>
 
             <p className='text-lg text-gray-600 mb-1 line-through'>
-              {`${selectedProduct.origionalPrice && selectedProduct.origionalPrice}`}
+              {`${bestSellerProduct.price && bestSellerProduct.price}`}
             </p>
 
             <p className='text-xl text-gray-500 mb-2'>
-              {selectedProduct.price && selectedProduct.price}
+              {bestSellerProduct.discountPrice &&
+                bestSellerProduct.discountPrice}
             </p>
 
             <p className='text-gray-600 mb-4'>
-              {selectedProduct.description && selectedProduct.description}
+              {bestSellerProduct.description && bestSellerProduct.description}
             </p>
 
             {/* Colors */}
@@ -107,7 +114,7 @@ const ProductDetails = () => {
                 {TEXTS.PRODUCT_DETAILS.COLORS_LABEL}{' '}
               </p>
               <div className='flex gap-2 mt-2'>
-                {selectedProduct.colors.map((color, idx) => {
+                {bestSellerProduct.colors.map((color, idx) => {
                   return (
                     <button
                       onClick={() => updateColor(color)}
@@ -129,7 +136,7 @@ const ProductDetails = () => {
                 {TEXTS.PRODUCT_DETAILS.SIZE_LABEL}{' '}
               </p>
               <div className='flex gap-2 mt-2'>
-                {selectedProduct.sizes.map((size, idx) => {
+                {bestSellerProduct.sizes.map((size, idx) => {
                   return (
                     <button
                       onClick={() => updateSize(size)}
@@ -191,13 +198,13 @@ const ProductDetails = () => {
                     <td className='py-1'>
                       {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.BRAND}
                     </td>
-                    <td className='py-1'>{selectedProduct.brand}</td>
+                    <td className='py-1'>{bestSellerProduct.brand}</td>
                   </tr>
                   <tr>
                     <td className='py-1'>
                       {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.MATERIAL}
                     </td>
-                    <td className='py-1'>{selectedProduct.material}</td>
+                    <td className='py-1'>{bestSellerProduct.material}</td>
                   </tr>
                 </tbody>
               </table>
@@ -210,7 +217,11 @@ const ProductDetails = () => {
           <h2 className='text-2xl text-center font-medium mb-4'>
             {TEXTS.PRODUCT_DETAILS.YOU_MAY_ALSO_LIKE}
           </h2>
-          <ProductGrid getSimilarProducts={similarProducts} />
+          {!similarProductsList.length > 0 ? (
+            <LoadingSpinner color='black' />
+          ) : (
+            <ProductGrid getSimilarProducts={similarProductsList} />
+          )}
         </div>
       </div>
     </div>

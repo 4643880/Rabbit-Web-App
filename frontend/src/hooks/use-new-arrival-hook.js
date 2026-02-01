@@ -3,7 +3,6 @@ import { useDispatch } from 'react-redux';
 import { selectNewArrivalsList } from '../features/products/products-selectors';
 import { useSelector } from 'react-redux';
 import { fetchNewArrivals } from '../features/products/products-thunk';
-import { setItem } from '../utils/storage';
 import { STORAGE_KEYS } from '../core/storage-keys';
 
 export const useNewArrivalHook = () => {
@@ -69,18 +68,20 @@ export const useNewArrivalHook = () => {
   };
 
   useEffect(() => {
+    dispatch(fetchNewArrivals());
+  }, [dispatch]);
+
+  useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
 
     container.addEventListener('scroll', updateScrollButton);
     updateScrollButton();
 
-    dispatch(fetchNewArrivals());
-
     return () => {
       container.removeEventListener('scroll', updateScrollButton);
     };
-  }, [dispatch]);
+  });
 
   return {
     scrollRef,

@@ -93,3 +93,21 @@ export const fetchNewArrivals = createAsyncThunk(
     }
   }
 );
+
+export const fetchBestSeller = createAsyncThunk(
+  'products/fetchBestSeller',
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await productRepository.fetchBestSeller();
+      return data;
+    } catch (error) {
+      // Axios Error object
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not fetch best seller!';
+
+      return rejectWithValue(message || 'Could not fetch best seller!');
+    }
+  }
+);
