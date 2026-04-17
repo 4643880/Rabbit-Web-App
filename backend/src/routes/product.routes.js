@@ -30,28 +30,27 @@ router
 /**
  * @desc    Get best-selling product (highest rating or sales)
  * @route   GET /api/v1/products/best-seller
- * @access  Private (requires authentication)
+ * @access  Public (Does not require authentication)
  */
-router.route('/best-seller').get(verifyJwtMiddleware, getBestSeller);
+router.route('/best-seller').get(getBestSeller);
 
 /**
  * @desc    Get newly arrived products
  * @route   GET /api/v1/products/new-arrivals
- * @access  Private (requires authentication)
+ * @access  Public (Does not require authentication)
  */
-router.route('/new-arrivals').get(verifyJwtMiddleware, getNewArrivals);
+router.route('/new-arrivals').get(getNewArrivals);
 
 /**
  * @desc    Get similar products based on product ID
  * @route   GET /api/v1/products/similar/:id
- * @access  Private (requires authentication)
+ * @access  Public (Does not require authentication)
  */
 router
   .route('/similar/:id')
   .get(
     onlyValidId,
-    validate(productParamSchema, 'params'),
-    verifyJwtMiddleware,
+    validate(productParamSchema, 'params'),    
     getSimilarProducts
   );
 

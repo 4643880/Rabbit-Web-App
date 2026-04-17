@@ -139,7 +139,7 @@ const productSlice = createSlice({
       // Fetch Best Seller Product
       .addCase(fetchBestSeller.pending, state => {
         state.loading = true;
-        state.error = null;
+        state.error = null; 
       })
       .addCase(fetchBestSeller.fulfilled, (state, action) => {
         state.loading = false;

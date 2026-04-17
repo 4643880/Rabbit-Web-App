@@ -10,7 +10,15 @@ const api = axios.create({
 
 api.interceptors.request.use(req => {
   const token = getItem(STORAGE_KEYS.TOKEN);
-  if (token) req.headers.Authorization = `Bearer ${token}`;
+
+  // console.log/("TOKEN:", token);
+  // console.log("HEADERS:", req.headers);
+
+  
+  if (token && token !== "undefined" && token !== "null") {
+    req.headers.Authorization = `Bearer ${token}`;
+  }
+
   return req;
 });
 

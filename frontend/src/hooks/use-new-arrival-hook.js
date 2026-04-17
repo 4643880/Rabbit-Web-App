@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { selectNewArrivalsList } from '../features/products/products-selectors';
+import { selectNewArrivalsList, selectProductError } from '../features/products/products-selectors';
 import { useSelector } from 'react-redux';
 import { fetchNewArrivals } from '../features/products/products-thunk';
 import { STORAGE_KEYS } from '../core/storage-keys';
+import { toast } from 'sonner';
 
 export const useNewArrivalHook = () => {
   const dispatch = useDispatch();
@@ -14,6 +15,7 @@ export const useNewArrivalHook = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftStart, setScrollLeftStart] = useState(0);
+
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -70,6 +72,7 @@ export const useNewArrivalHook = () => {
   useEffect(() => {
     dispatch(fetchNewArrivals());
   }, [dispatch]);
+  
 
   useEffect(() => {
     const container = scrollRef.current;

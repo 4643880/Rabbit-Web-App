@@ -54,12 +54,12 @@ const NewArrivals = () => {
           onMouseMove={handleOnMouseMove}
           onMouseUp={handleOnMouseUpOrLeave}
           onMouseLeave={handleOnMouseUpOrLeave}
-          className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative`}
+          className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative px-2`}
         >
           {newArrivalsList.map((item, idx) => (
             <div
               key={idx}
-              className=' min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative'
+              className='min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative'
             >
               <img
                 src={item.images[0].url}
