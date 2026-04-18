@@ -10,8 +10,12 @@ import {
 } from '../components';
 import topWearsForWomenProducts from '../data/top-wears-for-women';
 import { TEXTS } from '../constants/texts';
+import useProductDetailsHook from '../hooks/use-product-details-hook';
 
 const Home = () => {
+  const {productsListWithFilters} = useProductDetailsHook();
+
+
   return (
     <div>
       <Hero />
@@ -24,11 +28,11 @@ const Home = () => {
       <ProductDetails />
 
       {/* Top Wears For Women */}
-      <div className='container mx-auto'>
+      <div className='container mx-auto px-8'>
         <h2 className='text-3xl text-center font-bold mb-4'>
           {TEXTS.HOME.TOP_WOMEN_WEAR}
         </h2>
-        <ProductGrid getSimilarProducts={topWearsForWomenProducts} />
+        <ProductGrid getSimilarProducts={productsListWithFilters} />
       </div>
 
       {/* Featured Collection Section */}

@@ -1,8 +1,13 @@
 import { ROUTES } from '../../routes/routes';
 import React from 'react';
 import { Link } from 'react-router';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const ProductGrid = ({ getSimilarProducts }) => {
+  if (getSimilarProducts.length === 0) {
+  return <LoadingSpinner color="black" />;
+}
+
   return (
     <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2'>
       {getSimilarProducts.map((product, idx) => {

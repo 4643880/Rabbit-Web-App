@@ -54,7 +54,7 @@ const NewArrivals = () => {
           onMouseMove={handleOnMouseMove}
           onMouseUp={handleOnMouseUpOrLeave}
           onMouseLeave={handleOnMouseUpOrLeave}
-          className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative px-2`}
+          className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} custom-scroll-hide no- container mx-auto overflow-x-scroll flex space-x-6 relative px-8`}
         >
           {newArrivalsList.map((item, idx) => (
             <div

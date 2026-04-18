@@ -3,11 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
   selectBestSellerProduct,
+  selectProductList,
   selectSimilarProducts
 } from '../features/products/products-selectors';
 import { useDispatch } from 'react-redux';
 import {
   fetchBestSeller,
+  fetchProducts,
   fetchSimilarProducts
 } from '../features/products/products-thunk';
 
@@ -20,6 +22,7 @@ const useProductDetailsHook = () => {
   const dispatch = useDispatch();
   const similarProductsList = useSelector(selectSimilarProducts);
   const bestSellerProduct = useSelector(selectBestSellerProduct);
+  const productsListWithFilters = useSelector(selectProductList);
 
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
@@ -106,6 +109,18 @@ const useProductDetailsHook = () => {
   }, [dispatch]);
 
   useEffect(() => {
+    const productFilters = {
+      category: "Top Wear",
+      gender: "Women",
+      limit: 8
+    };
+
+    dispatch(fetchProducts(productFilters));
+  }, [
+    dispatch
+  ]);
+
+  useEffect(() => {
     if (bestSellerProduct?._id) {
       dispatch(fetchSimilarProducts(bestSellerProduct._id));
     }
@@ -131,7 +146,8 @@ const useProductDetailsHook = () => {
     setSelectedSize,
     setQuantity,
     bestSellerProduct,
-    similarProductsList
+    similarProductsList,
+    productsListWithFilters
   };
 };
 

@@ -58,7 +58,7 @@ class ProductService {
   async getAllProducts(queryParams) {
     // Get All Products with Optional query Filters
     const {
-      collection,
+      collections,
       category,
       gender,
       sizes,
@@ -75,12 +75,12 @@ class ProductService {
     let myQuery = {};
 
     // Apply filters
-    if (collection && collection.toLowerCase() !== 'all') {
-      myQuery.collection = collection;
+    if (collections && collections.toLowerCase() !== 'all') {
+      myQuery.collections = collections;
 
       // Visualization:
       // myQuery = {
-      //   collection: "Top Wear"
+      //   collections: "Top Wear"
       // };
     }
 
@@ -94,7 +94,7 @@ class ProductService {
 
     const setInFilterFunc = (field, value) => {
       if (value) {
-        myQuery[field] = { $in: value.split(',') }; // db.collection.find({ sizes: { $in: ["s", "m", "l"] } })
+        myQuery[field] = { $in: value.split(',') }; // db.collections.find({ sizes: { $in: ["s", "m", "l"] } })
       }
 
       // Visualization:
@@ -161,7 +161,7 @@ class ProductService {
     /*
     // Complete Filter Visualization with sorting and limiting
     myQuery = {
-      collection: 'Top Wear',
+      collections: 'Top Wear',
       category: 'Shirts',
       gender: 'Male',
       sizes: { $in: ['s', 'm', 'l'] },

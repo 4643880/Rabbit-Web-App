@@ -17,13 +17,12 @@ const router = express.Router();
 /**
  * @desc    Get all products (with optional filters like category, price, etc.)
  * @route   GET /api/v1/products
- * @access  Private (requires authentication)
+ * @access  Public (Does not require authentication)
  */
 router
   .route('/')
   .get(
-    validate(getAllProductsQuerySchema),
-    verifyJwtMiddleware,
+    validate(getAllProductsQuerySchema, 'query'),    
     getAllProducts
   );
 

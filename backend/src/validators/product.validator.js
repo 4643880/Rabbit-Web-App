@@ -32,7 +32,7 @@ export const productZodSchema = z.object({
     .array(z.string().trim().min(1, 'Color cannot be empty'))
     .nonempty('At least one color is required'),
 
-  collections: z.string().trim().min(1, 'Collection is required'),
+  collections: z.string().trim().min(1, 'Collections is required'),
   material: z.string().trim().min(1, 'Material is required'),
 
   // @ts-ignore

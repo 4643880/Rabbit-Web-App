@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const getAllProductsQuerySchema = z
   .object({
-    collection: z.string().trim().optional(),
+    collections: z.string().trim().optional(),
     category: z.string().trim().optional(),
     gender: z.string().trim().optional(),
     sizes: z.string().trim().optional(),

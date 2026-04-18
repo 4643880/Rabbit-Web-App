@@ -58,5 +58,5 @@ export const DEFAULT_FILTERS = {
   material: [],
   brand: [],
   sortBy: '',
-  collection: ''
+  collections: ''
 };

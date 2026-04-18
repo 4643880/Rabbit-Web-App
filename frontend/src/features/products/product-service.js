@@ -18,8 +18,8 @@ class ProductService {
 
   fetchProducts = async productFiltersQuery => {
     const response = await api.get(
-      `${API_ENDPOINTS.PRODUCTS.LIST}${productFiltersQuery}`,
-      productFiltersQuery
+      `${API_ENDPOINTS.PRODUCTS.LIST}`,
+      {params: productFiltersQuery}
     );
     return response;
   };

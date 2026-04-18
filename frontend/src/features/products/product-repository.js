@@ -38,7 +38,7 @@ class ProductRepository {
   }
 
   async fetchProducts({
-    collection,
+    collections,
     category,
     gender,
     sizes,
@@ -53,7 +53,7 @@ class ProductRepository {
   }) {
     // build filters object
     const productFilters = {
-      collection,
+      collections,
       category,
       gender,
       sizes,
@@ -75,7 +75,7 @@ class ProductRepository {
       }
     });
 
-    const response = await productService.fetchProducts(query.toString());
+    const response = await productService.fetchProducts(productFilters);
 
     const payload = response.data;
 
