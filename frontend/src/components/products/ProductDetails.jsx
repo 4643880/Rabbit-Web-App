@@ -1,4 +1,3 @@
-// import similarProducts from '../../data/similar-products';
 import { useNewArrivalHook } from '../../hooks/use-new-arrival-hook';
 import useProductDetailsHook from '../../hooks/use-product-details-hook';
 import ProductGrid from './ProductGrid';
@@ -26,11 +25,11 @@ const ProductDetails = () => {
     updateColor,
     updateSize,
     updateImage,
-    bestSellerProduct,
-    similarProductsList
+    similarProductsList,
+    selectedProduct
   } = useProductDetailsHook();
 
-  if (!bestSellerProduct) {
+  if (!selectedProduct) {
     return <LoadingSpinner color='black' />;
   }
 
@@ -40,12 +39,12 @@ const ProductDetails = () => {
         <div className='flex flex-col md:flex-row'>
           {/* Left Thumbnails */}
           <div className='hidden md:flex flex-col space-y-4 mr-6'>
-            {bestSellerProduct['images']?.map((img, idx) => {
+            {selectedProduct['images']?.map((img, idx) => {
               return (
                 <button key={idx} onClick={() => updateImage(img)}>
                   <img
                     src={img.url}
-                    alt={img.altText || bestSellerProduct.name}
+                    alt={img.altText || selectedProduct.name}
                     className={` w-20 h-20 object-cover rounded-lg cursor-pointer ${selectedImage.url == img.url ? 'border border-black' : 'border border-gray-300'} `}
                   />
                 </button>
@@ -75,7 +74,7 @@ const ProductDetails = () => {
             onMouseLeave={handleOnMouseUpOrLeave}
             className={`${isDragging ? 'cursor-grabbing' : 'cursor-grab'} md:hidden flex flex-row space-x-4 mb-4 custom-scroll-hide overflow-x-scroll`}
           >
-            {bestSellerProduct['images']?.map((img, idx) => {
+            {selectedProduct['images']?.map((img, idx) => {
               return (
                 <button key={idx} onClick={() => updateImage(img)}>
                   <img
@@ -92,20 +91,19 @@ const ProductDetails = () => {
           {/* Right Side */}
           <div className='md:w-1/2 md:ml-10'>
             <h1 className='text-2xl md:text-3xl font-semibold mb-2'>
-              {bestSellerProduct['name']}
+              {selectedProduct['name']}
             </h1>
 
             <p className='text-lg text-gray-600 mb-1 line-through'>
-              {`${bestSellerProduct.price && bestSellerProduct.price}`}
+              {`${selectedProduct.price && selectedProduct.price}`}
             </p>
 
             <p className='text-xl text-gray-500 mb-2'>
-              {bestSellerProduct.discountPrice &&
-                bestSellerProduct.discountPrice}
+              {selectedProduct.discountPrice && selectedProduct.discountPrice}
             </p>
 
             <p className='text-gray-600 mb-4'>
-              {bestSellerProduct.description && bestSellerProduct.description}
+              {selectedProduct.description && selectedProduct.description}
             </p>
 
             {/* Colors */}
@@ -114,7 +112,7 @@ const ProductDetails = () => {
                 {TEXTS.PRODUCT_DETAILS.COLORS_LABEL}{' '}
               </p>
               <div className='flex gap-2 mt-2'>
-                {bestSellerProduct.colors.map((color, idx) => {
+                {selectedProduct.colors.map((color, idx) => {
                   return (
                     <button
                       onClick={() => updateColor(color)}
@@ -136,7 +134,7 @@ const ProductDetails = () => {
                 {TEXTS.PRODUCT_DETAILS.SIZE_LABEL}{' '}
               </p>
               <div className='flex gap-2 mt-2'>
-                {bestSellerProduct.sizes.map((size, idx) => {
+                {selectedProduct.sizes.map((size, idx) => {
                   return (
                     <button
                       onClick={() => updateSize(size)}
@@ -198,13 +196,13 @@ const ProductDetails = () => {
                     <td className='py-1'>
                       {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.BRAND}
                     </td>
-                    <td className='py-1'>{bestSellerProduct.brand}</td>
+                    <td className='py-1'>{selectedProduct.brand}</td>
                   </tr>
                   <tr>
                     <td className='py-1'>
                       {TEXTS.PRODUCT_DETAILS.CHARACTERISTICS.MATERIAL}
                     </td>
-                    <td className='py-1'>{bestSellerProduct.material}</td>
+                    <td className='py-1'>{selectedProduct.material}</td>
                   </tr>
                 </tbody>
               </table>

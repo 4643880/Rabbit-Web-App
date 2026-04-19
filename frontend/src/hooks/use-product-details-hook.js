@@ -4,14 +4,19 @@ import { useSelector } from 'react-redux';
 import {
   selectBestSellerProduct,
   selectProductList,
+  selectSelectedProduct,
   selectSimilarProducts
 } from '../features/products/products-selectors';
 import { useDispatch } from 'react-redux';
 import {
   fetchBestSeller,
   fetchProducts,
-  fetchSimilarProducts
+  fetchSimilarProducts,
+  fetchSingleProductById
 } from '../features/products/products-thunk';
+import { useParams } from 'react-router';
+// import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
+import { setSelectedProduct } from '../features/products/products-slice';
 
 const useProductDetailsHook = () => {
   const [selectedImage, setSelectedImage] = useState({
@@ -23,6 +28,11 @@ const useProductDetailsHook = () => {
   const similarProductsList = useSelector(selectSimilarProducts);
   const bestSellerProduct = useSelector(selectBestSellerProduct);
   const productsListWithFilters = useSelector(selectProductList);
+
+  const { getProductId } = useParams();
+  // const  myUser  = useSelector(selectUser);
+  // const guestId  = useSelector(selectGuestId);
+  const selectedProduct = useSelector(selectSelectedProduct);
 
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
@@ -105,20 +115,29 @@ const useProductDetailsHook = () => {
   };
 
   useEffect(() => {
-    dispatch(fetchBestSeller());
-  }, [dispatch]);
+    if (getProductId) {
+      dispatch(fetchSingleProductById(getProductId));
+      dispatch(fetchSimilarProducts(getProductId));
+    } else {
+      dispatch(fetchBestSeller());
+    }
+  }, [dispatch, getProductId]);
+
+  useEffect(() => {
+    if (!getProductId && bestSellerProduct) {
+      dispatch(setSelectedProduct(bestSellerProduct));
+    }
+  }, [bestSellerProduct, dispatch, getProductId]);
 
   useEffect(() => {
     const productFilters = {
-      category: "Top Wear",
-      gender: "Women",
+      category: 'Top Wear',
+      gender: 'Women',
       limit: 8
     };
 
     dispatch(fetchProducts(productFilters));
-  }, [
-    dispatch
-  ]);
+  }, [dispatch]);
 
   useEffect(() => {
     if (bestSellerProduct?._id) {
@@ -147,7 +166,8 @@ const useProductDetailsHook = () => {
     setQuantity,
     bestSellerProduct,
     similarProductsList,
-    productsListWithFilters
+    productsListWithFilters,
+    selectedProduct
   };
 };
 

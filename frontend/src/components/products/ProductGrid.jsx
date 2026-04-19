@@ -5,8 +5,8 @@ import LoadingSpinner from '../common/LoadingSpinner';
 
 const ProductGrid = ({ getSimilarProducts }) => {
   if (getSimilarProducts.length === 0) {
-  return <LoadingSpinner color="black" />;
-}
+    return <LoadingSpinner color='black' />;
+  }
 
   return (
     <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2'>

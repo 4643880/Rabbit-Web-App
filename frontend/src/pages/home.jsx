@@ -8,14 +8,11 @@ import {
   ProductDetails,
   ProductGrid
 } from '../components';
-import topWearsForWomenProducts from '../data/top-wears-for-women';
 import { TEXTS } from '../constants/texts';
 import useProductDetailsHook from '../hooks/use-product-details-hook';
 
 const Home = () => {
-  const {productsListWithFilters} = useProductDetailsHook();
-
-
+  const { productsListWithFilters } = useProductDetailsHook();
   return (
     <div>
       <Hero />

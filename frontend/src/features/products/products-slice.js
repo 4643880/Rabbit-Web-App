@@ -30,6 +30,12 @@ const productSlice = createSlice({
     },
     clearFilters: state => {
       state.filters = DEFAULT_FILTERS;
+    },
+    setSelectedProduct: (state, action) => {
+      state.selectedProduct = action.payload;
+    },
+    clearSelectedProduct: state => {
+      state.selectedProduct = null;
     }
   },
   extraReducers: builder => {
@@ -42,7 +48,6 @@ const productSlice = createSlice({
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        console.log('aizaz', action.payload);
         state.products = Array.isArray(action.payload) ? action.payload : [];
       })
       .addCase(fetchProducts.rejected, (state, action) => {
@@ -140,7 +145,7 @@ const productSlice = createSlice({
       // Fetch Best Seller Product
       .addCase(fetchBestSeller.pending, state => {
         state.loading = true;
-        state.error = null; 
+        state.error = null;
       })
       .addCase(fetchBestSeller.fulfilled, (state, action) => {
         state.loading = false;
@@ -157,5 +162,10 @@ const productSlice = createSlice({
   }
 });
 
-export const { setFilters, clearFilters } = productSlice.actions;
+export const {
+  setFilters,
+  clearFilters,
+  setSelectedProduct,
+  clearSelectedProduct
+} = productSlice.actions;
 export default productSlice.reducer;

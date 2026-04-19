@@ -7,7 +7,6 @@ import {
   getBestSeller,
   getNewArrivals
 } from '../controllers/product.controller.js';
-import verifyJwtMiddleware from '../middlewares/auth.middleware.js';
 import { getAllProductsQuerySchema } from '../validators/product.query.validator.js';
 import { productParamSchema } from '../validators/product.params.validator.js';
 import { onlyValidId } from '../middlewares/only_valid_id.middleware.js';
@@ -21,10 +20,7 @@ const router = express.Router();
  */
 router
   .route('/')
-  .get(
-    validate(getAllProductsQuerySchema, 'query'),    
-    getAllProducts
-  );
+  .get(validate(getAllProductsQuerySchema, 'query'), getAllProducts);
 
 /**
  * @desc    Get best-selling product (highest rating or sales)
@@ -47,24 +43,15 @@ router.route('/new-arrivals').get(getNewArrivals);
  */
 router
   .route('/similar/:id')
-  .get(
-    onlyValidId,
-    validate(productParamSchema, 'params'),    
-    getSimilarProducts
-  );
+  .get(onlyValidId, validate(productParamSchema, 'params'), getSimilarProducts);
 
 /**
  * @desc    Get single product by ID
  * @route   GET /api/v1/products/:id
- * @access  Private (requires authentication)
+ * @access  Public (Does not require authentication)
  */
 router
   .route('/:id') // mujhay ye wala route trigger nhi karna because it trigger zod validation for id
-  .get(
-    onlyValidId,
-    validate(productParamSchema, 'params'),
-    verifyJwtMiddleware,
-    getProduct
-  );
+  .get(onlyValidId, validate(productParamSchema, 'params'), getProduct);
 
 export default router;

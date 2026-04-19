@@ -10,7 +10,7 @@ class ProductRepository {
       throw new Error(payload?.message || 'Could not fetch product!');
     }
 
-    return response.data;
+    return payload.data;
   }
 
   async updateProduct(productId, productData) {

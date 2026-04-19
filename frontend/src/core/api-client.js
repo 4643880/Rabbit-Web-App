@@ -14,8 +14,7 @@ api.interceptors.request.use(req => {
   // console.log/("TOKEN:", token);
   // console.log("HEADERS:", req.headers);
 
-  
-  if (token && token !== "undefined" && token !== "null") {
+  if (token && token !== 'undefined' && token !== 'null') {
     req.headers.Authorization = `Bearer ${token}`;
   }
 

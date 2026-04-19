@@ -39,7 +39,10 @@ function App() {
             path={'collections/:collection'}
             element={<CollectionPage />}
           ></Route>
-          <Route path={'product/:id'} element={<ProductDetails />}></Route>
+          <Route
+            path={'product/:getProductId'}
+            element={<ProductDetails />}
+          ></Route>
           <Route path={'checkout'} element={<Checkout />}></Route>
           <Route
             path={'order-confirmation'}
