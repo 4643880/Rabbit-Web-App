@@ -23,6 +23,25 @@ const cartSlice = createSlice({
     clearCart: state => {
       state.cart = { products: [] };
       removeItem(STORAGE_KEYS.CART);
+    },
+
+    addToCartLocal: (state, action) => {
+      const item = action.payload;
+
+      const existing = state.cart.products.find(
+        p =>
+          p.productId === item.productId &&
+          p.color === item.color &&
+          p.size === item.size
+      );
+
+      if (existing) {
+        existing.quantity += item.quantity;
+      } else {
+        state.cart.products.push(item);
+      }
+
+      saveCartToLocalStorage(state.cart);
     }
   },
   extraReducers: builder => {
@@ -115,5 +134,5 @@ const cartSlice = createSlice({
   }
 });
 
-export const { clearCart } = cartSlice.actions;
+export const { clearCart, addToCartLocal } = cartSlice.actions;
 export default cartSlice.reducer;

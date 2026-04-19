@@ -17,6 +17,9 @@ import {
 import { useParams } from 'react-router';
 // import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { setSelectedProduct } from '../features/products/products-slice';
+import { addItemToCart } from '../features/cart/cart-thunk';
+import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
+import { STORAGE_KEYS } from '../core/storage-keys';
 
 const useProductDetailsHook = () => {
   const [selectedImage, setSelectedImage] = useState({
@@ -30,8 +33,8 @@ const useProductDetailsHook = () => {
   const productsListWithFilters = useSelector(selectProductList);
 
   const { getProductId } = useParams();
-  // const  myUser  = useSelector(selectUser);
-  // const guestId  = useSelector(selectGuestId);
+  const myUser = useSelector(selectUser);
+  const guestId = useSelector(selectGuestId);
   const selectedProduct = useSelector(selectSelectedProduct);
 
   const [selectedSize, setSelectedSize] = useState('');
@@ -78,22 +81,30 @@ const useProductDetailsHook = () => {
 
     if (!isButtonDisabled) {
       setIsButtonDisabled(true);
-      setTimeout(() => {
-        const promise = () =>
-          new Promise(resolve => setTimeout(() => resolve(), 1000));
 
-        toast.promise(promise, {
-          loading: 'Adding To Cart...',
-          success: () => {
-            setIsButtonDisabled(false);
-            return `product has been added`;
-          },
-          error: () => {
-            setIsButtonDisabled(false);
-            return 'Failed to add product.';
-          }
-        });
-      }, 500);
+      const payload = {
+        guestId,
+        productId: getProductId,
+        quantity,
+        color: selectedColor,
+        size: selectedSize
+      };
+
+      if (myUser?._id) {
+        payload.userId = myUser._id;
+      }
+
+      const myPromise = dispatch(addItemToCart(payload)).unwrap();
+
+      toast.promise(myPromise, {
+        loading: 'Adding To Cart...',
+        success: 'Product has been added',
+        error: err => err || 'Failed to add product.'
+      });
+
+      myPromise.finally(() => {
+        setIsButtonDisabled(false);
+      });
     }
   };
 
