@@ -5,7 +5,7 @@ import useNavbarController from '../../hooks/use-navbar-hook';
 import { TEXTS } from '../../constants/texts';
 
 const MobileNavDrawer = ({ toggleNavDrawer, isNavDrawerOpen }) => {
-  const { navLinks } = useNavbarController();
+  const { navLinks, buildUrl } = useNavbarController();
 
   return (
     <div
@@ -22,10 +22,10 @@ const MobileNavDrawer = ({ toggleNavDrawer, isNavDrawerOpen }) => {
       <div className='p-4'>
         <h2 className='text-xl font-semibold mb-4'>{TEXTS.NAV.MENU_TITLE}</h2>
         <nav className='space-y-4'>
-          {navLinks.map((item, idx) => (
+          {navLinks.map((eachLink, idx) => (
             <Link
               key={idx}
-              to={item.slug}
+              to={buildUrl(eachLink.filters)}
               onClick={toggleNavDrawer}
               className={`${
                 isNavDrawerOpen
@@ -33,7 +33,7 @@ const MobileNavDrawer = ({ toggleNavDrawer, isNavDrawerOpen }) => {
                   : '-translate-x-full'
               } text-gray-600 hover:text-black uppercase border-b-2 pb-4`}
             >
-              {item.name}
+              {eachLink.name}
             </Link>
           ))}
         </nav>

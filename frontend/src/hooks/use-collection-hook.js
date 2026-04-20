@@ -1,12 +1,39 @@
 import React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { newArrivalsList } from '../data/new-arrivals-list';
+import { useParams, useSearchParams } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import {
+  selectProductError,
+  selectProductLoading
+} from '../features/products/products-selectors';
+import { fetchProducts } from '../features/products/products-thunk';
 
 const useCollectionHook = () => {
-  const [products, setProducts] = useState([]);
   const sideBarRef = useRef(null);
   const mobileButtonRef = useRef(null);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
+
+  const { collection } = useParams();
+  const [searchParms] = useSearchParams();
+  const dispatch = useDispatch();
+  const loading = useSelector(selectProductLoading);
+  const error = useSelector(selectProductError);
+
+  /* 
+  // URL search params ko object me convert karta hai
+  // Example:
+  // searchParams = ?category=shoes&color=black&size=42
+  // [...searchParams] => [['category','shoes'], ['color','black'], ['size','42']]
+  // Object.fromEntries(...) => { category: 'shoes', color: 'black', size: '42' }
+
+  const queryParams = Object.fromEntries([...(searchParms)]);
+  */
+  const queryParams = Object.fromEntries([...searchParms]);
+
+  useEffect(() => {
+    dispatch(fetchProducts({ collection, ...queryParams }));
+  }, [dispatch, collection, JSON.stringify(queryParams)]);
 
   const toggleSidebar = () => {
     // if(!isSideBarOpen){
@@ -42,18 +69,13 @@ const useCollectionHook = () => {
     };
   });
 
-  useEffect(() => {
-    setTimeout(() => {
-      setProducts(newArrivalsList);
-    }, 1000);
-  });
-
   return {
-    products,
     isSideBarOpen,
     toggleSidebar,
     sideBarRef,
-    mobileButtonRef
+    mobileButtonRef,
+    loading,
+    error
   };
 };
 

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 
 const useFilterSidebarHook = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   const [priceRange, setPriceRange] = useState([0, 100]);
 
   const [filters, setFilters] = useState({
@@ -63,10 +62,9 @@ const useFilterSidebarHook = () => {
       } else {
         urlParams.append(eachKey, getNewFilter[eachKey]); // adding key, value
       }
-
-      setSearchParams(urlParams);
-      navigate(`?${urlParams.toString()}`); // ?category=Bottom+Wear&size=XS%2CS
     });
+
+    setSearchParams(urlParams);
   };
 
   const handlePriceChange = e => {
@@ -80,6 +78,15 @@ const useFilterSidebarHook = () => {
   };
 
   useEffect(() => {
+    /* 
+      // URL search params ko object me convert karta hai
+      // Example:
+      // searchParams = ?category=shoes&color=black&size=42
+      // [...searchParams] => [['category','shoes'], ['color','black'], ['size','42']]
+      // Object.fromEntries(...) => { category: 'shoes', color: 'black', size: '42' }
+
+      const queryParams = Object.fromEntries([...(searchParms)]);
+      */
     const getParams = Object.fromEntries([...searchParams]);
 
     setFilters({

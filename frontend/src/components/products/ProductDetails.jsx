@@ -218,7 +218,7 @@ const ProductDetails = () => {
           {!similarProductsList.length > 0 ? (
             <LoadingSpinner color='black' />
           ) : (
-            <ProductGrid getSimilarProducts={similarProductsList} />
+            <ProductGrid productsList={similarProductsList} />
           )}
         </div>
       </div>

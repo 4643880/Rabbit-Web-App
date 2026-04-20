@@ -21,18 +21,36 @@ const useNavbarController = () => {
   };
 
   const navLinks = [
-    { name: 'Men', slug: '/collections/all' },
-    { name: 'Women', slug: '#' },
-    { name: 'Top Wear', slug: '#' },
-    { name: 'Bottom Wear', slug: '#' }
+    {
+      name: 'Men',
+      filters: { gender: 'Men' }
+    },
+    {
+      name: 'Women',
+      filters: { gender: 'Women' }
+    },
+    {
+      name: 'Top Wear',
+      filters: { category: 'Top Wear' }
+    },
+    {
+      name: 'Bottom Wear',
+      filters: { category: 'Bottom Wear' }
+    }
   ];
+
+  const buildUrl = filters => {
+    const params = new URLSearchParams(filters).toString();
+    return `/collections/all?${params}`;
+  };
 
   return {
     isOpenDrawer,
     isNavDrawerOpen,
     toggleCartDrawer,
     toggleNavDrawer,
-    navLinks
+    navLinks,
+    buildUrl
   };
 };
 

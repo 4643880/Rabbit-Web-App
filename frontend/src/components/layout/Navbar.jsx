@@ -12,7 +12,8 @@ const Navbar = () => {
     isOpenDrawer,
     isNavDrawerOpen,
     toggleCartDrawer,
-    toggleNavDrawer
+    toggleNavDrawer,
+    buildUrl
   } = useNavbarController();
 
   return (
@@ -27,13 +28,13 @@ const Navbar = () => {
 
         {/* Center -> Navigation Links */}
         <div className='hidden md:flex space-x-6'>
-          {navLinks.map((item, idx) => (
+          {navLinks.map((eachLink, idx) => (
             <Link
               key={idx}
-              to={item.slug}
+              to={buildUrl(eachLink.filters)}
               className='text-gray-700 hover:text-black text-sm font-medium uppercase'
             >
-              {item.name}
+              {eachLink.name}
             </Link>
           ))}
         </div>

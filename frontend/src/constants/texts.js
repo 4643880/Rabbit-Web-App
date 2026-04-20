@@ -1,4 +1,7 @@
 export const TEXTS = {
+  ERROR: {
+    PRODUCTS_NOT_FOUND: 'No products found.'
+  },
   ADMIN_DASHBOARD_TITLE: 'Admin Dashboard',
   ORDER_MANAGEMENT: {
     TITLE: 'Order Management',

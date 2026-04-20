@@ -2,15 +2,20 @@ import { FaFilter } from 'react-icons/fa';
 import { FilterSideBar, ProductGrid, SortOptions } from '../components';
 import useCollectionHook from '../hooks/use-collection-hook';
 import { TEXTS } from '../constants/texts';
+import { useSelector } from 'react-redux';
+import { selectProductList } from '../features/products/products-selectors';
 
 const CollectionPage = () => {
   const {
-    products,
     isSideBarOpen,
     toggleSidebar,
     sideBarRef,
-    mobileButtonRef
+    mobileButtonRef,
+    error,
+    loading
   } = useCollectionHook();
+
+  const products = useSelector(selectProductList);
 
   return (
     <div className='flex flex-col lg:flex-row'>
@@ -35,7 +40,7 @@ const CollectionPage = () => {
         </h2>
         {/* Sort Options */}
         <SortOptions />
-        <ProductGrid getSimilarProducts={products} />
+        <ProductGrid loading={loading} error={error} productsList={products} />
       </div>
     </div>
   );

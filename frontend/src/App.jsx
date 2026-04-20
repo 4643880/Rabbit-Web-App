@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route, ScrollRestoration } from 'react-router';
 import { Toaster } from 'sonner';
 import { Toaster as MyToast } from 'react-hot-toast';
 import {
