@@ -1,28 +1,14 @@
 import React from 'react';
 import { RiDeleteBin3Line } from 'react-icons/ri';
 import { TEXTS } from '../../constants/texts';
+import useCartHook from '../../hooks/use-cart-hook';
+import { useSelector } from 'react-redux';
+import { selectCartProductsList } from '../../features/cart/cart-selectors';
 
 const CartContent = () => {
-  const cartProducts = [
-    {
-      productId: 1,
-      name: 'T-shirt',
-      size: 'M',
-      color: 'Red',
-      quantity: 1,
-      price: 15,
-      image: 'https://picsum.photos/200/200?random=1'
-    },
-    {
-      productId: 2,
-      name: 'Jeans',
-      size: 'L',
-      color: 'Blue',
-      quantity: 1,
-      price: 25,
-      image: 'https://picsum.photos/200/200?random=2'
-    }
-  ];
+  const { handleDeleteFromCart, handleUpdateQuantity } = useCartHook();
+  const cartProducts = useSelector(selectCartProductsList);
+
   return (
     <>
       {cartProducts?.map((item, idx) => {
@@ -44,11 +30,27 @@ const CartContent = () => {
                   {TEXTS.CART.LABELS.COLOR}: {item?.color}
                 </p>
                 <div className='flex items-center mt-2 '>
-                  <button className='border rounded px-2 py-1 text-xl font-medium'>
+                  <button
+                    className='border rounded px-2 py-1 text-xl font-medium'
+                    onClick={() => {
+                      handleUpdateQuantity({
+                        productId: item.productId,
+                        quantity: -1
+                      });
+                    }}
+                  >
                     {TEXTS.CART.LABELS.QUANTITY_DECREASE}
                   </button>
                   <span className='mx-4'>{item?.quantity}</span>
-                  <button className='border rounded px-2 py-1 text-xl font-medium'>
+                  <button
+                    className='border rounded px-2 py-1 text-xl font-medium'
+                    onClick={() => {
+                      handleUpdateQuantity({
+                        productId: item.productId,
+                        quantity: 1
+                      });
+                    }}
+                  >
                     {TEXTS.CART.LABELS.QUANTITY_INCREASE}
                   </button>
                 </div>
@@ -60,7 +62,16 @@ const CartContent = () => {
                     currency: 'PKR'
                   })}
                 </p>
-                <button aria-label={TEXTS.CART.BUTTONS.REMOVE_ITEM}>
+                <button
+                  aria-label={TEXTS.CART.BUTTONS.REMOVE_ITEM}
+                  onClick={() => {
+                    handleDeleteFromCart({
+                      productId: item.productId,
+                      color: item.color,
+                      size: item.size
+                    });
+                  }}
+                >
                   <RiDeleteBin3Line className='h-6 w-6 mt-2 text-red-600' />
                 </button>
               </div>

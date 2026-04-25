@@ -12,6 +12,7 @@ import {
 
 const initialState = {
   cart: loadCartFromLocalStorage(),
+  products: [],
   loading: false,
   error: null
 };
@@ -55,6 +56,7 @@ const cartSlice = createSlice({
         state.loading = false;
         state.cart = action.payload;
         saveCartToLocalStorage(action.payload);
+        state.products = action.payload.data.items;
       })
       .addCase(fetchCartItemsListById.rejected, (state, action) => {
         state.loading = false;
