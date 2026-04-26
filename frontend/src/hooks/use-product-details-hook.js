@@ -17,7 +17,10 @@ import {
 import { useParams } from 'react-router';
 // import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { setSelectedProduct } from '../features/products/products-slice';
-import { addItemToCart } from '../features/cart/cart-thunk';
+import {
+  addItemToCart,
+  fetchCartItemsListById
+} from '../features/cart/cart-thunk';
 import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { STORAGE_KEYS } from '../core/storage-keys';
 
@@ -34,6 +37,10 @@ const useProductDetailsHook = () => {
 
   const { getProductId } = useParams();
   const myUser = useSelector(selectUser);
+  // tttt
+  const userId = '68eb56d22020132856548778';
+  //   const userId = user?._id;
+
   const guestId = useSelector(selectGuestId);
   const selectedProduct = useSelector(selectSelectedProduct);
 
@@ -64,7 +71,7 @@ const useProductDetailsHook = () => {
     });
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!selectedColor) {
       toast('No Color Selected', {
         description: 'Please select color of the product.'
@@ -83,8 +90,9 @@ const useProductDetailsHook = () => {
       setIsButtonDisabled(true);
 
       const payload = {
+        userId,
         guestId,
-        productId: getProductId,
+        productId: getProductId || bestSellerProduct._id,
         quantity,
         color: selectedColor,
         size: selectedSize
@@ -94,14 +102,32 @@ const useProductDetailsHook = () => {
         payload.userId = myUser._id;
       }
 
+      if (!userId && !guestId) {
+        setIsButtonDisabled(false);
+        return;
+      }
+
       const myPromise = dispatch(addItemToCart(payload)).unwrap();
+      if (!userId && !guestId) return;
 
       toast.promise(myPromise, {
         loading: 'Adding To Cart...',
-        success: 'Product has been added',
+        success: async () => {
+          try {
+            await dispatch(
+              fetchCartItemsListById({
+                userId,
+                guestId
+              })
+            ).unwrap();
+          } catch (error) {
+            toast.error(error || 'Failed to load cart');
+          }
+
+          return 'Product has been added';
+        },
         error: err => err || 'Failed to add product.'
       });
-
       myPromise.finally(() => {
         setIsButtonDisabled(false);
       });
