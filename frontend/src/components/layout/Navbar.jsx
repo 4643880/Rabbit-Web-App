@@ -5,6 +5,8 @@ import { HiBars3BottomRight } from 'react-icons/hi2';
 import { CartDrawer, MobileNavDrawer, SearchBar } from '../index';
 import useNavbarController from '../../hooks/use-navbar-hook';
 import { TEXTS } from '../../constants/texts';
+import { useSelector } from 'react-redux';
+import { selectCartProductsList } from '../../features/cart/cart-selectors';
 
 const Navbar = () => {
   const {
@@ -15,6 +17,10 @@ const Navbar = () => {
     toggleNavDrawer,
     buildUrl
   } = useNavbarController();
+
+  const productsList = useSelector(selectCartProductsList);
+  const cartItemsQuantity =
+    productsList?.reduce((total, item) => total + item.quantity, 0) || 0;
 
   return (
     <>
@@ -55,7 +61,7 @@ const Navbar = () => {
           >
             <HiOutlineShoppingBag className='text-gray-700 size-6 hover:text-black' />
             <span className='absolute left-4 -top-1 bg-rabbit-red text-white text-xs rounded-full w-4 h-4 flex items-center justify-center px-2 py-2'>
-              41
+              {cartItemsQuantity || 0}
             </span>
           </button>
 

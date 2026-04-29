@@ -1,8 +1,11 @@
 import { ROUTES } from '../routes/routes';
 import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { selectUser } from '../features/auth/auth-selectors';
 
-const useCheckoutHook = () => {
+const useCheckoutHook = toggleCartDrawerFunc => {
+  const user = useSelector(selectUser);
   const navigate = useNavigate();
   const [checkoutId, setCheckoutId] = useState(null);
   const [shippingDetails, setShippingDetails] = useState({
@@ -32,12 +35,23 @@ const useCheckoutHook = () => {
     navigate(ROUTES.USER.ORDER_CONFIRMATION);
   };
 
+  const handleCheckout = () => {
+    toggleCartDrawerFunc();
+
+    if (!user) {
+      navigate(`${ROUTES.AUTH.LOGIN}?redirect=${ROUTES.USER.CHECKOUT}`);
+    } else {
+      navigate(ROUTES.USER.CHECKOUT);
+    }
+  };
+
   return {
     checkoutId,
     shippingDetails,
     updateShippingDetails,
     handleCreateCheckout,
-    handlePaymentSuccess
+    handlePaymentSuccess,
+    handleCheckout
   };
 };
 

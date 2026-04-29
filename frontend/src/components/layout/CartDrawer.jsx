@@ -1,16 +1,15 @@
 import { IoMdClose, IoMdRocket } from 'react-icons/io';
 import { CartContent, MyButton } from '../index';
-import { useNavigate } from 'react-router';
 import { ROUTES } from '../../routes/routes';
 import { TEXTS } from '../../constants/texts';
+import useCheckoutHook from '../../hooks/use-checkout-hook';
+import { useSelector } from 'react-redux';
+import { selectCartProductsList } from '../../features/cart/cart-selectors';
 
 const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
-  const navigate = useNavigate();
+  const { handleCheckout } = useCheckoutHook(toggleCartDrawerFunc);
+  const cartProducts = useSelector(selectCartProductsList);
 
-  const handleCheckout = () => {
-    navigate(ROUTES.USER.CHECKOUT);
-    toggleCartDrawerFunc();
-  };
   return (
     <div
       className={`fixed top-0 right-0 w-3/4 sm:w-1/2 md:w-[23rem] shadow-lg h-full bg-white transform transition-transform duration-300 flex flex-col z-50 ${isOpenDrawer ? 'translate-x-0' : 'translate-x-full'}`}
@@ -35,10 +34,15 @@ const CartDrawer = ({ isOpenDrawer, toggleCartDrawerFunc }) => {
       {/* Checkout Button */}
       <div className='p-4 sticky bottom-0 bg-white shadow-2xl z-10'>
         <MyButton
-          bgColor={'bg-black'}
-          textColor='text-white'
-          className='py-3 rounded-lg font-semibold hover:bg-gray-800 transition duration-300 w-full'
+          bgColor={cartProducts.length === 0 ? 'bg-gray-400' : 'bg-black'}
+          textColor={cartProducts.length === 0 ? 'text-gray-700' : 'text-white'}
+          className={`py-3 rounded-lg font-semibold transition duration-300 w-full ${
+            cartProducts.length === 0
+              ? 'cursor-not-allowed'
+              : 'hover:bg-gray-800'
+          }`}
           onClick={handleCheckout}
+          disabled={cartProducts.length === 0}
         >
           {TEXTS.CART_DRAWER.CHECKOUT_BUTTON}
         </MyButton>

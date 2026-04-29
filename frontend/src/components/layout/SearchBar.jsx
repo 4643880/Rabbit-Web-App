@@ -1,23 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { HiMagnifyingGlass } from 'react-icons/hi2';
 import { Input } from '../index';
 import { HiMiniXMark } from 'react-icons/hi2';
+import useSearchBarHook from '../../hooks/use-searchbar-hook';
 
 const SearchBar = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
-
-  let openCloseSearchBar = () => {
-    setSearchTerm('');
-    setIsOpen(prev => !prev);
-  };
-
-  let searchFunc = e => {
-    e.preventDefault();
-    console.log(searchTerm);
-    setSearchTerm('');
-    setIsOpen(false);
-  };
+  const { searchTerm, setSearchTerm, isOpen, openCloseSearchBar, searchFunc } =
+    useSearchBarHook();
 
   return (
     <div
