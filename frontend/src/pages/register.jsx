@@ -2,7 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import registerImg from '../assets/register.webp';
 import { Input } from '../components';
-import { Link } from 'react-router';
+import { Link, redirect } from 'react-router';
 import config from '../config/env.config';
 import { ROUTES } from '../routes/routes';
 import { TEXTS } from '../constants/texts';
@@ -152,7 +152,7 @@ const Register = () => {
           </button>
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.REGISTER.ALREADY_ACCOUNT}{' '}
-            <Link to={ROUTES.AUTH.LOGIN} className='text-blue-500 '>
+            <Link to={`${ROUTES.AUTH.LOGIN}?redirect=${encodeURIComponent(redirect)}`} className='text-blue-500 '>
               {TEXTS.AUTH.REGISTER.LOGIN_LINK}
             </Link>
           </p>

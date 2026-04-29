@@ -6,9 +6,10 @@ import {
   generateNewGuestId
 } from './auth-thunk';
 import { getItem } from '../../utils/storage';
+import { STORAGE_KEYS } from '../../core/storage-keys';
 
 const initialState = {
-  myUser: getItem('userInfo'),
+  myUser: getItem(STORAGE_KEYS.USER),
   guestId: getItem('guestId') || `_guest_${Date.now()}`,
   loading: false,
   error: null
@@ -17,7 +18,11 @@ const initialState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    setUser: (state) => {
+      state.myUser = state.payload;
+    }
+  },
   extraReducers: builder => {
     builder
       // Login
@@ -27,7 +32,7 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.myUser = action.payload;
+        state.myUser = action.payload.user;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -44,7 +49,7 @@ const authSlice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.myUser = action.payload;
+        state.myUser = action.payload.user;
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;

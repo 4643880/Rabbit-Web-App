@@ -1,7 +1,7 @@
 import { Input } from '../components/index.js';
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, redirect } from 'react-router';
 import loginImg from '../assets/login.webp';
 import config from '../config/env.config.js';
 import { ROUTES } from '../routes/routes.js';
@@ -128,7 +128,7 @@ const Login = () => {
 
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.LOGIN.NO_ACCOUNT}{' '}
-            <Link to={ROUTES.AUTH.REGISTER} className='text-blue-500 '>
+            <Link to={`${ROUTES.AUTH.REGISTER}?redirect=${encodeURIComponent(redirect)}`} className='text-blue-500 '>
               {TEXTS.AUTH.LOGIN.REGISTER_LINK}
             </Link>
           </p>

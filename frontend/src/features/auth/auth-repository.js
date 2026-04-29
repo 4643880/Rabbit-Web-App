@@ -15,9 +15,9 @@ class AuthRepository {
     const { accessToken, user } = payload.data;
 
     setItem(STORAGE_KEYS.TOKEN, accessToken);
-    setItem('userInfo', user);
+    setItem(STORAGE_KEYS.USER, user);
 
-    return response.data;
+    return payload.data;
   }
 
   async logout() {
@@ -38,9 +38,9 @@ class AuthRepository {
     const { accessToken, user } = payload.data;
 
     setItem(STORAGE_KEYS.TOKEN, accessToken);
-    setItem('userInfo', user);
+    setItem(STORAGE_KEYS.USER, user);
 
-    return response.data;
+    return payload.data;
   }
 
   async generateGuestId() {
