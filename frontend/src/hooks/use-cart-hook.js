@@ -6,20 +6,18 @@ import {
   updateQuantity
 } from '../features/cart/cart-thunk';
 import { useSelector } from 'react-redux';
-import { selectGuestId } from '../features/auth/auth-selectors';
+import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { STORAGE_KEYS } from '../core/storage-keys';
 import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
 
 const useCartHook = () => {
   const dispatch = useDispatch();
-  // tttt
-  //   const user = useSelector(selectUser);
+
+  const user = useSelector(selectUser);
   const guestId = useSelector(selectGuestId);
 
-  // tttt
-  const userId = '68eb56d22020132856548778';
-  //   const userId = user?._id;
+  const userId = user?._id;
 
   useEffect(() => {
     if (!userId && !guestId) return;
@@ -32,6 +30,13 @@ const useCartHook = () => {
     )
       .unwrap()
       .catch(error => {
+        if (
+          typeof error === 'string' &&
+          error.toLowerCase().includes('could not find')
+        ) {
+          return;
+        }
+
         toast.error(error || 'Failed to load cart');
       });
   }, [dispatch, userId, guestId]);

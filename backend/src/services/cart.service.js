@@ -61,13 +61,23 @@ class CartService {
   async getCartItems(getData) {
     const { guestId, userId } = getData;
 
-    const cart = await cartRepository.findCart({ guestId, userId });
+    const guestCart = guestId
+      ? await cartRepository.findCartByGuestId(guestId)
+      : null;
 
+    const userCart = userId
+      ? await cartRepository.findCartByUserId(userId)
+      : null;
+
+    const cart = userCart || guestCart;
+
+    // Return empty cart instead of throwing
     if (!cart) {
-      throw new ApiError(
-        StatusCodes.NOT_FOUND,
-        'Could Not Find Cart with given ID!'
-      );
+      return {
+        items: [],
+        totalItems: 0,
+        totalPrice: 0
+      };
     }
 
     return cart;

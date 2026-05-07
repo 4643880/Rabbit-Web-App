@@ -50,7 +50,7 @@ class CartRepository {
 
   async createNewCart(getUserId, getGuestId) {
     return await Cart.create({
-      userRef: getUserId || null,
+      userRef: null,
       guestId: getGuestId
         ? getGuestId
         : 'guest_' + new Date().getTime().toString()

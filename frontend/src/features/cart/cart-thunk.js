@@ -95,9 +95,12 @@ export const removeItemFromCart = createAsyncThunk(
 
 export const mergeGuestCartIntoUserCart = createAsyncThunk(
   'cart/mergeGuestCartIntoUserCart',
-  async ({ guestId }, { rejectWithValue }) => {
+  async ({ guestId, userId }, { rejectWithValue }) => {
     try {
-      return await cartRepository.mergeGuestCartIntoUserCart({ guestId });
+      return await cartRepository.mergeGuestCartIntoUserCart({
+        guestId,
+        userId
+      });
     } catch (error) {
       // Axios Error object
       const message =

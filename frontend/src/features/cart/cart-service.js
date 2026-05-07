@@ -51,8 +51,11 @@ class CartService {
     return response;
   };
 
-  mergeGuestCartIntoUserCart = async ({ guestId }) => {
-    const response = await api.post(`${API_ENDPOINTS.CART.MERGE}`, { guestId });
+  mergeGuestCartIntoUserCart = async ({ guestId, userId }) => {
+    const response = await api.post(`${API_ENDPOINTS.CART.MERGE}`, {
+      guestId,
+      userId
+    });
     return response;
   };
 }

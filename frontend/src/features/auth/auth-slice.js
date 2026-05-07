@@ -19,7 +19,7 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setUser: (state) => {
+    setUser: state => {
       state.myUser = state.payload;
     }
   },

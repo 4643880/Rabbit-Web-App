@@ -70,8 +70,11 @@ class CartRepository {
     return response.data;
   }
 
-  async mergeGuestCartIntoUserCart({ guestId }) {
-    const response = await cartService.mergeGuestCartIntoUserCart({ guestId });
+  async mergeGuestCartIntoUserCart({ guestId, userId }) {
+    const response = await cartService.mergeGuestCartIntoUserCart({
+      guestId,
+      userId
+    });
 
     const payload = response.data;
 

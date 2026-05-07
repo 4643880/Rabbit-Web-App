@@ -152,7 +152,10 @@ const Register = () => {
           </button>
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.REGISTER.ALREADY_ACCOUNT}{' '}
-            <Link to={`${ROUTES.AUTH.LOGIN}?redirect=${encodeURIComponent(redirect)}`} className='text-blue-500 '>
+            <Link
+              to={`${ROUTES.AUTH.LOGIN}?redirect=${encodeURIComponent(redirect)}`}
+              className='text-blue-500 '
+            >
               {TEXTS.AUTH.REGISTER.LOGIN_LINK}
             </Link>
           </p>

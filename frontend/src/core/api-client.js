@@ -1,6 +1,6 @@
 import config from '../config/env.config.js';
 import axios from 'axios';
-import { getItem, setItem } from '../utils/storage.js';
+import { getItem } from '../utils/storage.js';
 import { STORAGE_KEYS } from './storage-keys.js';
 
 const api = axios.create({
@@ -9,11 +9,6 @@ const api = axios.create({
 });
 
 api.interceptors.request.use(req => {
-  // tttt
-  setItem(
-    STORAGE_KEYS.TOKEN,
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OGViNTZkMjIwMjAxMzI4NTY1NDg3NzgiLCJuYW1lIjoiQWl6YXogKEFkbWluIFVzZXIpIiwiZW1haWwiOiJkZXZAZXhhbXBsZS5jb20iLCJpYXQiOjE3Nzc0NzI5NzYsImV4cCI6MTc3NzU1OTM3Nn0.bUIoX3PHKoJ9J0wdv6J9GVEqRqWV-FsB6F3kbJLPMEg'
-  );
   const token = getItem(STORAGE_KEYS.TOKEN);
 
   // console.log/("TOKEN:", token);

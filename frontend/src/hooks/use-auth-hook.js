@@ -31,7 +31,11 @@ export const useAuthHook = () => {
   useEffect(() => {
     if (user) {
       if (guestId && productsList) {
-        dispatch(mergeGuestCartIntoUserCart(guestId)).then(() => {
+        console.log('reached hree', user._id);
+        console.log('reached hree', guestId);
+        dispatch(
+          mergeGuestCartIntoUserCart({ guestId: guestId, userId: user._id })
+        ).then(() => {
           if (isCheckoutRedirect) {
             navigate(ROUTES.USER.CHECKOUT);
           } else {

@@ -128,7 +128,10 @@ const Login = () => {
 
           <p className='mt-6 text-center text-sm'>
             {TEXTS.AUTH.LOGIN.NO_ACCOUNT}{' '}
-            <Link to={`${ROUTES.AUTH.REGISTER}?redirect=${encodeURIComponent(redirect)}`} className='text-blue-500 '>
+            <Link
+              to={`${ROUTES.AUTH.REGISTER}?redirect=${encodeURIComponent(redirect)}`}
+              className='text-blue-500 '
+            >
               {TEXTS.AUTH.LOGIN.REGISTER_LINK}
             </Link>
           </p>
