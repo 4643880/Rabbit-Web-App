@@ -83,12 +83,12 @@ const useProductDetailsHook = () => {
         quantity,
         color: selectedColor,
         size: selectedSize,
-        image: getCompleteProduct.images[0].url
+        image: getCompleteProduct.images[0].url,
+        price: selectedProduct.price
       };
 
       // 👇 guest user
       if (!userId) {
-        console.log('adding...', item);
         dispatch(addToCartLocal(item));
 
         toast.success('Added to guest cart!');

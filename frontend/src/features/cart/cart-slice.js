@@ -1,5 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { loadCartFromLocalStorage, saveCartToLocalStorage } from './cart-utils';
+import {
+  calculateCartTotals,
+  loadCartFromLocalStorage,
+  saveCartToLocalStorage
+} from './cart-utils';
 import { removeItem } from '../../utils/storage';
 import { STORAGE_KEYS } from '../../core/storage-keys';
 import {
@@ -40,8 +44,9 @@ const cartSlice = createSlice({
     },
     addToCartLocal: (state, action) => {
       const item = action.payload;
+      const items = state?.cart?.data?.items;
 
-      const existing = state?.cart?.data?.items?.find(
+      const existing = items?.find(
         p =>
           p.productId === item.productId &&
           p.color === item.color &&
@@ -53,6 +58,12 @@ const cartSlice = createSlice({
       } else {
         state.cart?.data?.items?.push(item);
       }
+
+      // FIX: always recalc AFTER mutation
+      const totals = calculateCartTotals(items);
+
+      state.cart.data.totalItems = totals.totalItems;
+      state.cart.data.totalPrice = totals.totalPrice;
 
       saveCartToLocalStorage(state.cart);
     },
@@ -67,6 +78,12 @@ const cartSlice = createSlice({
       if (item) {
         item.quantity = quantity; // Nayi quantity set kar dein
       }
+
+      const totals = calculateCartTotals(state.cart.data.items);
+
+      state.cart.data.totalItems = totals.totalItems;
+      state.cart.data.totalPrice = totals.totalPrice;
+
       saveCartToLocalStorage(state.cart);
     },
 
@@ -78,6 +95,11 @@ const cartSlice = createSlice({
         p =>
           !(p.productId === productId && p.color === color && p.size === size)
       );
+
+      const totals = calculateCartTotals(state.cart.data.items);
+
+      state.cart.data.totalItems = totals.totalItems;
+      state.cart.data.totalPrice = totals.totalPrice;
 
       saveCartToLocalStorage(state.cart);
     }
@@ -92,6 +114,14 @@ const cartSlice = createSlice({
       .addCase(fetchCartItemsListById.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
+
+        // Recalculate locally
+        const items = state?.cart?.data?.items;
+
+        const totals = calculateCartTotals(items);
+
+        state.cart.data.totalItems = totals.totalItems;
+        state.cart.data.totalPrice = totals.totalPrice;
       })
       .addCase(fetchCartItemsListById.rejected, (state, action) => {
         state.loading = false;
