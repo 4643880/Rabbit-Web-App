@@ -1,7 +1,7 @@
 import { Input } from '../components/index.js';
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, redirect } from 'react-router';
+import { Link } from 'react-router';
 import loginImg from '../assets/login.webp';
 import config from '../config/env.config.js';
 import { ROUTES } from '../routes/routes.js';
@@ -17,7 +17,7 @@ const Login = () => {
     defaultValues: config.loginDefault
   });
 
-  const { loginFunc, loading, error } = useAuthHook();
+  const { loginFunc, loading, error, redirect } = useAuthHook();
 
   return (
     <div className='flex '>

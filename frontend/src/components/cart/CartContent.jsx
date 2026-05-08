@@ -35,7 +35,9 @@ const CartContent = () => {
                     onClick={() => {
                       handleUpdateQuantity({
                         productId: item.productId,
-                        quantity: -1
+                        quantity: item.quantity - 1,
+                        color: item.color,
+                        size: item.size
                       });
                     }}
                   >
@@ -47,7 +49,9 @@ const CartContent = () => {
                     onClick={() => {
                       handleUpdateQuantity({
                         productId: item.productId,
-                        quantity: 1
+                        quantity: item.quantity + 1,
+                        color: item.color,
+                        size: item.size
                       });
                     }}
                   >
@@ -57,7 +61,7 @@ const CartContent = () => {
               </div>
               <div className=''>
                 <p className=''>
-                  {item?.price.toLocaleString('ur-PK', {
+                  {item?.price?.toLocaleString('ur-PK', {
                     style: 'currency',
                     currency: 'PKR'
                   })}
@@ -65,11 +69,14 @@ const CartContent = () => {
                 <button
                   aria-label={TEXTS.CART.BUTTONS.REMOVE_ITEM}
                   onClick={() => {
-                    handleDeleteFromCart({
-                      productId: item.productId,
-                      color: item.color,
-                      size: item.size
-                    });
+                    handleDeleteFromCart(
+                      {
+                        productId: item.productId,
+                        color: item.color,
+                        size: item.size
+                      },
+                      item
+                    );
                   }}
                 >
                   <RiDeleteBin3Line className='h-6 w-6 mt-2 text-red-600' />

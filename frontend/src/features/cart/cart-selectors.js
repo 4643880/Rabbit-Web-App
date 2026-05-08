@@ -6,13 +6,13 @@ export const selectCartState = state => state.cart;
 // Selector to get the entire cart object
 export const selectCart = createSelector(
   selectCartState,
-  cartState => cartState.cart || { products: [] }
+  cartState => cartState.cart || { items: [] }
 );
 
 // Selector to get cart products array
 export const selectCartProductsList = createSelector(
   selectCartState,
-  cart => cart.products
+  cart => cart?.cart?.data?.items || []
 );
 
 // Selector to get Total number of items in the cart

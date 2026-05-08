@@ -39,7 +39,9 @@ const useCheckoutHook = toggleCartDrawerFunc => {
     toggleCartDrawerFunc();
 
     if (!user) {
-      navigate(`${ROUTES.AUTH.LOGIN}?redirect=${ROUTES.USER.CHECKOUT}`);
+      navigate(
+        `${ROUTES.AUTH.LOGIN}?redirect=${encodeURIComponent(ROUTES.USER.CHECKOUT)}`
+      );
     } else {
       navigate(ROUTES.USER.CHECKOUT);
     }

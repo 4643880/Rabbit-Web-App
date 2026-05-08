@@ -12,7 +12,6 @@ import {
 
 const initialState = {
   cart: loadCartFromLocalStorage(),
-  products: [],
   loading: false,
   error: null
 };
@@ -22,14 +21,27 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     clearCart: state => {
-      state.cart = { products: [] };
+      state.cart = {
+        status: 'success',
+        statusCode: 200,
+        success: true,
+        message: 'Cart loaded from local storage',
+        data: {
+          items: [],
+          totalItems: 0,
+          totalPrice: 0
+        }
+      };
       removeItem(STORAGE_KEYS.CART);
     },
-
+    setCart: (state, action) => {
+      state.cart = action.payload;
+      saveCartToLocalStorage(state.cart);
+    },
     addToCartLocal: (state, action) => {
       const item = action.payload;
 
-      const existing = state.cart.products.find(
+      const existing = state?.cart?.data?.items?.find(
         p =>
           p.productId === item.productId &&
           p.color === item.color &&
@@ -39,8 +51,33 @@ const cartSlice = createSlice({
       if (existing) {
         existing.quantity += item.quantity;
       } else {
-        state.cart.products.push(item);
+        state.cart?.data?.items?.push(item);
       }
+
+      saveCartToLocalStorage(state.cart);
+    },
+
+    updateQuantityLocal: (state, action) => {
+      const { productId, color, size, quantity } = action.payload;
+
+      const item = state?.cart?.data?.items?.find(
+        p => p.productId === productId && p.color === color && p.size === size
+      );
+
+      if (item) {
+        item.quantity = quantity; // Nayi quantity set kar dein
+      }
+      saveCartToLocalStorage(state.cart);
+    },
+
+    removeItemLocal: (state, action) => {
+      const { productId, color, size } = action.payload;
+
+      // Filter use karke us item ko nikal dein
+      state.cart.data.items = state?.cart?.data?.items?.filter(
+        p =>
+          !(p.productId === productId && p.color === color && p.size === size)
+      );
 
       saveCartToLocalStorage(state.cart);
     }
@@ -55,8 +92,6 @@ const cartSlice = createSlice({
       .addCase(fetchCartItemsListById.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
-        saveCartToLocalStorage(action.payload);
-        state.products = action.payload.data.items;
       })
       .addCase(fetchCartItemsListById.rejected, (state, action) => {
         state.loading = false;
@@ -73,7 +108,6 @@ const cartSlice = createSlice({
       .addCase(addItemToCart.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
-        saveCartToLocalStorage(action.payload);
       })
       .addCase(addItemToCart.rejected, (state, action) => {
         state.loading = false;
@@ -90,7 +124,6 @@ const cartSlice = createSlice({
       .addCase(updateQuantity.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
-        saveCartToLocalStorage(action.payload);
       })
       .addCase(updateQuantity.rejected, (state, action) => {
         state.loading = false;
@@ -107,7 +140,6 @@ const cartSlice = createSlice({
       .addCase(removeItemFromCart.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
-        saveCartToLocalStorage(action.payload);
       })
       .addCase(removeItemFromCart.rejected, (state, action) => {
         state.loading = false;
@@ -124,7 +156,6 @@ const cartSlice = createSlice({
       .addCase(mergeGuestCartIntoUserCart.fulfilled, (state, action) => {
         state.loading = false;
         state.cart = action.payload;
-        saveCartToLocalStorage(action.payload);
       })
       .addCase(mergeGuestCartIntoUserCart.rejected, (state, action) => {
         state.loading = false;
@@ -136,5 +167,11 @@ const cartSlice = createSlice({
   }
 });
 
-export const { clearCart, addToCartLocal } = cartSlice.actions;
+export const {
+  clearCart,
+  addToCartLocal,
+  removeItemLocal,
+  updateQuantityLocal,
+  setCart
+} = cartSlice.actions;
 export default cartSlice.reducer;

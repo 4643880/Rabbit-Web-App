@@ -17,12 +17,10 @@ import {
 import { useParams } from 'react-router';
 // import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { setSelectedProduct } from '../features/products/products-slice';
-import {
-  addItemToCart,
-  fetchCartItemsListById
-} from '../features/cart/cart-thunk';
+import { addItemToCart } from '../features/cart/cart-thunk';
 import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { STORAGE_KEYS } from '../core/storage-keys';
+import { addToCartLocal } from '../features/cart/cart-slice';
 
 const useProductDetailsHook = () => {
   const [selectedImage, setSelectedImage] = useState({
@@ -37,9 +35,7 @@ const useProductDetailsHook = () => {
 
   const { getProductId } = useParams();
   const myUser = useSelector(selectUser);
-  // tttt
-  const userId = '68eb56d22020132856548778';
-  //   const userId = user?._id;
+  const userId = myUser?._id;
 
   const guestId = useSelector(selectGuestId);
   const selectedProduct = useSelector(selectSelectedProduct);
@@ -71,66 +67,53 @@ const useProductDetailsHook = () => {
     });
   };
 
-  const handleAddToCart = async () => {
-    if (!selectedColor) {
-      toast('No Color Selected', {
-        description: 'Please select color of the product.'
-      });
-      return;
-    }
+  const handleAddToCart = async getCompleteProduct => {
+    if (isButtonDisabled) return; //  block spam clicks
 
-    if (!selectedSize) {
-      toast('No Size Selected', {
-        description: 'Please select size of the product.'
-      });
-      return;
-    }
+    setIsButtonDisabled(true); //  lock button
 
-    if (!isButtonDisabled) {
-      setIsButtonDisabled(true);
-
-      const payload = {
-        userId,
-        guestId,
-        productId: getProductId || bestSellerProduct._id,
-        quantity,
-        color: selectedColor,
-        size: selectedSize
-      };
-
-      if (myUser?._id) {
-        payload.userId = myUser._id;
-      }
-
-      if (!userId && !guestId) {
-        setIsButtonDisabled(false);
+    try {
+      if (!selectedColor || !selectedSize) {
+        toast.error('Select color and size');
         return;
       }
 
+      const item = {
+        productId: getProductId || bestSellerProduct._id,
+        quantity,
+        color: selectedColor,
+        size: selectedSize,
+        image: getCompleteProduct.images[0].url
+      };
+
+      // 👇 guest user
+      if (!userId) {
+        console.log('adding...', item);
+        dispatch(addToCartLocal(item));
+
+        toast.success('Added to guest cart!');
+
+        return;
+      }
+
+      // 👇 logged-in user
+      const payload = {
+        ...item,
+        userId: myUser._id,
+        guestId
+      };
+
       const myPromise = dispatch(addItemToCart(payload)).unwrap();
-      if (!userId && !guestId) return;
 
       toast.promise(myPromise, {
         loading: 'Adding To Cart...',
-        success: async () => {
-          try {
-            await dispatch(
-              fetchCartItemsListById({
-                userId,
-                guestId
-              })
-            ).unwrap();
-          } catch (error) {
-            toast.error(error || 'Failed to load cart');
-          }
-
-          return 'Product has been added';
-        },
+        success: 'Product has been added',
         error: err => err || 'Failed to add product.'
       });
-      myPromise.finally(() => {
-        setIsButtonDisabled(false);
-      });
+
+      await myPromise;
+    } finally {
+      setIsButtonDisabled(false); //  unlock button
     }
   };
 

@@ -1,16 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
-import {
-  loginUser,
-  logoutUser,
-  registerUser,
-  generateNewGuestId
-} from './auth-thunk';
+import { loginUser, logoutUser, registerUser } from './auth-thunk';
 import { getItem } from '../../utils/storage';
 import { STORAGE_KEYS } from '../../core/storage-keys';
+import { getOrCreateGuestId } from './auth-utils';
 
 const initialState = {
   myUser: getItem(STORAGE_KEYS.USER),
-  guestId: getItem('guestId') || `_guest_${Date.now()}`,
+  guestId: getOrCreateGuestId(),
   loading: false,
   error: null
 };
@@ -19,8 +15,8 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setUser: state => {
-      state.myUser = state.payload;
+    setUser: (state, action) => {
+      state.myUser = action.payload;
     }
   },
   extraReducers: builder => {
@@ -32,7 +28,7 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.myUser = action.payload.user;
+        state.myUser = action.payload.data.user;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -49,7 +45,7 @@ const authSlice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.myUser = action.payload.user;
+        state.myUser = action.payload.data.user;
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
@@ -57,11 +53,6 @@ const authSlice = createSlice({
           action.payload ||
           action.error.message ||
           'Something went wrong, could not register!';
-      })
-
-      // Generate guest id
-      .addCase(generateNewGuestId.fulfilled, (state, action) => {
-        state.guestId = action.payload;
       })
 
       // logout

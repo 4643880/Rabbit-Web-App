@@ -175,7 +175,9 @@ const ProductDetails = () => {
 
             {/* Add to Cart Button */}
             <button
-              onClick={handleAddToCart}
+              onClick={() => {
+                handleAddToCart(selectedProduct);
+              }}
               disabled={isButtonDisabled}
               className={`${isButtonDisabled ? 'cursor-not-allowed opacity-50 capitalize' : 'hover:bg-gray-900 uppercase'} bg-black text-white py-2 px-6 rounded w-full`}
             >

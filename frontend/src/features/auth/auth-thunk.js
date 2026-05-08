@@ -1,5 +1,7 @@
+import { STORAGE_KEYS } from '../../core/storage-keys';
 import authRepository from './auth-repository';
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getOrCreateGuestId } from './auth-utils';
 
 export const loginUser = createAsyncThunk(
   'auth/loginUser',
@@ -16,23 +18,13 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-export const generateNewGuestId = createAsyncThunk(
-  'auth/generateNewGuestId',
-  async (_, { rejectWithValue }) => {
-    try {
-      return await authRepository.generateGuestId();
-    } catch (error) {
-      return rejectWithValue(error.message || 'Failed to generate guest ID');
-    }
-  }
-);
-
 export const logoutUser = createAsyncThunk(
   'auth/logoutUser',
   async (_, { rejectWithValue }) => {
     try {
       await authRepository.logout();
-      return authRepository.generateGuestId();
+
+      return getOrCreateGuestId();
     } catch (error) {
       return rejectWithValue(error.message || 'Failed to logout!');
     }

@@ -2,7 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import registerImg from '../assets/register.webp';
 import { Input } from '../components';
-import { Link, redirect } from 'react-router';
+import { Link } from 'react-router';
 import config from '../config/env.config';
 import { ROUTES } from '../routes/routes';
 import { TEXTS } from '../constants/texts';
@@ -18,7 +18,7 @@ const Register = () => {
     defaultValues: config.registerDefault
   });
 
-  const { registerFunc, loading, error } = useAuthHook();
+  const { registerFunc, loading, error, redirect } = useAuthHook();
 
   return (
     <div className='flex '>

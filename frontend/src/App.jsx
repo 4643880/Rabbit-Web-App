@@ -26,7 +26,7 @@ import {
 function App() {
   return (
     <BrowserRouter>
-      <Toaster position='top-right' expand={false} />
+      <Toaster position='top-right' expand={false} duration={1000} />
       <MyToast position='top-right' reverseOrder={false} />
       <Routes>
         {/* User Layout */}

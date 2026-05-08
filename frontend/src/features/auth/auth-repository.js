@@ -17,14 +17,13 @@ class AuthRepository {
     setItem(STORAGE_KEYS.TOKEN, accessToken);
     setItem(STORAGE_KEYS.USER, user);
 
-    return payload.data;
+    return payload;
   }
 
   async logout() {
-    setItem('guestId', `_guest_${Date.now()}`); // save new guest on storage
-
-    removeItem('userInfo');
     removeItem(STORAGE_KEYS.TOKEN);
+    removeItem(STORAGE_KEYS.USER);
+    removeItem(STORAGE_KEYS.CART);
   }
 
   async register(userData) {
@@ -40,7 +39,7 @@ class AuthRepository {
     setItem(STORAGE_KEYS.TOKEN, accessToken);
     setItem(STORAGE_KEYS.USER, user);
 
-    return payload.data;
+    return payload;
   }
 
   async generateGuestId() {

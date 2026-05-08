@@ -20,9 +20,15 @@ const useProfileHook = () => {
     }
   }, [user, navigate]);
 
-  const handleLogout = () => {
-    dispatch(logoutUser());
+  const handleLogout = async () => {
+    try {
+      await dispatch(logoutUser()).unwrap();
+    } catch (e) {
+      console.log('logout error', e);
+    }
+
     dispatch(clearCart());
+
     navigate(ROUTES.AUTH.LOGIN);
   };
 
