@@ -15,10 +15,8 @@ import {
   fetchSingleProductById
 } from '../features/products/products-thunk';
 import { useParams } from 'react-router';
-// import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
 import { setSelectedProduct } from '../features/products/products-slice';
-import { addItemToCart } from '../features/cart/cart-thunk';
-import { selectGuestId, selectUser } from '../features/auth/auth-selectors';
+import { selectUser } from '../features/auth/auth-selectors';
 import { STORAGE_KEYS } from '../core/storage-keys';
 import { addToCartLocal } from '../features/cart/cart-slice';
 
@@ -37,7 +35,7 @@ const useProductDetailsHook = () => {
   const myUser = useSelector(selectUser);
   const userId = myUser?._id;
 
-  const guestId = useSelector(selectGuestId);
+  // const guestId = useSelector(selectGuestId);
   const selectedProduct = useSelector(selectSelectedProduct);
 
   const [selectedSize, setSelectedSize] = useState('');
@@ -87,7 +85,7 @@ const useProductDetailsHook = () => {
         price: selectedProduct.price
       };
 
-      // 👇 guest user
+      // guest user
       if (!userId) {
         dispatch(addToCartLocal(item));
 
@@ -96,22 +94,22 @@ const useProductDetailsHook = () => {
         return;
       }
 
-      // 👇 logged-in user
-      const payload = {
-        ...item,
-        userId: myUser._id,
-        guestId
-      };
+      // // logged-in user
+      // const payload = {
+      //   ...item,
+      //   userId: userId,
+      //   guestId
+      // };
 
-      const myPromise = dispatch(addItemToCart(payload)).unwrap();
+      // const myPromise = dispatch(addItemToCart(payload)).unwrap();
 
-      toast.promise(myPromise, {
-        loading: 'Adding To Cart...',
-        success: 'Product has been added',
-        error: err => err || 'Failed to add product.'
-      });
+      // toast.promise(myPromise, {
+      //   loading: 'Adding To Cart...',
+      //   success: 'Product has been added',
+      //   error: err => err || 'Failed to add product.'
+      // });
 
-      await myPromise;
+      // await myPromise;
     } finally {
       setIsButtonDisabled(false); //  unlock button
     }

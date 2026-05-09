@@ -4,6 +4,59 @@ import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
 class CartService {
+  async mergeLocalCart(getData, newVerifiedUserId) {
+    const { items } = getData;
+
+    let userCart = await cartRepository.findCart({
+      userId: newVerifiedUserId
+    });
+
+    // create cart if not exists
+    if (!userCart) {
+      userCart = {
+        userRef: newVerifiedUserId,
+        items: []
+      };
+    }
+
+    items.forEach(localItem => {
+      const matchedIdx = userCart.items.findIndex(
+        item =>
+          item.productId.toString() === localItem.productId &&
+          item.size === localItem.size &&
+          item.color === localItem.color
+      );
+
+      if (matchedIdx !== -1) {
+        userCart.items[matchedIdx].quantity += localItem.quantity;
+      } else {
+        userCart.items.push({
+          ...localItem,
+          productId: localItem.productId
+        });
+      }
+    });
+
+    // IMPORTANT: safe calculations
+    const totalItems = userCart.items.reduce(
+      (sum, item) => sum + Number(item.quantity || 0),
+      0
+    );
+
+    const totalPrice = userCart.items.reduce((sum, item) => {
+      const price = Number(item.price || 0);
+      const qty = Number(item.quantity || 0);
+      return sum + price * qty;
+    }, 0);
+
+    userCart.totalItems = totalItems;
+    userCart.totalPrice = totalPrice;
+
+    await cartRepository.saveCart(userCart);
+
+    return userCart;
+  }
+
   async mergeCart(getData, newVerifiedUserId) {
     const { guestId } = getData;
 

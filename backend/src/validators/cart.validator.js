@@ -63,3 +63,32 @@ export const mergeCartSchema = z.object({
     .min(1, { message: 'GuestId cannot be empty' })
     .optional()
 });
+
+export const mergeCartLocalSchema = z.object({
+  userId: z
+    .string({ error: 'UserId is required' })
+    .min(1, { message: 'UserId cannot be empty' }),
+
+  items: z
+    .array(
+      z.object({
+        productId: z
+          .string({ error: 'ProductId is required' })
+          .min(1, { message: 'ProductId cannot be empty' }),
+
+        quantity: z
+          .number({ error: 'Quantity is required' })
+          .int({ message: 'Quantity must be an integer' })
+          .positive({ message: 'Quantity must be greater than 0' }),
+
+        color: z
+          .string({ error: 'Color is required' })
+          .min(1, { message: 'Color cannot be empty' }),
+
+        size: z
+          .string({ error: 'Size is required' })
+          .min(1, { message: 'Size cannot be empty' })
+      })
+    )
+    .min(1, { message: 'Local cart is Empty, At least one item is required' })
+});

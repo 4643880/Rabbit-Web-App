@@ -7,7 +7,8 @@ import {
   cartSchema,
   cartQtyUpdateSchema,
   getCartItemsSchema,
-  mergeCartSchema
+  mergeCartSchema,
+  mergeCartLocalSchema
 } from '../validators/cart.validator.js';
 
 const router = express.Router();
@@ -69,6 +70,19 @@ router
     validate(mergeCartSchema, 'body'),
     verifyJwtMiddleware,
     cartController.mergeCart
+  );
+
+/**
+ * @desc    Merge guest cart into user cart on login
+ * @route   POST /api/v1/cart/mergelocalcart
+ * @access  Private (requires authentication)
+ */
+router
+  .route('/merge-local-cart')
+  .post(
+    validate(mergeCartLocalSchema, 'body'),
+    verifyJwtMiddleware,
+    cartController.mergeLocalCart
   );
 
 export default router;

@@ -19,18 +19,16 @@ const cartItemSchema = new mongoose.Schema(
 
 const cartSchema = new mongoose.Schema(
   {
-    userRef: {
+    userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: false
+      required: true
     },
-    guestId: {
-      type: String
-    },
+
     items: [cartItemSchema],
+
     totalPrice: {
       type: Number,
-      required: true,
       default: 0
     }
   },
@@ -38,4 +36,5 @@ const cartSchema = new mongoose.Schema(
 );
 
 const Cart = mongoose.model('Cart', cartSchema);
+
 export default Cart;

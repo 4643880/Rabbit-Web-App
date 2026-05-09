@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { selectAuth, selectGuestId } from '../features/auth/auth-selectors';
+import { selectAuth } from '../features/auth/auth-selectors';
 
 import { loginUser, registerUser } from '../features/auth/auth-thunk';
 import { toast } from 'react-hot-toast';
@@ -7,6 +7,9 @@ import { useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '../routes/routes';
 
 import { mergeGuestCartIntoUserCart } from '../features/cart/cart-thunk';
+import { setCart } from '../features/cart/cart-slice';
+import { useRef } from 'react';
+import { selectCart } from '../features/cart/cart-selectors';
 
 export const useAuthHook = () => {
   const dispatch = useDispatch();
@@ -15,7 +18,8 @@ export const useAuthHook = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const guestId = useSelector(selectGuestId);
+  const hasMerged = useRef(false);
+  const cart = useSelector(selectCart);
 
   const redirect =
     new URLSearchParams(location.search).get('redirect') || ROUTES.HOME;
@@ -26,19 +30,32 @@ export const useAuthHook = () => {
   // SHARED AUTH SUCCESS LOGIC
   // ======================
   const handleAuthSuccess = async userData => {
-    const userId = userData?.user?._id;
+    const myUserId = userData?.data?.user?._id;
+    if (myUserId && cart?.data?.items?.length > 0) {
+      if (hasMerged.current) {
+        return;
+      }
 
-    // run merge in background (DON'T block navigation)
-    if (userId && guestId) {
+      hasMerged.current = true;
+
       dispatch(
         mergeGuestCartIntoUserCart({
-          guestId,
-          userId
+          userId: myUserId,
+          items: cart.data.items
         })
       )
         .unwrap()
         .catch(err => {
           console.log('Cart merge failed:', err);
+        })
+        .then(() => {
+          // clear local storage AFTER merge
+
+          dispatch(
+            setCart({
+              data: { items: [], totalItems: 0, totalPrice: 0 }
+            })
+          );
         });
     }
 
@@ -62,7 +79,7 @@ export const useAuthHook = () => {
 
       return userData;
     } catch (err) {
-      toast.error(err);
+      toast.error(err.message || 'Login Failed!');
       return null;
     }
   };
@@ -81,7 +98,7 @@ export const useAuthHook = () => {
 
       return userData;
     } catch (err) {
-      toast.error(err);
+      toast.error(err.message || 'Register Failed!');
       return null;
     }
   };
