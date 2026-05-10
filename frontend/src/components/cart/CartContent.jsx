@@ -24,7 +24,7 @@ const CartContent = () => {
                 alt={item.name}
               />
               <div className='flex-grow'>
-                <h3 className=''>{item?.name}</h3>
+                <h3 className=''>{item.name}</h3>
                 <p className='text-sm text-gray-500 truncate w-40'>
                   {TEXTS.CART.LABELS.SIZE}: {item?.size} |{' '}
                   {TEXTS.CART.LABELS.COLOR}: {item?.color}
@@ -35,7 +35,7 @@ const CartContent = () => {
                     onClick={() => {
                       handleUpdateQuantity({
                         productId: item.productId,
-                        quantity: item.quantity - 1,
+                        quantity: -1,
                         color: item.color,
                         size: item.size
                       });
@@ -49,7 +49,7 @@ const CartContent = () => {
                     onClick={() => {
                       handleUpdateQuantity({
                         productId: item.productId,
-                        quantity: item.quantity + 1,
+                        quantity: +1,
                         color: item.color,
                         size: item.size
                       });
@@ -73,7 +73,8 @@ const CartContent = () => {
                       {
                         productId: item.productId,
                         color: item.color,
-                        size: item.size
+                        size: item.size,
+                        quantity: item.quantity
                       },
                       item
                     );

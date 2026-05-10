@@ -40,7 +40,6 @@ const cartSlice = createSlice({
     },
     setCart: (state, action) => {
       state.cart = action.payload;
-      saveCartToLocalStorage(state.cart);
     },
     addToCartLocal: (state, action) => {
       const item = action.payload;

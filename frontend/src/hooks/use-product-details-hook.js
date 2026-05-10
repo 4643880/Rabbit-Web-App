@@ -19,6 +19,7 @@ import { setSelectedProduct } from '../features/products/products-slice';
 import { selectUser } from '../features/auth/auth-selectors';
 import { STORAGE_KEYS } from '../core/storage-keys';
 import { addToCartLocal } from '../features/cart/cart-slice';
+import { addItemToCart } from '../features/cart/cart-thunk';
 
 const useProductDetailsHook = () => {
   const [selectedImage, setSelectedImage] = useState({
@@ -77,8 +78,10 @@ const useProductDetailsHook = () => {
       }
 
       const item = {
-        productId: getProductId || bestSellerProduct._id,
+        productId:
+          getCompleteProduct._id || getProductId || bestSellerProduct._id,
         quantity,
+        name: getCompleteProduct.name,
         color: selectedColor,
         size: selectedSize,
         image: getCompleteProduct.images[0].url,
@@ -94,22 +97,21 @@ const useProductDetailsHook = () => {
         return;
       }
 
-      // // logged-in user
-      // const payload = {
-      //   ...item,
-      //   userId: userId,
-      //   guestId
-      // };
+      // logged-in user
+      const payload = {
+        ...item,
+        userId: userId
+      };
 
-      // const myPromise = dispatch(addItemToCart(payload)).unwrap();
+      const myPromise = dispatch(addItemToCart(payload)).unwrap();
 
-      // toast.promise(myPromise, {
-      //   loading: 'Adding To Cart...',
-      //   success: 'Product has been added',
-      //   error: err => err || 'Failed to add product.'
-      // });
+      toast.promise(myPromise, {
+        loading: 'Adding To Cart...',
+        success: 'Product has been added',
+        error: err => err || 'Failed to add product.'
+      });
 
-      // await myPromise;
+      await myPromise;
     } finally {
       setIsButtonDisabled(false); //  unlock button
     }

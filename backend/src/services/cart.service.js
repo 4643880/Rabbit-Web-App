@@ -1,5 +1,6 @@
 // @ts-nocheck
 import StatusCodes from '../constants/status_codes.js';
+import Cart from '../models/cart.model.js';
 import cartRepository from '../repositories/cart.repository.js';
 import ApiError from '../utils/api_error_handler.js';
 
@@ -13,10 +14,10 @@ class CartService {
 
     // create cart if not exists
     if (!userCart) {
-      userCart = {
+      userCart = new Cart({
         userRef: newVerifiedUserId,
         items: []
-      };
+      });
     }
 
     items.forEach(localItem => {

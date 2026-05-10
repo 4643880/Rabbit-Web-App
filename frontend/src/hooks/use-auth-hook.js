@@ -10,6 +10,8 @@ import { mergeGuestCartIntoUserCart } from '../features/cart/cart-thunk';
 import { setCart } from '../features/cart/cart-slice';
 import { useRef } from 'react';
 import { selectCart } from '../features/cart/cart-selectors';
+import { removeItem } from '../utils/storage';
+import { STORAGE_KEYS } from '../core/storage-keys';
 
 export const useAuthHook = () => {
   const dispatch = useDispatch();
@@ -45,20 +47,17 @@ export const useAuthHook = () => {
         })
       )
         .unwrap()
+        .then(mergedCart => {
+          // SET merged cart in redux
+          dispatch(setCart(mergedCart));
+
+          // clear ONLY localStorage
+          removeItem(STORAGE_KEYS.CART);
+        })
         .catch(err => {
           console.log('Cart merge failed:', err);
-        })
-        .then(() => {
-          // clear local storage AFTER merge
-
-          dispatch(
-            setCart({
-              data: { items: [], totalItems: 0, totalPrice: 0 }
-            })
-          );
         });
     }
-
     // ALWAYS navigate immediately
     navigate(
       redirect.includes('checkout') ? ROUTES.USER.CHECKOUT : ROUTES.HOME
@@ -71,7 +70,7 @@ export const useAuthHook = () => {
   const loginFunc = async formData => {
     try {
       const userData = await dispatch(loginUser(formData)).unwrap();
-      console.log(userData);
+
       if (userData.success) {
         toast.success(userData.message);
         await handleAuthSuccess(userData);

@@ -19,7 +19,7 @@ const cartItemSchema = new mongoose.Schema(
 
 const cartSchema = new mongoose.Schema(
   {
-    userId: {
+    userRef: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true

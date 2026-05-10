@@ -52,12 +52,12 @@ class CartRepository {
     return response.data;
   }
 
-  async removeItemFromCart({ productId, color, size, guestId, userId }) {
+  async removeItemFromCart({ productId, color, size, quantity, userId }) {
     const response = await cartService.removeItemFromCart({
       productId,
       color,
       size,
-      guestId,
+      quantity,
       userId
     });
 
@@ -75,6 +75,8 @@ class CartRepository {
       userId,
       items
     });
+
+    console.log('this is response', response.data);
 
     const payload = response.data;
 

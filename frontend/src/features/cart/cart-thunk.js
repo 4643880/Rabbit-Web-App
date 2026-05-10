@@ -72,13 +72,13 @@ export const updateQuantity = createAsyncThunk(
 
 export const removeItemFromCart = createAsyncThunk(
   'cart/removeItemFromCart',
-  async ({ productId, color, size, guestId, userId }, { rejectWithValue }) => {
+  async ({ productId, color, size, quantity, userId }, { rejectWithValue }) => {
     try {
       return await cartRepository.removeItemFromCart({
         productId,
         color,
         size,
-        guestId,
+        quantity,
         userId
       });
     } catch (error) {

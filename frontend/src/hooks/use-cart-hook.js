@@ -52,12 +52,6 @@ const useCartHook = () => {
   }, [dispatch, userId, guestId, user]);
 
   const handleUpdateQuantity = async ({ productId, quantity, color, size }) => {
-    // Prevent negative or zero quantity
-    if (quantity < 1) {
-      toast.error('Quantity cannot be less than 1');
-      return;
-    }
-
     try {
       // Guest User -> Local Redux
       if (!user) {
@@ -85,11 +79,14 @@ const useCartHook = () => {
         ).unwrap();
       }
     } catch (error) {
-      toast.error(error.message || 'Could not update quantity');
+      toast.error(error.message || error || 'Could not update quantity');
     }
   };
 
-  const handleDeleteFromCart = async ({ productId, color, size }, item) => {
+  const handleDeleteFromCart = async (
+    { productId, color, size, quantity },
+    item
+  ) => {
     if (!userId && !guestId) return;
 
     try {
@@ -98,18 +95,20 @@ const useCartHook = () => {
         dispatch(removeItemLocal(item));
       } else {
         // Agar guest hai to Local Reducer
+        console.log('ye remove karna ha ', productId, item);
+
         await dispatch(
           removeItemFromCart({
             productId,
             color,
             size,
-            guestId,
+            quantity,
             userId
           })
         ).unwrap();
       }
     } catch (error) {
-      toast.error(error.message || 'Failed to remove item');
+      toast.error(error.message || error || 'Failed to remove item');
     }
   };
 

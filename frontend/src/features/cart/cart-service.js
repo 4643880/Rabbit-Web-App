@@ -38,13 +38,13 @@ class CartService {
     return response;
   };
 
-  removeItemFromCart = async ({ productId, color, size, guestId, userId }) => {
+  removeItemFromCart = async ({ productId, color, size, quantity, userId }) => {
     const response = await api.delete(`${API_ENDPOINTS.CART.LIST}`, {
       data: {
         productId,
         color,
         size,
-        guestId,
+        quantity,
         userId
       }
     });
