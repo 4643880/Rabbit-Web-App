@@ -22,6 +22,7 @@ import {
   MyOrders,
   AdminHome
 } from './pages';
+import ProtectedRoute from './components/common/ProtectedRoute';
 
 function App() {
   return (
@@ -53,7 +54,14 @@ function App() {
         </Route>
 
         {/* Admin Layout */}
-        <Route path='/admin' element={<AdminLayout />}>
+        <Route
+          path='/admin'
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<AdminHome />}></Route>
           <Route path='users' element={<UserManagement />}></Route>
           <Route path='products' element={<ProductManagement />}></Route>

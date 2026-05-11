@@ -7,6 +7,8 @@ import useNavbarController from '../../hooks/use-navbar-hook';
 import { TEXTS } from '../../constants/texts';
 import { useSelector } from 'react-redux';
 import { selectCartProductsList } from '../../features/cart/cart-selectors';
+import { ROUTES } from '../../routes/routes';
+import { selectUser } from '../../features/auth/auth-selectors';
 
 const Navbar = () => {
   const {
@@ -18,6 +20,7 @@ const Navbar = () => {
     buildUrl
   } = useNavbarController();
 
+  const user = useSelector(selectUser);
   const productsList = useSelector(selectCartProductsList);
   const cartItemsQuantity =
     productsList?.reduce((total, item) => total + item.quantity, 0) || 0;
@@ -47,11 +50,13 @@ const Navbar = () => {
 
         {/* Right Icons */}
         <div className='flex justify-center items-center space-x-4'>
-          <Link to='/admin'>
-            <span className='block bg-black px-2 rounded text-sm text-white py-0.5'>
-              {TEXTS.NAV.ADMIN}
-            </span>
-          </Link>
+          {user && user.role === 'admin' && (
+            <Link to={ROUTES.ADMIN.DASHBOARD}>
+              <span className='block bg-black px-2 rounded text-sm text-white py-0.5'>
+                {TEXTS.NAV.ADMIN}
+              </span>
+            </Link>
+          )}
           <Link to='/profile'>
             <HiOutlineUser className='text-gray-700 size-6 hover:text-black' />
           </Link>

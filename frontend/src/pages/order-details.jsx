@@ -1,51 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import React from 'react';
+import { Link } from 'react-router';
 import noOrderDetails from '../assets/no-details.png';
 import { ROUTES } from '../routes/routes';
 import { TEXTS } from '../constants/texts';
+import useOrderDetailsHook from '../hooks/use-order-details-hook';
+import { LoadingSpinner } from '../components';
 
 const OrderDetails = () => {
-  const { orderId } = useParams();
-  const [orderDetails, setOrderDetails] = useState(null);
+  const { orderDetails, isLoading } = useOrderDetailsHook();
 
-  useEffect(() => {
-    const mockOrderDetails = {
-      _id: 'order002',
-      createdAt: new Date(),
-      shippingAddress: {
-        address: '456 Park Lane',
-        city: 'Karachi',
-        postalCode: '75500',
-        country: 'Pakistan'
-      },
-      orderItems: [
-        {
-          productId: '2',
-          name: 'Denim Jeans',
-          quantity: 2,
-          price: 50,
-          image: 'https://picsum.photos/500/500?random=2'
-        },
-        {
-          productId: '5',
-          name: 'T-Shirt',
-          quantity: 1,
-          price: 20,
-          image: 'https://picsum.photos/500/500?random=3'
-        }
-      ],
-      paymentMethod: 'PayPal',
-      shippingMethod: 'Standard',
-      totalPrice: 120,
-      isPaid: true,
-      paidAt: new Date('2025-06-17T10:00:00Z'),
-      isDelivered: true,
-      deliveredAt: new Date('2025-06-18T15:00:00Z')
-    };
-
-    setOrderDetails(mockOrderDetails);
-  }, [orderId]);
-
+  if (isLoading) {
+    return (
+      <LoadingSpinner
+        loadingText={TEXTS.MY_ORDERS.LOADING_TEXT}
+        overlay={true}
+        fullScreen={true}
+        loadingTextColor='text-white'
+      />
+    );
+  }
   return (
     <div className='max-w-7xl mx-auto p-4 sm:p-6'>
       <h2 className='text-2xl md:text-3xl font-bold mb-6'>
