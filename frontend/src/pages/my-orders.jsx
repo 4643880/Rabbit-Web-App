@@ -1,27 +1,12 @@
-import { mockOrders } from '../data/mock-orders';
-import React, { useEffect, useState } from 'react';
 import noOrdersImg from '../assets/no-orders.png';
-import { useNavigate } from 'react-router';
 import { GridLoader } from 'react-spinners';
 import { LoadingSpinner } from '../components';
 import { ROUTES } from '../routes/routes';
 import { TEXTS } from '../constants/texts';
+import useMyOrdersHook from '../hooks/use-my-orders-hook';
 
 const MyOrders = () => {
-  const [orders, setOrders] = useState([]);
-  const navigate = useNavigate();
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handleRowClick = getOrderId => {
-    navigate(ROUTES.USER.ORDER_DETAILS(getOrderId));
-  };
-
-  useEffect(() => {
-    setTimeout(() => {
-      setOrders(mockOrders);
-      setIsLoading(false);
-    }, 1000);
-  }, []);
+  const { handleRowClick, isLoading, ordersList } = useMyOrdersHook();
 
   return isLoading ? (
     <LoadingSpinner
@@ -63,8 +48,8 @@ const MyOrders = () => {
             </tr>
           </thead>
           <tbody>
-            {orders.length > 0 ? (
-              orders?.map(eachOrder => (
+            {ordersList.length > 0 ? (
+              ordersList?.map(eachOrder => (
                 <tr
                   key={eachOrder._id}
                   onClick={() => {

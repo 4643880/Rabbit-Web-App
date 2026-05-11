@@ -10,7 +10,7 @@ class OrderRepository {
       throw new Error(payload?.message || 'Could not fetch orders!');
     }
 
-    return response.data;
+    return payload.data;
   }
 
   async findOrderById(orderId) {
@@ -24,7 +24,7 @@ class OrderRepository {
       );
     }
 
-    return response.data;
+    return payload.data;
   }
 }
 
