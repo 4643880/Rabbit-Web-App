@@ -76,8 +76,6 @@ class CartRepository {
       items
     });
 
-    console.log('this is response', response.data);
-
     const payload = response.data;
 
     if (!payload || !payload.success) {

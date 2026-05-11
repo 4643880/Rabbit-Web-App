@@ -12,7 +12,9 @@ class CheckoutService {
       throw new ApiError(StatusCodes.NOT_FOUND, 'Checkout not found!');
     }
 
-    if (!checkout.isPaid || checkout.paymentStatus !== 'paid') {
+    const isCOD = checkout.paymentMethod === 'cash_on_delivery';
+
+    if (!checkout.isPaid && !isCOD) {
       throw new ApiError(
         StatusCodes.BAD_REQUEST,
         'Checkout cannot be finalized until payment is completed'
@@ -38,36 +40,56 @@ class CheckoutService {
     const finalizedCheckout = await checkoutRepository.updateFinalize(checkout);
 
     // Delete Cart Associated with user
-    await cartRepository.deleteCartById(checkout.userRef);
+    await cartRepository.deleteCartByUserId(checkout.userRef);
 
     return finalizedCheckout;
   }
-  async updateCheckoutToPaid(
-    getCheckoutId,
-    getPaymentDetails,
-    getPaymentStatus
-  ) {
-    const checkout = await checkoutRepository.findCheckoutById(getCheckoutId);
+  async updateCheckoutToPaid({ checkoutId, paymentDetails, paymentStatus }) {
+    const checkout = await checkoutRepository.findCheckoutById(checkoutId);
 
     if (!checkout) {
-      throw new ApiError(StatusCodes.NOT_FOUND, 'Checkout not found!');
+      throw new ApiError(404, 'Checkout not found!');
     }
 
-    if (getPaymentStatus !== 'paid') {
-      throw new ApiError(
-        StatusCodes.BAD_REQUEST,
-        `Payment status "${getPaymentStatus}" is not valid for marking checkout as paid`
-      );
+    let finalPaymentStatus = paymentStatus;
+    let finalPaymentDetails = paymentDetails;
+
+    // =========================
+    // CASE 1: COD FLOW
+    // =========================
+    if (paymentDetails.paymentGateway === 'cash_on_delivery') {
+      finalPaymentStatus = 'pending';
+
+      finalPaymentDetails = {
+        paymentGateway: 'cash_on_delivery',
+        amount: checkout.totalPrice,
+        transactionId: `COD_${Date.now()}`
+      };
+    }
+
+    // =========================
+    // CASE 2: ONLINE PAYMENT
+    // =========================
+    if (
+      paymentDetails.paymentGateway === 'paypal' ||
+      paymentDetails.paymentGateway === 'stripe'
+    ) {
+      if (paymentStatus !== 'paid') {
+        throw new ApiError(400, 'Invalid payment status for online payment');
+      }
+
+      finalPaymentStatus = 'paid';
     }
 
     const updatedCheckout = await checkoutRepository.updatePaymentStatus(
       checkout,
-      getPaymentStatus,
-      getPaymentDetails
+      finalPaymentStatus,
+      finalPaymentDetails
     );
 
     return updatedCheckout;
   }
+
   async createCheckout(getData, newVerifiedUserId) {
     const { checkoutItems, shippingAddress, paymentMethod, totalPrice } =
       getData;

@@ -1,7 +1,9 @@
-import cart from '../data/cart';
 import { PaypalButton } from '../components';
 import useCheckoutHook from '../hooks/use-checkout-hook';
 import { TEXTS } from '..//constants/texts';
+import { useSelector } from 'react-redux';
+import { selectCart } from '../features/cart/cart-selectors';
+import { selectUser } from '../features/auth/auth-selectors';
 
 const Checkout = () => {
   const {
@@ -9,8 +11,14 @@ const Checkout = () => {
     shippingDetails,
     updateShippingDetails,
     handleCreateCheckout,
-    handlePaymentSuccess
+    handlePaymentSuccess,
+    cartProducts,
+    paymentMethod,
+    setPaymentMethod
   } = useCheckoutHook();
+
+  const cart = useSelector(selectCart);
+  const user = useSelector(selectUser);
 
   return (
     <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto py-10 px-6 tracking-tighter'>
@@ -27,7 +35,7 @@ const Checkout = () => {
             </label>
             <input
               type='email'
-              value={'example@gmail.com'}
+              value={user?.email}
               className='w-full p-2 border rounded'
               disabled={true}
             />
@@ -143,7 +151,36 @@ const Checkout = () => {
             />
           </div>
 
+          <div className='mb-4'>
+            <label className='block text-gray-700 mb-2'>Payment Method</label>
+
+            <div className='flex gap-6'>
+              {/* PayPal */}
+              <label className='flex items-center gap-2'>
+                <input
+                  type='radio'
+                  value='paypal'
+                  checked={paymentMethod === 'paypal'}
+                  onChange={e => setPaymentMethod(e.target.value)}
+                />
+                PayPal
+              </label>
+
+              {/* COD */}
+              <label className='flex items-center gap-2'>
+                <input
+                  type='radio'
+                  value='cash_on_delivery'
+                  checked={paymentMethod === 'cash_on_delivery'}
+                  onChange={e => setPaymentMethod(e.target.value)}
+                />
+                Cash on Delivery
+              </label>
+            </div>
+          </div>
+
           <div className='mt-6'>
+            {/* STEP 1: Create Checkout */}
             {!checkoutId ? (
               <button
                 type='submit'
@@ -152,18 +189,42 @@ const Checkout = () => {
                 {TEXTS.CHECKOUT.CONTINUE_TO_PAYMENT}
               </button>
             ) : (
-              <div className=''>
-                <h3 className='text-lg mb-4'>
-                  {TEXTS.CHECKOUT.PAY_WITH_PAYPAL}
-                </h3>
-                <PaypalButton
-                  getAmount={100}
-                  getOnSuccessFunc={handlePaymentSuccess}
-                  getOnErrorFunc={err =>
-                    alert(TEXTS.CHECKOUT.PAYMENT_FAILED, err)
-                  }
-                />
-              </div>
+              <>
+                {/* STEP 2: PAYPAL */}
+                {paymentMethod === 'paypal' && (
+                  <div>
+                    <h3 className='text-lg mb-4'>
+                      {TEXTS.CHECKOUT.PAY_WITH_PAYPAL}
+                    </h3>
+
+                    <PaypalButton
+                      getAmount={cart.data.totalPrice}
+                      getOnSuccessFunc={handlePaymentSuccess}
+                      getOnErrorFunc={err =>
+                        alert(TEXTS.CHECKOUT.PAYMENT_FAILED, err)
+                      }
+                    />
+                  </div>
+                )}
+
+                {/* STEP 3: COD */}
+                {paymentMethod === 'cash_on_delivery' && (
+                  <button
+                    onClick={async () => {
+                      if (!checkoutId) {
+                        await handleCreateCheckout();
+                      }
+
+                      await handlePaymentSuccess({
+                        paymentGateway: 'cash_on_delivery'
+                      });
+                    }}
+                    className='w-full bg-black text-white py-3 rounded'
+                  >
+                    Place Order (Cash on Delivery)
+                  </button>
+                )}
+              </>
             )}
           </div>
         </form>
@@ -174,7 +235,7 @@ const Checkout = () => {
       <div className='bg-gray-50 p-6 rounded-lg '>
         <h3 className='text-lg mb-4'>{TEXTS.CHECKOUT.ORDER_SUMMARY}</h3>
         <div className='border-t py-4 mb-4'>
-          {cart.products.map((eachProduct, idx) => (
+          {cartProducts.map((eachProduct, idx) => (
             <div
               key={idx}
               className='flex items-start justify-between py-2 border-b'
@@ -207,7 +268,7 @@ const Checkout = () => {
         {/* Subtotal Price  */}
         <div className='flex justify-between items-center text-lg mb-4'>
           <p className=''>{TEXTS.CHECKOUT.SUBTOTAL}</p>
-          <p className=''>${cart.totalPrice.toLocaleString()}</p>
+          <p className=''>${cart.data.totalPrice.toLocaleString()}</p>
         </div>
 
         {/* Shipping */}
@@ -219,7 +280,7 @@ const Checkout = () => {
         {/* Total Price */}
         <div className='flex justify-between items-center text-lg mt-4 border-t pt-4'>
           <p className=''>{TEXTS.CHECKOUT.TOTAL}</p>
-          <p className=''>${cart.totalPrice.toLocaleString()}</p>
+          <p className=''>${cart.data.totalPrice.toLocaleString()}</p>
         </div>
       </div>
     </div>

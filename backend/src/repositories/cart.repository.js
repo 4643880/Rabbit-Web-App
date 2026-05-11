@@ -54,7 +54,7 @@ class CartRepository {
 
   async createNewCart(getUserId, getGuestId) {
     return await Cart.create({
-      userRef: null,
+      userRef: getUserId,
       guestId: getGuestId
         ? getGuestId
         : 'guest_' + new Date().getTime().toString()
@@ -84,6 +84,10 @@ class CartRepository {
 
   async deleteCartById(getId) {
     return await Cart.findByIdAndDelete(getId);
+  }
+
+  async deleteCartByUserId(getUserId) {
+    return await Cart.findOneAndDelete({ userRef: getUserId });
   }
 
   async removeItemFromCart(getExistingCart, itemIdx) {

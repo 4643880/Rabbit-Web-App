@@ -26,11 +26,11 @@ class CheckoutController {
     const checkoutId = req.params.id;
     const { paymentDetails, paymentStatus } = req.body;
 
-    const updatedCheckout = await checkoutService.updateCheckoutToPaid(
+    const updatedCheckout = await checkoutService.updateCheckoutToPaid({
       checkoutId,
       paymentDetails,
       paymentStatus
-    );
+    });
 
     res
       .status(StatusCodes.OK)

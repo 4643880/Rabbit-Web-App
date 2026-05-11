@@ -1,15 +1,12 @@
 import { TEXTS } from '../constants/texts';
 import { checkout } from '..//data/checkout';
 import React from 'react';
+import useOrderConfirmationHook from '../hooks/use-order-confirmation';
 
 const OrderConfirmationPage = () => {
-  const calculateEstimatedDelivery = createdAt => {
-    const orderDate = new Date(createdAt);
-
-    orderDate.setDate(orderDate.getDate() + 10); // Add ten days to order date
-
-    return orderDate.toLocaleDateString();
-  };
+  const { calculateEstimatedDelivery } = useOrderConfirmationHook(
+    checkout?.createdAt
+  );
 
   return (
     <div className='max-w-4xl mx-auto p-6 bg-white'>

@@ -18,7 +18,9 @@ export const API_ENDPOINTS = {
     MERGE_LOCAL: `/api/v1/cart/merge-local-cart`
   },
   CHECKOUT: {
-    CREATE: `/api/v1/checkout`
+    CREATE: `/api/v1/checkout`,
+    UPDATE: id => `/api/v1/checkout/${id}/pay`,
+    FINALIZE: id => `/api/v1/checkout/${id}/finalize`
   },
   ORDER: {
     LIST: `/api/v1/orders/my-orders`,

@@ -6,14 +6,36 @@ class CheckoutService {
     checkoutItems,
     shippingAddress,
     paymentMethod,
-    totalPrice
+    totalPrice,
+    paymentDetails
   }) => {
     const response = await api.post(`${API_ENDPOINTS.CHECKOUT.CREATE}`, {
       checkoutItems,
       shippingAddress,
       paymentMethod,
-      totalPrice
+      totalPrice,
+      paymentDetails
     });
+    return response;
+  };
+
+  updateCheckout = async ({
+    id,
+    checkoutItems,
+    shippingAddress,
+    paymentDetails,
+    paymentStatus
+  }) => {
+    const response = await api.put(`${API_ENDPOINTS.CHECKOUT.UPDATE(id)}`, {
+      checkoutItems,
+      shippingAddress,
+      paymentDetails,
+      paymentStatus
+    });
+    return response;
+  };
+  finalizeCheckout = async id => {
+    const response = await api.put(`${API_ENDPOINTS.CHECKOUT.FINALIZE(id)}`);
     return response;
   };
 }
