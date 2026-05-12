@@ -10,19 +10,16 @@ import {
   FaUser
 } from 'react-icons/fa';
 import { Link, NavLink, useNavigate } from 'react-router';
+import useAdminSidebarHook from '../../hooks/use-admin-sidebar-hook';
 
 const AdminSidebar = () => {
-  const navigate = useNavigate();
+  const { handleLogout } = useAdminSidebarHook();
   const adminMenuItems = [
     { name: 'Users', slug: '/admin/users', iconName: FaUser },
     { name: 'Products', slug: '/admin/products', iconName: FaBoxOpen },
     { name: 'Orders', slug: '/admin/orders', iconName: FaClipboardList },
     { name: 'Shop', slug: '/', iconName: FaStore }
   ];
-
-  const handleLogout = () => {
-    navigate(ROUTES.HOME);
-  };
 
   return (
     <div className='p-6 text-white'>

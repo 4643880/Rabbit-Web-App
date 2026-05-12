@@ -21,14 +21,15 @@ export const selectTotalSales = createSelector(
   ordersList =>
     ordersList.reduce((total, eachOrder) => (total += eachOrder.totalPrice), 0)
 );
+
 // Select loading state
-export const selectAdminProductLoading = createSelector(
+export const selectAdminOrderLoading = createSelector(
   [selectAdminOrderState],
-  adminProductState => adminProductState.loading
+  adminOrderState => adminOrderState.loading
 );
 
 // Select error state
-export const selectAdminProductError = createSelector(
+export const selectAdminOrderError = createSelector(
   [selectAdminOrderState],
-  adminProductState => adminProductState.error
+  adminOrderState => adminOrderState.error
 );

@@ -7,10 +7,12 @@ class AdminUsersService {
     return response;
   };
 
-  createUser = async ({ email, password }) => {
+  createUser = async ({ name, email, password, role }) => {
     const response = await api.post(API_ENDPOINTS.ADMIN.USERS.CREATE_USER, {
+      name,
       email,
-      password
+      password,
+      role
     });
     return response;
   };

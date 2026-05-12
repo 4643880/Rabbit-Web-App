@@ -43,7 +43,7 @@ export const selectFeaturedProducts = createSelector(
 // Select total count of products
 export const selectAdminProductsCount = createSelector(
   [selectAdminProductsList],
-  productsList => productsList.length
+  productsList => productsList.length || 0
 );
 
 // Select loading state

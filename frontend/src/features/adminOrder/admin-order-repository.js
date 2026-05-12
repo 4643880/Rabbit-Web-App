@@ -6,11 +6,12 @@ class AdminOrderRepository {
 
     const payload = response.data;
 
+    console.log(response.data);
     if (!payload || !payload.success) {
       throw new Error(payload?.message || 'Could not fetch admin orders!');
     }
 
-    return response.data;
+    return payload.data;
   }
 
   async updateOrderDeliveryStatus({ id, orderStatus }) {
@@ -27,7 +28,7 @@ class AdminOrderRepository {
       );
     }
 
-    return response.data;
+    return payload.data;
   }
   async deleteOrder(id) {
     const response = await adminOrderService.deleteOrder(id);
@@ -38,7 +39,7 @@ class AdminOrderRepository {
       throw new Error(payload?.message || 'Could not delete order!');
     }
 
-    return response.data;
+    return payload.data;
   }
 }
 

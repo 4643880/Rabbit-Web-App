@@ -28,13 +28,13 @@ export const selectAdminUsersCount = createSelector(
 );
 
 // Select Loading
-export const selectLoading = createSelector(
+export const selectAdminUsersLoading = createSelector(
   [selectAdminUsersState],
   adminUsersState => adminUsersState.loading
 );
 
 // Select Error
-export const selectError = createSelector(
+export const selectAdminUsersError = createSelector(
   [selectAdminUsersState],
   adminUsersState => adminUsersState.error
 );

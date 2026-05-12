@@ -21,9 +21,14 @@ export const fetchUsers = createAsyncThunk(
 
 export const createUser = createAsyncThunk(
   'admin/createUser',
-  async ({ email, password }, { rejectWithValue }) => {
+  async ({ name, email, password, role }, { rejectWithValue }) => {
     try {
-      const data = await adminUsersRepository.createUser({ email, password });
+      const data = await adminUsersRepository.createUser({
+        name,
+        email,
+        password,
+        role
+      });
       return data;
     } catch (error) {
       // Axios error object

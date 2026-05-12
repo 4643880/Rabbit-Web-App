@@ -3,18 +3,21 @@ import adminUsersService from './admin-users-service';
 class AdminUsersRepository {
   async fetchUsers() {
     const response = await adminUsersService.fetchUsers();
-
     const payload = response.data;
 
     if (!payload || !payload.success) {
-      throw new Error(payload?.message || 'Login failed');
+      throw new Error(payload?.message || 'Could not fetch admin users!');
     }
-
-    return response.data;
+    return payload.data;
   }
 
-  async createUser({ email, password }) {
-    const response = await adminUsersService.createUser({ email, password });
+  async createUser({ name, email, password, role }) {
+    const response = await adminUsersService.createUser({
+      name,
+      email,
+      password,
+      role
+    });
 
     const payload = response.data;
 

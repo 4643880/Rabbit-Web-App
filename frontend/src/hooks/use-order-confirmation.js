@@ -15,7 +15,7 @@ const useOrderConfirmationHook = () => {
 
   useEffect(() => {
     dispatch(clearCart());
-  }, []);
+  }, [dispatch]);
   return { calculateEstimatedDelivery };
 };
 

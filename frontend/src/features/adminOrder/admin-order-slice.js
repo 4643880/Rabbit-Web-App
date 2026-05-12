@@ -13,7 +13,7 @@ const initialState = {
   error: null
 };
 
-const adminProductSlice = createSlice({
+const adminOrderSlice = createSlice({
   name: 'adminOrder',
   initialState,
   reducers: {},
@@ -87,5 +87,5 @@ const adminProductSlice = createSlice({
   }
 });
 
-export const actions = adminProductSlice.actions;
-export default adminProductSlice.reducer;
+export const actions = adminOrderSlice.actions;
+export default adminOrderSlice.reducer;

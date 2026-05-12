@@ -19,7 +19,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
       navigate(ROUTES.HOME, { replace: true });
     }
   }, [user, adminOnly, navigate, isAdmin]);
-  // missing case jab adminonly true, user role === admin tab go to /admin
+
   return children;
 };
 
