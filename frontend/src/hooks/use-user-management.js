@@ -81,9 +81,9 @@ const useUserManagement = () => {
         const response = await dispatch(deleteUser({ id: getUserId })).unwrap();
 
         toast.success(response.message || 'User deleted successfully');
+        dispatch(fetchUsers());
       } catch (err) {
-        console.log(err);
-        toast.error(err?.message || 'Failed to delete user');
+        toast.error(err || err?.message || 'Failed to delete user');
       }
     }
   };

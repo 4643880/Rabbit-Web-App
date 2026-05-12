@@ -12,10 +12,10 @@ export const TEXTS = {
       STATUS: 'Status',
       ACTIONS: 'Actions',
       DELIVERY_STATUS: {
-        PROCESSING: 'Processing',
-        DELIVERED: 'Delivered',
-        SHIPPED: 'Shipped',
-        CANCELLED: 'Cancelled'
+        PROCESSING: 'processing',
+        DELIVERED: 'delivered',
+        SHIPPED: 'shipped',
+        CANCELLED: 'cancelled'
       },
       MARK_BUTTON: 'Mark as Delivered',
       NO_ORDERS_FOUND: 'No Orders Found.'

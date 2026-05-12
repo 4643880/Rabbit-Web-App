@@ -1,19 +1,19 @@
-import { allOrders as ordersList } from '../../data/all-orders';
 import { TEXTS } from '../../constants/texts';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import useOrderManagementHook from '../../hooks/use-order-management-hook';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const OrderManagement = () => {
-  const [allOrders, setAllOrders] = useState([]);
+  const { allOrders, error, loading, handleStatusChange } =
+    useOrderManagementHook();
 
-  useEffect(() => {
-    setInterval(() => {
-      setAllOrders(ordersList);
-    }, 1000);
-  }, []);
+  if (loading) {
+    return <LoadingSpinner color='black' />;
+  }
 
-  const handleStatusChange = (getOrderId, getStatusValue) => {
-    console.log(getOrderId, getStatusValue);
-  };
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   return (
     <div className='max-w-7xl mx-auto p-6'>
@@ -52,13 +52,13 @@ const OrderManagement = () => {
                   <td className='py-4 px-4 font-medium text-gray-900 whitespace-nowrap'>
                     #{eachOrder._id}
                   </td>
-                  <td className='p-4'>{eachOrder.user.name}</td>
-                  <td className='p-4'>{eachOrder.totalPrice}</td>
+                  <td className='p-4'>{eachOrder.userRef.name}</td>
+                  <td className='p-4'>{eachOrder.totalPrice.toFixed(2)}</td>
                   <td className='p-4'>
                     <select
-                      name=''
+                      name={eachOrder.orderStatus}
                       id=''
-                      value={eachOrder.status}
+                      value={eachOrder.orderStatus}
                       onChange={e =>
                         handleStatusChange(eachOrder._id, e.target.value)
                       }
@@ -101,7 +101,7 @@ const OrderManagement = () => {
                   <td>
                     <button
                       onClick={() => {
-                        handleStatusChange(eachOrder._id, 'Delivered');
+                        handleStatusChange(eachOrder._id, 'delivered');
                       }}
                       className='bg-green-500 text-white px-4 py-2 rouned hover:bg-green-600'
                     >
@@ -112,7 +112,6 @@ const OrderManagement = () => {
               ))
             ) : (
               <tr>
-                {' '}
                 <td colSpan={5} className='p-4 text-center text-gray-500'>
                   {TEXTS.ORDER_MANAGEMENT.TABLE.NO_ORDERS_FOUND}
                 </td>

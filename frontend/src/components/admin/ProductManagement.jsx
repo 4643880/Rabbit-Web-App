@@ -2,9 +2,19 @@ import { Link } from 'react-router';
 import useProductManagement from '../../hooks/use-product-management';
 import { ROUTES } from '../../routes/routes';
 import { TEXTS } from '../../constants/texts';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const ProductManagement = () => {
-  const { allProducts, handleDeleteProduct } = useProductManagement();
+  const { productsList, loading, error, handleDeleteProduct } =
+    useProductManagement();
+
+  if (loading) {
+    return <LoadingSpinner color='black' />;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   return (
     <div className='max-w-7xl mx-auto p-6'>
@@ -22,8 +32,8 @@ const ProductManagement = () => {
             </tr>
           </thead>
           <tbody className=''>
-            {allProducts.length > 0 ? (
-              allProducts.map((eachProduct, idx) => (
+            {productsList.length > 0 ? (
+              productsList.map((eachProduct, idx) => (
                 <tr
                   key={idx}
                   className='border-b hover:bg-gray-50 cursor-pointer'

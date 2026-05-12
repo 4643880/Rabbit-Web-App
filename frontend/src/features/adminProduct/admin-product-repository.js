@@ -10,7 +10,7 @@ class AdminProductRepository {
       throw new Error(payload?.message || 'Could not fetch admin products!');
     }
 
-    return response.data;
+    return payload.data;
   }
 
   async createProduct({
