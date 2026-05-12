@@ -3,6 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "description": "",
+  "workspaces": ["frontend", "backend"],
+    "engines": {
+    "node": "20.20.2",
+    "pnpm": "10.26.1"
+  },
 
   "scripts": {
     "dev": "pnpm -r dev",
