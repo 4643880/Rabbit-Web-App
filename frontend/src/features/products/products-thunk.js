@@ -1,6 +1,23 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import productRepository from './product-repository';
 
+export const uploadProduct = createAsyncThunk(
+  'products/uploadProduct',
+  async (formData, { rejectWithValue }) => {
+    try {
+      const data = await productRepository.uploadProduct(formData);
+      return data;
+    } catch (error) {
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        'Could not upload product!';
+
+      return rejectWithValue(message);
+    }
+  }
+);
+
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async (productFilters, { rejectWithValue }) => {

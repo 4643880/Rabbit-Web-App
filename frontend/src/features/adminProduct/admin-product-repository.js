@@ -1,6 +1,16 @@
 import adminProductService from './admin-product-service';
 
 class AdminProductRepository {
+  async uploadImage(formData) {
+    const response = await adminProductService.uploadImage(formData);
+
+    if (!response?.data?.success) {
+      throw new Error(response?.data?.message || 'Upload failed');
+    }
+
+    return response.data.data;
+  }
+
   async getAllProducts() {
     const response = await adminProductService.getAllProducts();
 
@@ -65,7 +75,7 @@ class AdminProductRepository {
     return response.data;
   }
 
-  async updateProduct({
+  async updateAdminProduct({
     id,
     name,
     description,
@@ -87,7 +97,7 @@ class AdminProductRepository {
     dimensions,
     weight
   }) {
-    const response = await adminProductService.updateProduct({
+    const response = await adminProductService.updateAdminProduct({
       id,
       name,
       description,

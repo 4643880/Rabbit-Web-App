@@ -10,7 +10,8 @@ export const API_ENDPOINTS = {
     DETAILS: id => `/api/v1/products/${id}`,
     SIMILAR: id => `/api/v1/products/similar/${id}`,
     NEW_ARRIVALS: `/api/v1/products/new-arrivals`,
-    BEST_SELLER: `/api/v1/products/best-seller`
+    BEST_SELLER: `/api/v1/products/best-seller`,
+    UPLOAD: `/api/v1/upload`
   },
   CART: {
     LIST: `/api/v1/cart`,
@@ -37,7 +38,8 @@ export const API_ENDPOINTS = {
       LIST: `/api/v1/admin/products`,
       CREATE: `/api/v1/admin/products`,
       UPDATE: id => `/api/v1/admin/products/${id}`,
-      DELETE: id => `/api/v1/admin/products/${id}`
+      DELETE: id => `/api/v1/admin/products/${id}`,
+      UPLOAD: `/api/v1/upload`
     },
     ORDER: {
       LIST: `/api/v1/admin/orders`,

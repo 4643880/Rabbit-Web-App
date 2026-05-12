@@ -1,9 +1,8 @@
-// import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { TEXTS } from '../../constants/texts';
 import Input from '../common/Input';
 import TextArea from '../common/TextArea';
 import MyButton from '../common/Button';
+import useEditProductHook from '../../hooks/use-edit-product-hook';
 const EditProduct = () => {
   // const { productData, setProductData } = useState({
   //   name: '',
@@ -27,15 +26,27 @@ const EditProduct = () => {
   const {
     register,
     handleSubmit,
-    watch,
-    formState: { errors }
-  } = useForm();
+    errors,
+    uploadedImages,
+    handleImageUpload,
+    handleEditProduct
+  } = useEditProductHook();
 
-  const imagesList = watch('images');
+  const imagesRegister = register('images', {
+    validate: files => {
+      // already existing uploaded images
+      if (uploadedImages?.length > 0) {
+        return true;
+      }
 
-  const handleEditProduct = getProductData => {
-    console.log(getProductData);
-  };
+      // newly selected files
+      if (files && files.length > 0) {
+        return true;
+      }
+
+      return TEXTS.EDIT_PRODUCT.FORM.VALIDATION.IMAGES_INVALID;
+    }
+  });
 
   return (
     <div className='max-w-5xl mx-auto p-6 shadow-md rounded-md'>
@@ -51,7 +62,7 @@ const EditProduct = () => {
             placeholder={TEXTS.EDIT_PRODUCT.FORM.PRODUCT_NAME_PLACEHOLDER}
             borderColor='text-black'
             className='w-full p-2 border border-gray-300 bg-white rounded-md '
-            error={errors.productName?.message}
+            error={errors?.productName?.message}
             {...register('productName', {
               required:
                 TEXTS.EDIT_PRODUCT.FORM.VALIDATION.PRODUCT_NAME_REQUIERD,
@@ -60,9 +71,9 @@ const EditProduct = () => {
                 message: TEXTS.EDIT_PRODUCT.FORM.VALIDATION.NAME_MIN
               },
               validate: {
-                noNumbers: value =>
-                  /^[A-Za-z\s]+$/.test(value) ||
-                  TEXTS.EDIT_PRODUCT.FORM.VALIDATION.NAME_NO_NUMBERS
+                // noNumbers: value =>
+                //   /^[A-Za-z\s]+$/.test(value) ||
+                //   TEXTS.EDIT_PRODUCT.FORM.VALIDATION.NAME_NO_NUMBERS
               }
             })}
           />
@@ -235,43 +246,32 @@ const EditProduct = () => {
             multiple
             className='hidden'
             error={errors.images?.message}
-            {...register('images', {
-              required:
-                TEXTS.EDIT_PRODUCT.FORM.VALIDATION.PRODUCT_IMAGES_REQUIRED,
-              validate: files =>
-                (files && files.length > 0) ||
-                TEXTS.EDIT_PRODUCT.FORM.VALIDATION.IMAGES_INVALID
-            })}
+            {...imagesRegister}
             onChange={e => {
-              // NOTE: Call RHF's default onChange so watch() works
-              register('images').onChange(e);
+              imagesRegister.onChange(e);
 
-              const fileList = e.target.files;
-              const fileNames = fileList.length
-                ? Array.from(fileList)
-                    .map(f => f.name)
-                    .join(', ')
-                : 'No files selected';
-              document.getElementById('file-chosen').textContent = fileNames;
+              const files = Array.from(e.target.files);
+
+              if (files.length > 0) {
+                handleImageUpload(files);
+              }
             }}
           />
 
           {/* Display Uploaded Images */}
           <div className='flex gap-4 mt-4 flex-wrap'>
-            {imagesList &&
-              imagesList.length > 0 &&
-              Array.from(imagesList).map((file, idx) => (
-                <div
-                  key={idx}
-                  className='w-20 h-20 border shadow-md border-gray-300 rounded-md overflow-hidden'
-                >
-                  <img
-                    src={URL.createObjectURL(file)}
-                    alt={file.name}
-                    className='object-cover w-full h-full'
-                  />
-                </div>
-              ))}
+            {uploadedImages?.map((file, idx) => (
+              <div
+                key={idx}
+                className='w-20 h-20 border shadow-md border-gray-300 rounded-md overflow-hidden'
+              >
+                <img
+                  src={file?.url || file}
+                  alt={file.name}
+                  className='object-cover w-full h-full'
+                />
+              </div>
+            ))}
           </div>
         </div>
 

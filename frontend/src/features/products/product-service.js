@@ -39,6 +39,16 @@ class ProductService {
     const response = await api.get(`${API_ENDPOINTS.PRODUCTS.BEST_SELLER}`);
     return response;
   };
+
+  uploadProduct = async formData => {
+    const response = await api.post(API_ENDPOINTS.PRODUCTS.UPLOAD, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    });
+
+    return response;
+  };
 }
 
 const productService = new ProductService();

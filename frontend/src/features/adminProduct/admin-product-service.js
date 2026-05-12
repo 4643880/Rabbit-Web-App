@@ -2,6 +2,11 @@ import { API_ENDPOINTS } from '../../config/api-endpoints';
 import api from '../../core/api-client';
 
 class AdminProductService {
+  uploadImage = async formData => {
+    const response = api.post(API_ENDPOINTS.ADMIN.PRODUCT.UPLOAD, formData);
+    return response;
+  };
+
   getAllProducts = async () => {
     const response = await api.get(API_ENDPOINTS.ADMIN.PRODUCT.LIST);
     return response;
@@ -52,7 +57,7 @@ class AdminProductService {
     return response;
   };
 
-  updateProduct = async ({
+  updateAdminProduct = async ({
     id,
     name,
     description,

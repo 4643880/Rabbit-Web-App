@@ -3,13 +3,16 @@ import {
   createProduct,
   deleteProduct,
   getAllProducts,
-  updateProduct
+  updateAdminProduct,
+  uploadProductImage
 } from './admin-product-thunk';
 
 const initialState = {
   adminProductsList: [],
   loading: false,
-  error: null
+  error: null,
+  uploading: false,
+  uploadedImages: []
 };
 
 const adminProductSlice = createSlice({
@@ -18,6 +21,22 @@ const adminProductSlice = createSlice({
   reducers: {},
   extraReducers: builder => {
     builder
+      // Upload Image
+      .addCase(uploadProductImage.pending, state => {
+        state.uploading = true;
+      })
+
+      .addCase(uploadProductImage.fulfilled, (state, action) => {
+        state.uploading = false;
+
+        // single image or array depending on API
+        state.uploadedImages.push(action.payload);
+      })
+
+      .addCase(uploadProductImage.rejected, (state, action) => {
+        state.uploading = false;
+        state.error = action.payload;
+      })
       // Fetch Admin Products List
       .addCase(getAllProducts.pending, state => {
         state.loading = true;
@@ -51,11 +70,11 @@ const adminProductSlice = createSlice({
           'Something went wrong, could not create product!';
       })
       // Update Product
-      .addCase(updateProduct.pending, state => {
+      .addCase(updateAdminProduct.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(updateProduct.fulfilled, (state, action) => {
+      .addCase(updateAdminProduct.fulfilled, (state, action) => {
         state.loading = false;
 
         const updatedProduct = action.payload;
@@ -67,7 +86,7 @@ const adminProductSlice = createSlice({
           state.adminProductsList[productIdx] = updatedProduct;
         }
       })
-      .addCase(updateProduct.rejected, (state, action) => {
+      .addCase(updateAdminProduct.rejected, (state, action) => {
         state.loading = false;
         state.error =
           action.payload ||

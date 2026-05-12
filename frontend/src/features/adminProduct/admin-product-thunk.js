@@ -1,6 +1,20 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import adminProductRepository from './admin-product-repository';
 
+export const uploadProductImage = createAsyncThunk(
+  'admin/uploadImage',
+  async (formData, { rejectWithValue }) => {
+    try {
+      const data = await adminProductRepository.uploadImage(formData);
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || error.message || 'Upload failed'
+      );
+    }
+  }
+);
+
 export const getAllProducts = createAsyncThunk(
   'admin/getAllProducts',
   async (_, { rejectWithValue }) => {
@@ -80,7 +94,7 @@ export const createProduct = createAsyncThunk(
   }
 );
 
-export const updateProduct = createAsyncThunk(
+export const updateAdminProduct = createAsyncThunk(
   'admin/updateProduct',
   async (
     {
@@ -108,7 +122,7 @@ export const updateProduct = createAsyncThunk(
     { rejectWithValue }
   ) => {
     try {
-      const data = await adminProductRepository.updateProduct({
+      const data = await adminProductRepository.updateAdminProduct({
         id,
         name,
         description,

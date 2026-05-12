@@ -1,6 +1,18 @@
 import productService from '../products/product-service.js';
 
 class ProductRepository {
+  async uploadProduct(formData) {
+    const response = await productService.uploadProduct(formData);
+
+    const payload = response.data;
+
+    if (!payload || !payload.success) {
+      throw new Error(payload?.message || 'Could not upload product!');
+    }
+
+    return payload.data;
+  }
+
   async fetchSingleProductById(productId) {
     const response = await productService.fetchSingleProductById(productId);
 

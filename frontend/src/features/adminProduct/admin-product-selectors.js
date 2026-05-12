@@ -3,6 +3,10 @@ import { createSelector } from '@reduxjs/toolkit';
 // Base slice selector
 export const selectAdminProductState = state => state.adminProduct;
 
+export const selectUploadedImages = state => state.adminProduct.uploadedImages;
+
+export const selectUploading = state => state.adminProduct.uploading;
+
 // Select all products
 export const selectAdminProductsList = createSelector(
   [selectAdminProductState],
