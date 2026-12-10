@@ -1,6 +1,7 @@
-# 🛍️ MERN E-Commerce Platform with Admin Dashboard (Monorepo + Docker)
+# 🛍️ MERN E-Commerce Platform with Admin Dashboard
+## 🧱 (Monorepo + Docker)
 
-![Banner](https://via.placeholder.com/1200x400.png?text=MERN+E-Commerce+Docker+App)
+![Banner](https://github.com/4643880/Rabbit-Web-App/blob/master/img.jpg)
 
 ---
 
