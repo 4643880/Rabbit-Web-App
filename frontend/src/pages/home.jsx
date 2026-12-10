@@ -29,7 +29,7 @@ const Home = () => {
         <h2 className='text-3xl text-center font-bold mb-4'>
           {TEXTS.HOME.TOP_WOMEN_WEAR}
         </h2>
-        <ProductGrid getSimilarProducts={productsListWithFilters} />
+        <ProductGrid productsList={productsListWithFilters} />
       </div>
 
       {/* Featured Collection Section */}
